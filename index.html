@@ -3,33 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Passing the Pillow — Party Music Stopper</title>
-  <meta name="theme-color" content="#0d0b14" />
+  <title>Passing the Pillow — Party Mode + Crazy Challenges</title>
+  <meta name="theme-color" content="#0b0816" />
   <style>
     :root {
-      --bg: #0d0b14;
-      --bg-elev: rgba(255, 255, 255, 0.055);
-      --bg-elev-2: rgba(255, 255, 255, 0.09);
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f6f3ff;
-      --muted: #a69ec0;
-      --accent: #ff6b4a;
-      --accent-2: #ffb347;
-      --play: #2fe09a;
-      --play-dim: rgba(47, 224, 154, 0.16);
-      --danger: #ff3b5c;
-      --danger-dim: rgba(255, 59, 92, 0.2);
+      --bg: #0b0816;
+      --card: rgba(18, 14, 34, 0.72);
+      --elev: rgba(255, 255, 255, 0.06);
+      --elev-2: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8f5ff;
+      --muted: #aca3cc;
+      --accent: #ff5f6d;
+      --accent-2: #ffc371;
+      --accent-3: #8b5cf6;
+      --play: #22f3a1;
+      --danger: #ff2e63;
       --gold: #ffd166;
-      --radius: 20px;
-      --radius-sm: 12px;
-      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      --cyan: #38bdf8;
+      --radius: 22px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+    body[data-theme="gold"] {
+      --bg: #0f0b08;
+      --card: rgba(24, 18, 12, 0.78);
+      --accent: #f59e0b;
+      --accent-2: #fde047;
+      --accent-3: #fb7185;
+      --play: #34d399;
     }
+
+    body[data-theme="disco"] {
+      --bg: #07091b;
+      --card: rgba(14, 18, 42, 0.74);
+      --accent: #ec4899;
+      --accent-2: #22d3ee;
+      --accent-3: #a855f7;
+      --play: #4ade80;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -44,64 +59,90 @@
     body {
       position: relative;
       background:
-        radial-gradient(circle at 18% 12%, rgba(255, 107, 74, 0.18), transparent 40%),
-        radial-gradient(circle at 86% 18%, rgba(255, 179, 71, 0.14), transparent 36%),
-        radial-gradient(circle at 50% 96%, rgba(114, 72, 255, 0.18), transparent 45%),
+        radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 42%),
+        radial-gradient(circle at 86% 12%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 38%),
+        radial-gradient(circle at 50% 96%, color-mix(in srgb, var(--accent-3) 26%, transparent), transparent 48%),
         var(--bg);
-      transition: background 0.35s ease;
+      transition: background 0.45s ease;
     }
 
     body.state-playing {
       background:
-        radial-gradient(circle at 20% 15%, rgba(47, 224, 154, 0.22), transparent 42%),
-        radial-gradient(circle at 82% 20%, rgba(255, 179, 71, 0.16), transparent 38%),
-        radial-gradient(circle at 50% 95%, rgba(100, 74, 255, 0.22), transparent 46%),
-        #0a1014;
+        radial-gradient(circle at 20% 14%, rgba(34, 243, 161, 0.24), transparent 44%),
+        radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 40%),
+        radial-gradient(circle at 50% 95%, color-mix(in srgb, var(--accent-3) 28%, transparent), transparent 48%),
+        #071216;
     }
 
     body.state-stopped {
       background:
-        radial-gradient(circle at 50% 28%, rgba(255, 59, 92, 0.42), transparent 52%),
-        radial-gradient(circle at 20% 80%, rgba(255, 107, 74, 0.25), transparent 46%),
-        #1a070d;
-      animation: bgPulse 1.1s ease-in-out infinite alternate;
+        radial-gradient(circle at 50% 28%, rgba(255, 46, 99, 0.48), transparent 55%),
+        radial-gradient(circle at 18% 85%, rgba(255, 130, 60, 0.28), transparent 48%),
+        #1c050d;
+      animation: alarmPulse 0.9s ease-in-out infinite alternate;
     }
 
-    body.state-resume {
+    body.state-fakeout {
       background:
-        radial-gradient(circle at 50% 30%, rgba(255, 209, 102, 0.28), transparent 50%),
-        radial-gradient(circle at 20% 80%, rgba(255, 107, 74, 0.18), transparent 46%),
-        #151008;
+        radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.42), transparent 55%),
+        #081426;
     }
 
-    @keyframes bgPulse {
+    body.state-winner {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255, 209, 102, 0.45), transparent 54%),
+        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.28), transparent 48%),
+        #181006;
+    }
+
+    @keyframes alarmPulse {
       from { filter: brightness(1); }
-      to { filter: brightness(1.12); }
+      to { filter: brightness(1.13); }
+    }
+
+    body.screen-shake { animation: screenShake 0.46s cubic-bezier(.36,.07,.19,.97); }
+    @keyframes screenShake {
+      0%, 100% { transform: translate3d(0,0,0); }
+      15% { transform: translate3d(-10px, 3px, 0) rotate(-0.6deg); }
+      30% { transform: translate3d(9px, -4px, 0) rotate(0.6deg); }
+      45% { transform: translate3d(-7px, 2px, 0); }
+      60% { transform: translate3d(6px, -2px, 0); }
+      75% { transform: translate3d(-3px, 1px, 0); }
     }
 
     body.flash-hit::after {
       content: "";
       position: fixed;
       inset: 0;
-      background: rgba(255, 59, 92, 0.42);
+      background: radial-gradient(circle, rgba(255,255,255,0.55), rgba(255,46,99,0.55));
       pointer-events: none;
-      z-index: 999;
-      animation: flashOut 0.55s ease-out forwards;
+      z-index: 998;
+      animation: flashFade 0.55s ease-out forwards;
     }
-
-    @keyframes flashOut {
+    @keyframes flashFade {
       from { opacity: 1; }
       to { opacity: 0; }
     }
 
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
     .app {
-      max-width: 1180px;
+      position: relative;
+      z-index: 2;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 18px 18px 42px;
+      padding: 16px 16px 40px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     /* Header */
@@ -109,16 +150,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 11px; }
     .brand-icon {
       width: 44px;
       height: 44px;
@@ -127,344 +163,303 @@
       display: grid;
       place-items: center;
       font-size: 22px;
-      box-shadow: 0 8px 24px rgba(255, 107, 74, 0.35);
-      flex-shrink: 0;
+      box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 45%, transparent);
+      animation: floatBob 3.2s ease-in-out infinite;
+    }
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-3px) rotate(3deg); }
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.25rem;
-      line-height: 1.15;
+      font-size: 1.24rem;
+      line-height: 1.1;
       letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff, color-mix(in srgb, var(--accent-2) 70%, #fff));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .brand-sub {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--muted);
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-top: 2px;
+      gap: 7px;
+      margin-top: 3px;
+      flex-wrap: wrap;
     }
 
-    .pill-badge {
+    .badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      background: rgba(47, 224, 154, 0.14);
-      color: #7af2be;
-      border: 1px solid rgba(47, 224, 154, 0.25);
+      font-size: 0.67rem;
+      font-weight: 700;
+      background: rgba(34, 243, 161, 0.14);
+      color: #82ffcb;
+      border: 1px solid rgba(34, 243, 161, 0.28);
     }
 
-    .topbar-actions {
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
+    .theme-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      border-radius: 999px;
+    }
+    .theme-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .theme-dot:hover { transform: scale(1.18); }
+    .theme-dot.active { border-color: #fff; transform: scale(1.15); }
+    .theme-dot[data-t="neon"] { background: linear-gradient(135deg, #ff5f6d, #ffc371); }
+    .theme-dot[data-t="gold"] { background: linear-gradient(135deg, #f59e0b, #fde047); }
+    .theme-dot[data-t="disco"] { background: linear-gradient(135deg, #ec4899, #22d3ee); }
+
     .mode-switch {
       display: inline-flex;
-      background: var(--bg-elev);
+      background: var(--elev);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px;
-      gap: 2px;
+      padding: 3px;
     }
-
     .mode-btn {
       border: 0;
       background: transparent;
       color: var(--muted);
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 650;
+      font-size: 0.79rem;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
     .mode-btn.active {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #160c08;
-      box-shadow: 0 4px 16px rgba(255, 107, 74, 0.35);
+      color: #180c09;
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 42%, transparent);
     }
 
     .icon-btn {
       border: 1px solid var(--border);
-      background: var(--bg-elev);
+      background: var(--elev);
       color: var(--text);
-      height: 36px;
-      padding: 0 12px;
+      height: 34px;
+      padding: 0 11px;
       border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
+      gap: 5px;
       transition: all 0.15s ease;
     }
+    .icon-btn:hover { background: var(--elev-2); border-color: rgba(255,255,255,0.24); }
 
-    .icon-btn:hover {
-      background: var(--bg-elev-2);
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-
-    /* Main Grid */
+    /* Grid */
     .grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr);
-      gap: 16px;
+      grid-template-columns: minmax(0, 1.28fr) minmax(330px, 0.92fr);
+      gap: 15px;
       align-items: start;
       flex: 1;
     }
 
-      @media (max-width: 900px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-      .side-card {
-        max-height: none;
-      }
-    }
-    @media (max-width: 600px) {
-      .app {
-        padding: 12px 12px 36px;
-        gap: 12px;
-      }
-      .stage-card {
-        padding: 15px;
-      }
-      .stage-visual {
-        min-height: 210px;
-        padding: 20px 14px;
-      }
-      .btn-play-primary {
-        padding: 0 20px;
-      }
-    }
-
     .card {
-      background: rgba(18, 15, 28, 0.72);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       box-shadow: var(--shadow);
       overflow: hidden;
     }
 
     .stage-card {
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 15px;
     }
 
-    /* Big Interactive Stage */
+    /* Interactive Stage */
     .stage-visual {
       position: relative;
-      min-height: 280px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.03);
+      min-height: 295px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: radial-gradient(circle at 50% 42%, rgba(255,255,255,0.06), rgba(0,0,0,0.22));
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 28px 20px;
+      padding: 24px 18px;
       cursor: pointer;
       user-select: none;
       overflow: hidden;
-      transition: transform 0.12s ease, border-color 0.25s ease, background 0.25s ease;
+      transition: transform 0.14s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-
-    .stage-visual:active {
-      transform: scale(0.992);
-    }
-
+    .stage-visual:active { transform: scale(0.99); }
     .stage-visual.playing {
-      border-color: rgba(47, 224, 154, 0.42);
-      background: radial-gradient(circle at center, rgba(47, 224, 154, 0.14), rgba(255, 255, 255, 0.02));
+      border-color: rgba(34, 243, 161, 0.45);
+      box-shadow: inset 0 0 80px rgba(34, 243, 161, 0.12);
     }
-
     .stage-visual.stopped {
-      border-color: rgba(255, 59, 92, 0.7);
-      background: radial-gradient(circle at center, rgba(255, 59, 92, 0.34), rgba(255, 59, 92, 0.08));
-      box-shadow: inset 0 0 60px rgba(255, 59, 92, 0.25);
+      border-color: rgba(255, 46, 99, 0.8);
+      background: radial-gradient(circle at center, rgba(255, 46, 99, 0.35), rgba(20, 4, 12, 0.5));
+      box-shadow: inset 0 0 90px rgba(255, 46, 99, 0.3);
     }
-
+    .stage-visual.fakeout {
+      border-color: rgba(56, 189, 248, 0.78);
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.3), rgba(8, 20, 38, 0.55));
+    }
     .stage-visual.resume {
-      border-color: rgba(255, 209, 102, 0.65);
-      background: radial-gradient(circle at center, rgba(255, 209, 102, 0.2), rgba(255, 255, 255, 0.02));
+      border-color: rgba(255, 209, 102, 0.72);
+      background: radial-gradient(circle at center, rgba(255, 209, 102, 0.22), rgba(24, 16, 4, 0.45));
     }
 
-    .pulse-ring {
+    /* Spinning Disc + Halo */
+    .disc-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      margin-bottom: 12px;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+    .halo {
       position: absolute;
-      width: 190px;
-      height: 190px;
+      inset: -12px;
       border-radius: 50%;
-      border: 2px solid rgba(47, 224, 154, 0.32);
+      border: 2px solid color-mix(in srgb, var(--play) 55%, transparent);
       opacity: 0;
       pointer-events: none;
     }
-
-    .stage-visual.playing .pulse-ring {
-      animation: ripple 2.1s ease-out infinite;
+    .stage-visual.playing .halo { animation: haloPulse 1.8s ease-out infinite; }
+    .stage-visual.playing .halo.h2 { animation-delay: 0.9s; }
+    @keyframes haloPulse {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      100% { transform: scale(1.75); opacity: 0; }
     }
 
-    .stage-visual.playing .pulse-ring.r2 {
-      animation-delay: 1.05s;
+    .disc {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+      padding: 4px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), 0 0 24px color-mix(in srgb, var(--accent) 30%, transparent);
+      transition: transform 0.25s ease;
+    }
+    .stage-visual.playing .disc {
+      animation: spinDisc 2.8s linear infinite;
+      box-shadow: 0 0 38px rgba(34, 243, 161, 0.42), 0 12px 34px rgba(0,0,0,0.5);
+    }
+    .stage-visual.stopped .disc {
+      background: conic-gradient(from 0deg, #ff2e63, #ff8f65, #ff2e63);
+      transform: scale(0.95);
+    }
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .disc-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #2b2346, #0d0a18 72%);
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+      position: relative;
+    }
+    .disc-emoji {
+      display: inline-block;
+    }
+    .stage-visual.playing .disc-emoji { animation: counterSpin 2.8s linear infinite; }
+    @keyframes counterSpin {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
     }
 
-    @keyframes ripple {
-      0% { transform: scale(0.75); opacity: 0.7; }
-      100% { transform: scale(2.15); opacity: 0; }
-    }
-
-    .stage-status-chip {
+    .status-chip {
       position: relative;
       z-index: 2;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
+      gap: 6px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255,255,255,0.09);
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
+    .stage-visual.playing .status-chip { background: rgba(34, 243, 161, 0.2); color: #82ffcb; }
+    .stage-visual.stopped .status-chip { background: rgba(255, 46, 99, 0.35); color: #ffd4df; }
+    .stage-visual.fakeout .status-chip { background: rgba(56, 189, 248, 0.3); color: #c7eeff; }
+    .stage-visual.resume .status-chip { background: rgba(255, 209, 102, 0.25); color: #ffebb0; }
 
-    .stage-visual.playing .stage-status-chip {
-      background: rgba(47, 224, 154, 0.18);
-      color: #7effc6;
-    }
-
-    .stage-visual.stopped .stage-status-chip {
-      background: rgba(255, 59, 92, 0.35);
-      color: #ffd3db;
-    }
-
-    .stage-visual.resume .stage-status-chip {
-      background: rgba(255, 209, 102, 0.22);
-      color: #ffe399;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .stage-visual.playing .status-dot {
-      animation: blink 0.9s infinite alternate;
-    }
-
-    @keyframes blink {
-      from { opacity: 0.45; }
-      to { opacity: 1; }
-    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .stage-visual.playing .status-dot { animation: dotBlink 0.65s infinite alternate; }
+    @keyframes dotBlink { from { opacity: 0.35; } to { opacity: 1; } }
 
     .stage-headline {
       position: relative;
       z-index: 2;
-      font-size: clamp(2.1rem, 6vw, 3.6rem);
-      font-weight: 850;
+      font-size: clamp(2rem, 5.8vw, 3.35rem);
+      font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1.02;
-      margin: 0 0 10px;
+      margin: 0 0 8px;
     }
-
     .stage-visual.stopped .stage-headline {
-      color: #fff;
-      text-shadow: 0 0 32px rgba(255, 59, 92, 0.8);
-      animation: shakeShort 0.42s ease;
+      text-shadow: 0 0 34px rgba(255, 46, 99, 0.9);
+      animation: popIn 0.32s cubic-bezier(.18,1.3,.4,1);
     }
-
-    @keyframes shakeShort {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px) rotate(-1deg); }
-      40% { transform: translateX(8px) rotate(1deg); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(4px); }
+    .stage-visual.fakeout .stage-headline {
+      color: #a5e8ff;
+      animation: popIn 0.28s cubic-bezier(.18,1.3,.4,1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.72); opacity: 0.3; }
+      to { transform: scale(1); opacity: 1; }
     }
 
     .stage-sub {
       position: relative;
       z-index: 2;
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       color: var(--muted);
-      max-width: 460px;
+      max-width: 470px;
       line-height: 1.45;
       margin: 0;
-    }
-
-    .dare-box {
-      position: relative;
-      z-index: 2;
-      margin-top: 16px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.34);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      max-width: 460px;
-      width: 100%;
-    }
-
-    .dare-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .dare-text {
-      font-size: 0.98rem;
-      font-weight: 650;
-      color: #fff;
-    }
-
-    .auto-bar-wrap {
-      position: relative;
-      z-index: 2;
-      margin-top: 16px;
-      width: 100%;
-      max-width: 340px;
-    }
-
-    .auto-bar-label {
-      font-size: 0.8rem;
-      font-weight: 650;
-      color: #ffe8a3;
-      margin-bottom: 6px;
-    }
-
-    .auto-bar {
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-    }
-
-    .auto-bar-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--gold), var(--accent));
-      border-radius: 999px;
-      transition: width 0.15s linear;
     }
 
     .eq-bars {
@@ -474,60 +469,67 @@
       align-items: flex-end;
       gap: 4px;
       height: 26px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
-
     .eq-bars span {
       width: 5px;
-      height: 8px;
       border-radius: 999px;
       background: linear-gradient(180deg, var(--play), var(--gold));
-      animation: eqBounce 0.7s ease-in-out infinite alternate;
+      animation: eqDance 0.55s ease-in-out infinite alternate;
     }
-
-    .eq-bars span:nth-child(2) { animation-delay: 0.15s; height: 18px; }
-    .eq-bars span:nth-child(3) { animation-delay: 0.3s; height: 12px; }
-    .eq-bars span:nth-child(4) { animation-delay: 0.08s; height: 22px; }
-    .eq-bars span:nth-child(5) { animation-delay: 0.24s; height: 14px; }
-
-    @keyframes eqBounce {
-      from { transform: scaleY(0.35); }
+    .eq-bars span:nth-child(1) { height: 14px; animation-delay: 0.05s; }
+    .eq-bars span:nth-child(2) { height: 24px; animation-delay: 0.18s; }
+    .eq-bars span:nth-child(3) { height: 12px; animation-delay: 0.32s; }
+    .eq-bars span:nth-child(4) { height: 26px; animation-delay: 0.12s; }
+    .eq-bars span:nth-child(5) { height: 18px; animation-delay: 0.26s; }
+    .eq-bars span:nth-child(6) { height: 22px; animation-delay: 0.09s; }
+    .eq-bars span:nth-child(7) { height: 13px; animation-delay: 0.21s; }
+    @keyframes eqDance {
+      from { transform: scaleY(0.28); }
       to { transform: scaleY(1); }
     }
 
-    /* Progress Bar */
+    .auto-bar-wrap {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      width: 100%;
+      max-width: 340px;
+    }
+    .auto-bar-label { font-size: 0.8rem; font-weight: 700; color: #ffe79e; margin-bottom: 6px; }
+    .auto-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.16); overflow: hidden; }
+    .auto-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+
+    /* Quick Speedup & Track Bar */
     .track-meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 0.85rem;
+      gap: 10px;
+      font-size: 0.84rem;
     }
-
     .track-title-now {
-      font-weight: 700;
+      font-weight: 750;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 72%;
     }
-
-    .track-time {
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-    }
-
+    .track-time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.78rem; flex-shrink: 0; }
     .progress-track {
       height: 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255,255,255,0.1);
       overflow: hidden;
-      position: relative;
       cursor: pointer;
+      margin-top: 7px;
     }
-
     .progress-fill {
       height: 100%;
       width: 0%;
@@ -535,14 +537,12 @@
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       transition: width 0.12s linear;
     }
-
-    .progress-hidden-note {
-      font-size: 0.74rem;
+    .anti-peek {
+      font-size: 0.72rem;
       color: var(--muted);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-top: -10px;
+      margin-top: -8px;
     }
 
     /* Transport */
@@ -550,37 +550,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-
-    .transport-main {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .transport-main { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
     .btn-circle {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: var(--bg-elev);
+      background: var(--elev);
       color: var(--text);
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       cursor: pointer;
       display: grid;
       place-items: center;
       transition: transform 0.12s ease, background 0.15s ease;
     }
-
-    .btn-circle:hover {
-      background: var(--bg-elev-2);
-    }
-
-    .btn-circle:active {
-      transform: scale(0.94);
-    }
+    .btn-circle:hover { background: var(--elev-2); }
+    .btn-circle:active { transform: scale(0.92); }
 
     .btn-play-primary {
       height: 54px;
@@ -588,271 +576,192 @@
       border-radius: 999px;
       border: 0;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #160c08;
-      font-size: 1rem;
-      font-weight: 800;
+      color: #1a0c08;
+      font-size: 0.98rem;
+      font-weight: 850;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      box-shadow: 0 10px 28px rgba(255, 107, 74, 0.35);
+      gap: 8px;
+      box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 42%, transparent);
       transition: transform 0.12s ease, filter 0.15s ease;
     }
-
-    .btn-play-primary:hover {
-      filter: brightness(1.06);
-    }
-
-    .btn-play-primary:active {
-      transform: scale(0.97);
-    }
-
+    .btn-play-primary:hover { filter: brightness(1.07); }
+    .btn-play-primary:active { transform: scale(0.96); }
     .btn-play-primary.is-playing {
-      background: linear-gradient(135deg, #ff546f, #ff8f65);
+      background: linear-gradient(135deg, #ff2e63, #ff7b54);
       color: #fff;
-      box-shadow: 0 10px 28px rgba(255, 59, 92, 0.35);
     }
 
-    .btn-force-stop {
-      border: 1px solid rgba(255, 59, 92, 0.4);
-      background: rgba(255, 59, 92, 0.14);
-      color: #ffb8c5;
-      height: 44px;
-      padding: 0 14px;
+    .btn-danger-soft {
+      border: 1px solid rgba(255,46,99,0.45);
+      background: rgba(255,46,99,0.16);
+      color: #ffbdce;
+      height: 42px;
+      padding: 0 13px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.79rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .btn-spin-mini {
+      border: 1px solid rgba(255,209,102,0.42);
+      background: rgba(255,209,102,0.14);
+      color: #ffe8a3;
+      height: 42px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 750;
       cursor: pointer;
     }
 
-    .btn-force-stop:hover {
-      background: rgba(255, 59, 92, 0.24);
-    }
+    .volume-wrap { display: flex; align-items: center; gap: 7px; }
+    .volume-wrap input[type="range"] { width: 92px; accent-color: var(--accent); cursor: pointer; }
 
-    .volume-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 130px;
-    }
-
-    .volume-wrap input[type="range"] {
-      width: 96px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    /* Settings section */
+    /* Settings */
     .settings-box {
       border-top: 1px solid var(--border);
-      padding-top: 16px;
+      padding-top: 14px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
-
-    @media (max-width: 580px) {
-      .settings-box {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .setting-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .setting-group.full {
-      grid-column: 1 / -1;
-    }
-
+    .setting-group { display: flex; flex-direction: column; gap: 6px; }
+    .setting-group.full { grid-column: 1 / -1; }
     .setting-label {
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.71rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--muted);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
     .chip {
       border: 1px solid var(--border);
-      background: var(--bg-elev);
+      background: var(--elev);
       color: var(--text);
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 650;
+      font-size: 0.75rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
-
-    .chip:hover {
-      background: var(--bg-elev-2);
-    }
-
+    .chip:hover { background: var(--elev-2); }
     .chip.active {
-      background: rgba(255, 107, 74, 0.22);
+      background: color-mix(in srgb, var(--accent) 26%, transparent);
       border-color: var(--accent);
-      color: #ffd3c7;
+      color: #ffe2d8;
     }
 
     .custom-range-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-top: 4px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
-
     .custom-range-row input[type="number"] {
-      width: 64px;
-      padding: 6px 8px;
+      width: 60px;
+      padding: 5px 7px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(0,0,0,0.4);
       color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 650;
+      font-weight: 700;
       text-align: center;
     }
-
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 11px 14px; }
     .toggle {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--text);
+      gap: 7px;
+      font-size: 0.78rem;
       cursor: pointer;
       user-select: none;
     }
+    .toggle input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
 
-    .toggle input {
-      accent-color: var(--accent);
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
-
-    /* Right Panel */
-    .side-card {
-      display: flex;
-      flex-direction: column;
-      max-height: 760px;
-    }
-
+    /* Side Panel */
+    .side-card { display: flex; flex-direction: column; max-height: 780px; }
     .tab-bar {
       display: flex;
       border-bottom: 1px solid var(--border);
-      padding: 8px 10px 0;
-      gap: 4px;
+      padding: 6px 8px 0;
+      gap: 3px;
     }
-
     .tab-btn {
       flex: 1;
       border: 0;
       background: transparent;
       color: var(--muted);
-      padding: 10px 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      padding: 10px 6px;
+      font-size: 0.79rem;
+      font-weight: 750;
       cursor: pointer;
       border-bottom: 2px solid transparent;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
-
-    .tab-btn.active {
-      color: var(--text);
-      border-bottom-color: var(--accent);
-    }
-
+    .tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
     .tab-panel {
       display: none;
-      padding: 16px;
+      padding: 14px;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       overflow-y: auto;
     }
+    .tab-panel.active { display: flex; }
 
-    .tab-panel.active {
-      display: flex;
-    }
-
-    /* Upload Dropzone */
+    /* Playlist */
     .dropzone {
-      border: 1.5px dashed rgba(255, 255, 255, 0.22);
+      border: 1.5px dashed rgba(255,255,255,0.24);
       border-radius: 16px;
-      padding: 18px 14px;
+      padding: 16px 12px;
       text-align: center;
-      background: rgba(255, 255, 255, 0.025);
-      transition: all 0.18s ease;
+      background: rgba(255,255,255,0.03);
       cursor: pointer;
+      transition: all 0.16s ease;
     }
-
     .dropzone.dragover {
       border-color: var(--accent);
-      background: rgba(255, 107, 74, 0.12);
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
       transform: scale(1.01);
     }
-
-    .dropzone-title {
-      font-size: 0.92rem;
-      font-weight: 750;
-      margin-bottom: 4px;
-    }
-
-    .dropzone-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .dropzone-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .dropzone-title { font-size: 0.9rem; font-weight: 800; margin-bottom: 3px; }
+    .dropzone-sub { font-size: 0.73rem; color: var(--muted); margin-bottom: 10px; }
+    .dropzone-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; }
 
     .btn-sm {
       border: 1px solid var(--border);
-      background: var(--bg-elev-2);
+      background: var(--elev-2);
       color: var(--text);
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      transition: transform 0.1s ease, filter 0.14s ease;
     }
-
+    .btn-sm:active { transform: scale(0.95); }
+    .btn-sm:hover { filter: brightness(1.1); }
     .btn-sm.primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #160c08;
+      color: #180c08;
       border: 0;
     }
-
-    .btn-sm:hover {
-      filter: brightness(1.08);
+    .btn-sm.gold {
+      background: linear-gradient(135deg, #ffd166, #ff9f1c);
+      color: #1d1103;
+      border: 0;
     }
 
     .queue-header {
@@ -860,91 +769,43 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
-
-    .queue-actions {
-      display: flex;
-      gap: 6px;
-    }
-
-    .playlist {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
+    .playlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
     .track-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 10px;
+      gap: 9px;
+      padding: 9px;
       border-radius: 13px;
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(255,255,255,0.038);
       border: 1px solid transparent;
-      transition: all 0.14s ease;
       cursor: pointer;
+      transition: all 0.14s ease;
     }
-
-    .track-item:hover {
-      background: rgba(255, 255, 255, 0.065);
-    }
-
+    .track-item:hover { background: rgba(255,255,255,0.075); }
     .track-item.active {
-      background: rgba(255, 107, 74, 0.14);
-      border-color: rgba(255, 107, 74, 0.45);
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
     }
-
     .track-num {
       width: 24px;
       height: 24px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255,255,255,0.08);
       display: grid;
       place-items: center;
-      font-size: 0.74rem;
-      font-weight: 750;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .track-item.active .track-num {
-      background: var(--accent);
-      color: #160c08;
-    }
-
-    .track-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .track-name {
-      font-size: 0.85rem;
-      font-weight: 650;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .track-sub {
       font-size: 0.72rem;
+      font-weight: 800;
       color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mini-btns {
-      display: flex;
-      align-items: center;
-      gap: 2px;
       flex-shrink: 0;
     }
-
+    .track-item.active .track-num { background: var(--accent); color: #190b08; }
+    .track-info { flex: 1; min-width: 0; }
+    .track-name { font-size: 0.83rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-sub { font-size: 0.7rem; color: var(--muted); }
+    .mini-btns { display: flex; gap: 2px; flex-shrink: 0; }
     .mini-btn {
       width: 26px;
       height: 26px;
@@ -957,218 +818,375 @@
       display: grid;
       place-items: center;
     }
+    .mini-btn:hover { background: rgba(255,255,255,0.12); color: var(--text); }
+    .mini-btn.del:hover { background: rgba(255,46,99,0.25); color: #ffa6bc; }
+    .empty-state { text-align: center; padding: 18px 8px; color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
 
-    .mini-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--text);
-    }
-
-    .mini-btn.del:hover {
-      background: rgba(255, 59, 92, 0.25);
-      color: #ff9eb0;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 20px 10px;
-      color: var(--muted);
-      font-size: 0.82rem;
-      line-height: 1.5;
-    }
-
-    /* Players & Dares */
-    .player-add-row {
+    /* Challenges Tab */
+    .challenge-list { display: flex; flex-direction: column; gap: 6px; }
+    .ch-item {
       display: flex;
+      align-items: flex-start;
       gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.79rem;
+      line-height: 1.38;
     }
+    .ch-item.used { opacity: 0.48; }
+    .ch-tag {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .tag-funny { background: rgba(56,189,248,0.2); color: #90dcff; }
+    .tag-wild { background: rgba(255,46,99,0.22); color: #ffadc2; }
+    .tag-music { background: rgba(168,85,247,0.24); color: #dfb8ff; }
+    .tag-fast { background: rgba(34,243,161,0.2); color: #8dffcf; }
+    .tag-nye { background: rgba(255,209,102,0.24); color: #ffe79e; }
+    .tag-custom { background: rgba(255,255,255,0.16); color: #fff; }
+    .ch-body { flex: 1; }
+    .ch-meta { font-size: 0.67rem; color: var(--muted); margin-top: 2px; }
 
-    .text-input {
-      flex: 1;
-      padding: 9px 12px;
+    .add-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .text-input, .select-input {
+      padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(0,0,0,0.4);
       color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
+    .text-input { flex: 1; min-width: 140px; }
 
-    .player-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
+    /* Players Tab */
+    .player-list { display: flex; flex-direction: column; gap: 6px; }
     .player-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 11px;
+      gap: 8px;
+      padding: 8px 10px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255,255,255,0.04);
       border: 1px solid var(--border);
     }
-
-    .player-row.out {
-      opacity: 0.45;
-    }
-
-    .player-row.out .player-name {
-      text-decoration: line-through;
-    }
-
-    .player-row.winner {
-      background: rgba(255, 209, 102, 0.18);
-      border-color: var(--gold);
-    }
-
-    .player-name {
-      flex: 1;
-      font-size: 0.88rem;
-      font-weight: 650;
-    }
-
+    .player-row.out { opacity: 0.44; }
+    .player-row.out .player-name { text-decoration: line-through; }
+    .player-row.winner { background: rgba(255,209,102,0.2); border-color: var(--gold); }
+    .player-name { flex: 1; font-size: 0.86rem; font-weight: 700; }
     .winner-banner {
-      padding: 12px 14px;
+      padding: 12px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(255, 209, 102, 0.25), rgba(255, 107, 74, 0.2));
-      border: 1px solid rgba(255, 209, 102, 0.55);
+      background: linear-gradient(135deg, rgba(255,209,102,0.28), rgba(255,95,109,0.22));
+      border: 1px solid rgba(255,209,102,0.65);
       text-align: center;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 0.96rem;
     }
-
-    .dares-area {
-      width: 100%;
-      min-height: 110px;
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.35);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.8rem;
-      line-height: 1.5;
-      resize: vertical;
+    .history-list { display: flex; flex-direction: column; gap: 5px; font-size: 0.75rem; color: var(--muted); }
+    .hist-item {
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.03);
+      border-left: 3px solid var(--accent);
     }
+
+    /* CHALLENGE ROULETTE OVERLAY */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(7, 4, 15, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 26px;
+      padding: 24px 20px 20px;
+      background: linear-gradient(160deg, rgba(35, 16, 46, 0.96), rgba(14, 11, 28, 0.98));
+      border: 1.5px solid rgba(255, 95, 109, 0.55);
+      box-shadow: 0 30px 90px rgba(0,0,0,0.7), 0 0 60px rgba(255, 46, 99, 0.28);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: modalBounce 0.36s cubic-bezier(.18,1.35,.4,1);
+    }
+    @keyframes modalBounce {
+      from { transform: scale(0.75) translateY(20px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .modal-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 850;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background: rgba(255, 46, 99, 0.28);
+      color: #ffccd9;
+      margin-bottom: 10px;
+    }
+    .modal-title {
+      font-size: clamp(1.7rem, 5vw, 2.2rem);
+      font-weight: 900;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .roulette-box {
+      border-radius: 18px;
+      padding: 20px 16px;
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1.5px solid rgba(255, 209, 102, 0.4);
+      position: relative;
+      transition: transform 0.14s ease, border-color 0.25s ease;
+    }
+    .roulette-box.spinning {
+      border-color: var(--cyan);
+      box-shadow: inset 0 0 36px rgba(56, 189, 248, 0.22);
+    }
+    .roulette-box.locked {
+      border-color: var(--gold);
+      box-shadow: 0 0 36px rgba(255, 209, 102, 0.35), inset 0 0 28px rgba(255, 209, 102, 0.15);
+      animation: lockBump 0.36s cubic-bezier(.18,1.4,.4,1);
+    }
+    @keyframes lockBump {
+      0% { transform: scale(0.92); }
+      55% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .roulette-text {
+      font-size: clamp(1.06rem, 3.2vw, 1.32rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #fff;
+    }
+    .modal-timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .timer-pill {
+      font-size: 1.15rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      background: rgba(255,209,102,0.14);
+      border: 1px solid rgba(255,209,102,0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .caught-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .caught-label { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .caught-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; }
+    .caught-chip {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.07);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .caught-chip.selected {
+      background: rgba(255,46,99,0.34);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .modal-auto-note { font-size: 0.76rem; color: #ffe79e; margin-top: 10px; font-weight: 700; }
+
+    /* Winner Trophy */
+    .winner-card {
+      border-color: rgba(255, 209, 102, 0.8);
+      background: linear-gradient(160deg, rgba(56, 38, 8, 0.96), rgba(20, 12, 26, 0.98));
+      box-shadow: 0 30px 90px rgba(0,0,0,0.7), 0 0 70px rgba(255, 209, 102, 0.42);
+    }
+    .trophy { font-size: 64px; animation: trophyBounce 1s ease-in-out infinite alternate; }
+    @keyframes trophyBounce { from { transform: translateY(0) scale(1); } to { transform: translateY(-8px) scale(1.08); } }
 
     .footer-hints {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
       gap: 8px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--muted);
       padding: 0 4px;
     }
-
     .kbd {
-      display: inline-block;
       padding: 1px 6px;
       border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.06);
       font-family: ui-monospace, SFMono-Regular, monospace;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text);
     }
-
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: rgba(20, 17, 30, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(18, 14, 30, 0.96);
+      border: 1px solid rgba(255,255,255,0.18);
       color: var(--text);
-      padding: 10px 16px;
+      padding: 9px 16px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 650;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
       opacity: 0;
       pointer-events: none;
       transition: all 0.22s ease;
       z-index: 1000;
+      max-width: 92vw;
+      text-align: center;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+      .side-card { max-height: none; }
+    }
+    @media (max-width: 580px) {
+      .app { padding: 11px 11px 32px; gap: 11px; }
+      .stage-card { padding: 14px; }
+      .stage-visual { min-height: 230px; padding: 18px 12px; }
+      .disc-wrap { width: 92px; height: 92px; }
+      .disc { width: 86px; height: 86px; }
+      .disc-inner { font-size: 32px; }
+      .settings-box { grid-template-columns: 1fr; }
+      .btn-play-primary { padding: 0 20px; height: 50px; }
     }
   </style>
 </head>
-<body>
+<body data-theme="neon">
+  <canvas id="fxCanvas"></canvas>
+
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">🎶</div>
+        <div class="brand-icon" aria-hidden="true">🎉</div>
         <div>
           <h1>Passing the Pillow</h1>
           <div class="brand-sub">
-            <span>Auto-stopping party music player</span>
-            <span class="pill-badge">● 100% Local · Offline</span>
+            <span>Party Music Stopper + Challenge Roulette</span>
+            <span class="badge">● 100% Local · Offline</span>
           </div>
         </div>
       </div>
 
-      <div class="topbar-actions">
-        <div class="mode-switch" role="tablist" aria-label="Playback Mode">
-          <button class="mode-btn active" id="modePillowBtn" type="button">Pillow Mode</button>
-          <button class="mode-btn" id="modeNormalBtn" type="button">Normal Player</button>
+      <div class="topbar-right">
+        <div class="theme-dots" title="Switch party theme">
+          <button class="theme-dot active" data-t="neon" type="button" aria-label="Neon theme"></button>
+          <button class="theme-dot" data-t="gold" type="button" aria-label="Champagne Gold theme"></button>
+          <button class="theme-dot" data-t="disco" type="button" aria-label="Disco theme"></button>
         </div>
-        <button class="icon-btn" id="fullscreenBtn" type="button" title="Toggle Fullscreen (F)">⛶ Fullscreen</button>
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn active" id="modePillowBtn" type="button">Pillow Mode</button>
+          <button class="mode-btn" id="modeNormalBtn" type="button">Normal</button>
+        </div>
+        <button class="icon-btn" id="fullscreenBtn" type="button" title="Fullscreen (F)">⛶</button>
       </div>
     </header>
 
     <main class="grid">
-      <!-- LEFT: STAGE + CONTROLS + PILLOW SETTINGS -->
+      <!-- STAGE -->
       <section class="card stage-card">
-        <div class="stage-visual" id="stageVisual" role="button" tabindex="0" aria-label="Tap to start or continue round">
-          <div class="pulse-ring"></div>
-          <div class="pulse-ring r2"></div>
+        <div class="stage-visual" id="stageVisual" role="button" tabindex="0">
+          <div class="disc-wrap">
+            <div class="halo"></div>
+            <div class="halo h2"></div>
+            <div class="disc"><div class="disc-inner"><span class="disc-emoji" id="discEmoji">🛋️</span></div></div>
+          </div>
 
-          <div class="stage-status-chip" id="statusChip">
+          <div class="status-chip">
             <span class="status-dot"></span>
             <span id="statusText">Ready · Round 1</span>
           </div>
-
-          <h2 class="stage-headline" id="stageHeadline">Pass the Pillow</h2>
+          <h2 class="stage-headline" id="stageHeadline">Pass the Pillow!</h2>
           <p class="stage-sub" id="stageSub">
-            Drop your MP3/M4A/WAV songs on the right (or hit "Add Party Beats" to test right now), then press Start. Nobody needs to sit out!
+            Add your own MP3/M4A songs (or tap "Add Party Beats"), hit Start, and pass! When it stops, the Challenge Roulette picks a crazy dare for whoever got caught.
           </p>
 
           <div class="eq-bars" id="eqBars" style="display:none;" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span>
-          </div>
-
-          <div class="dare-box" id="dareBox" style="display:none;">
-            <div class="dare-label">🎲 Round Dare</div>
-            <div class="dare-text" id="dareText"></div>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
 
           <div class="auto-bar-wrap" id="autoBarWrap" style="display:none;">
-            <div class="auto-bar-label" id="autoBarLabel">Next round starts in 10s...</div>
+            <div class="auto-bar-label" id="autoBarLabel">Next round in 10s...</div>
             <div class="auto-bar"><div class="auto-bar-fill" id="autoBarFill"></div></div>
           </div>
         </div>
 
-        <!-- Track Info & Progress -->
         <div>
           <div class="track-meta-row">
             <div class="track-title-now" id="nowTitle">No songs loaded yet</div>
             <div class="track-time" id="nowTime">0:00 / 0:00</div>
           </div>
-          <div class="progress-track" id="progressTrack" style="margin-top:8px;">
+          <div class="progress-track" id="progressTrack">
             <div class="progress-fill" id="progressFill"></div>
           </div>
         </div>
-        <div class="progress-hidden-note" id="antiPeekNote" style="display:none;">
-          <span>🙈 Timer hidden in Pillow Mode so nobody cheats!</span>
+        <div class="anti-peek" id="antiPeekNote" style="display:none;">
+          <span>🙈 Timer hidden so nobody cheats!</span>
           <span id="roundCounter">Round 1</span>
         </div>
 
-        <!-- Transport Controls -->
         <div class="controls">
           <div class="transport-main">
             <button class="btn-circle" id="prevBtn" type="button" title="Previous song">⏮</button>
@@ -1177,16 +1195,17 @@
               <span id="playLabel">Start Round</span>
             </button>
             <button class="btn-circle" id="nextBtn" type="button" title="Next song">⏭</button>
-            <button class="btn-force-stop" id="forceStopBtn" type="button" style="display:none;" title="Trigger stop right now">⚡ Stop Now</button>
+            <button class="btn-danger-soft" id="forceStopBtn" type="button" style="display:none;">⚡ Stop Now</button>
+            <button class="btn-spin-mini" id="spinAnytimeBtn" type="button" title="Spin a crazy challenge right now">🎲 Dare Spin</button>
           </div>
 
           <div class="volume-wrap">
-            <button class="mini-btn" id="muteBtn" type="button" title="Mute / Unmute (M)">🔊</button>
+            <button class="mini-btn" id="muteBtn" type="button" title="Mute (M)">🔊</button>
             <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.95" aria-label="Volume" />
           </div>
         </div>
 
-        <!-- Pillow Mode Settings -->
+        <!-- Settings -->
         <div class="settings-box" id="pillowSettings">
           <div class="setting-group full">
             <div class="setting-label">
@@ -1208,48 +1227,63 @@
           </div>
 
           <div class="setting-group">
-            <div class="setting-label">
-              <span>Auto-Resume (Hands-Free!)</span>
-            </div>
+            <div class="setting-label"><span>Auto-Resume (Hands-Free)</span></div>
             <div class="chip-row" id="autoResumeChips">
-              <button class="chip" data-auto="0" type="button">Manual</button>
-              <button class="chip" data-auto="5" type="button">5s</button>
-              <button class="chip active" data-auto="10" type="button">10s</button>
-              <button class="chip" data-auto="15" type="button">15s</button>
-              <button class="chip" data-auto="25" type="button">25s</button>
+              <button class="chip active" data-auto="0" type="button">Manual</button>
+              <button class="chip" data-auto="8" type="button">8s</button>
+              <button class="chip" data-auto="12" type="button">12s</button>
+              <button class="chip" data-auto="20" type="button">20s</button>
+              <button class="chip" data-auto="30" type="button">30s</button>
             </div>
           </div>
 
           <div class="setting-group">
             <div class="setting-label">
-              <span>Stop Sound Effect</span>
-              <button class="mini-btn" id="testSfxBtn" type="button" title="Preview sound" style="width:auto;padding:0 6px;font-size:0.72rem;">▶ Test</button>
+              <span>Stop Sound</span>
+              <button class="mini-btn" id="testSfxBtn" type="button" style="width:auto;padding:0 6px;font-size:0.7rem;">▶ Test</button>
             </div>
             <div class="chip-row" id="sfxChips">
-              <button class="chip active" data-sfx="buzzer" type="button">Buzzer</button>
-              <button class="chip" data-sfx="airhorn" type="button">Airhorn</button>
+              <button class="chip active" data-sfx="airhorn" type="button">Airhorn</button>
+              <button class="chip" data-sfx="buzzer" type="button">Buzzer</button>
               <button class="chip" data-sfx="scratch" type="button">Scratch</button>
               <button class="chip" data-sfx="silent" type="button">Silent</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <div class="setting-label"><span>Fake-Out Stops (JK! 😂)</span></div>
+            <div class="chip-row" id="fakeoutChips">
+              <button class="chip" data-fake="0" type="button">Off</button>
+              <button class="chip active" data-fake="0.25" type="button">Rare (25%)</button>
+              <button class="chip" data-fake="0.5" type="button">Chaos (50%)</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <div class="setting-label"><span>Quick Switches</span></div>
+            <div class="toggle-row">
+              <label class="toggle"><input type="checkbox" id="speedUp" /> Speed-up rounds</label>
+              <label class="toggle"><input type="checkbox" id="hideTimer" checked /> Hide timer</label>
             </div>
           </div>
 
           <div class="setting-group full">
             <div class="toggle-row">
               <label class="toggle"><input type="checkbox" id="resumeContinue" checked /> Resume same song</label>
-              <label class="toggle"><input type="checkbox" id="hideTimer" checked /> Hide song timer</label>
               <label class="toggle"><input type="checkbox" id="countdownBeep" checked /> 3-2-1 start beep</label>
-              <label class="toggle"><input type="checkbox" id="showDare" checked /> Show fun dare on STOP</label>
+              <label class="toggle"><input type="checkbox" id="showDare" checked /> Auto-spin challenge on STOP</label>
               <label class="toggle"><input type="checkbox" id="loopPlaylist" checked /> Loop playlist</label>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- RIGHT: PLAYLIST & PLAYERS/DARES -->
+      <!-- RIGHT TABS -->
       <aside class="card side-card">
         <div class="tab-bar">
-          <button class="tab-btn active" data-tab="playlist" type="button">🎵 Playlist (<span id="songCount">0</span>)</button>
-          <button class="tab-btn" data-tab="players" type="button">👥 Players & Dares</button>
+          <button class="tab-btn active" data-tab="playlist" type="button">🎵 Songs (<span id="songCount">0</span>)</button>
+          <button class="tab-btn" data-tab="challenges" type="button">🔥 Dares (<span id="challengeCount">0</span>)</button>
+          <button class="tab-btn" data-tab="players" type="button">👥 Players</button>
         </div>
 
         <!-- Playlist Tab -->
@@ -1257,7 +1291,7 @@
           <div class="dropzone" id="dropzone">
             <input type="file" id="fileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus" multiple hidden />
             <div class="dropzone-title">Drop 5–10 songs here</div>
-            <div class="dropzone-sub">MP3, M4A, WAV, OGG, FLAC · Stays 100% on your device (never uploaded)</div>
+            <div class="dropzone-sub">MP3, M4A, WAV, OGG, FLAC · Plays 100% locally (never uploaded)</div>
             <div class="dropzone-actions">
               <button class="btn-sm primary" id="addFilesBtn" type="button">＋ Add Music Files</button>
               <button class="btn-sm" id="addBeatsBtn" type="button">🥁 Add Party Beats</button>
@@ -1266,29 +1300,57 @@
 
           <div class="queue-header">
             <span id="queueStats">0 songs · plays in order</span>
-            <div class="queue-actions">
-              <button class="btn-sm" id="shuffleBtn" type="button" title="Shuffle playlist order">🔀 Shuffle</button>
-              <button class="btn-sm" id="clearSongsBtn" type="button" title="Clear all songs">Clear</button>
+            <div style="display:flex;gap:5px;">
+              <button class="btn-sm" id="shuffleBtn" type="button">🔀 Shuffle</button>
+              <button class="btn-sm" id="clearSongsBtn" type="button">Clear</button>
             </div>
           </div>
 
           <ul class="playlist" id="playlistEl"></ul>
           <div class="empty-state" id="emptyPlaylist">
-            No songs added yet.<br />
-            Upload your own files above, or click <strong>Add Party Beats</strong> to play immediately with built-in copyright-free grooves!
+            No songs yet.<br />Add your phone/laptop music files above, or tap <strong>Add Party Beats</strong> to play immediately with built-in grooves!
           </div>
         </div>
 
-        <!-- Players & Dares Tab -->
+        <!-- Challenges Tab -->
+        <div class="tab-panel" id="tab-challenges">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span class="setting-label">Pick Categories</span>
+            <button class="btn-sm gold" id="spinWheelBtn" type="button">🎰 Spin Challenge Now</button>
+          </div>
+
+          <div class="chip-row" id="catFilterChips">
+            <button class="chip active" data-cat="funny" type="button">😂 Funny</button>
+            <button class="chip active" data-cat="wild" type="button">🔥 Wild</button>
+            <button class="chip active" data-cat="music" type="button">🎤 Musical</button>
+            <button class="chip active" data-cat="fast" type="button">⚡ Fast 15s</button>
+            <button class="chip active" data-cat="nye" type="button">🥂 NYE 2027</button>
+            <button class="chip active" data-cat="custom" type="button">⭐ Custom</button>
+          </div>
+
+          <div class="add-row">
+            <input class="text-input" id="newChallengeInput" type="text" placeholder="Add your own crazy challenge..." maxlength="140" />
+            <button class="btn-sm primary" id="addChallengeBtn" type="button">Add</button>
+          </div>
+
+          <div class="queue-header">
+            <span id="challengeDeckStats">Ready to spin</span>
+            <button class="btn-sm" id="resetDeckBtn" type="button">↺ Reset Used</button>
+          </div>
+
+          <div class="challenge-list" id="challengeList"></div>
+        </div>
+
+        <!-- Players Tab -->
         <div class="tab-panel" id="tab-players">
           <div id="winnerBanner" class="winner-banner" style="display:none;"></div>
 
           <div class="setting-label">
             <span>Players in the Circle</span>
-            <button class="btn-sm" id="resetPlayersBtn" type="button">↺ Reset All</button>
+            <button class="btn-sm" id="resetPlayersBtn" type="button">↺ New Game</button>
           </div>
 
-          <div class="player-add-row">
+          <div class="add-row">
             <input class="text-input" id="playerInput" type="text" placeholder="Add player name..." maxlength="24" />
             <button class="btn-sm primary" id="addPlayerBtn" type="button">Add</button>
           </div>
@@ -1296,22 +1358,74 @@
           <div class="player-list" id="playerList"></div>
 
           <div class="setting-label" style="margin-top:8px;">
-            <span>Custom Dares (one per line)</span>
+            <span>Round Log</span>
+            <button class="btn-sm" id="clearHistoryBtn" type="button">Clear</button>
           </div>
-          <textarea class="dares-area" id="daresInput"></textarea>
+          <div class="history-list" id="historyList">
+            <div style="font-size:0.75rem;color:var(--muted);">No rounds played yet. Start Passing the Pillow!</div>
+          </div>
         </div>
       </aside>
     </main>
 
     <footer class="footer-hints">
       <div>
-        Keys: <span class="kbd">Space</span> Play / Pause / Next Round ·
-        <span class="kbd">←</span> <span class="kbd">→</span> Switch song ·
+        Keys: <span class="kbd">Space</span> Start / Pause / Next ·
+        <span class="kbd">←</span> <span class="kbd">→</span> Song ·
+        <span class="kbd">D</span> Spin Dare ·
         <span class="kbd">M</span> Mute ·
         <span class="kbd">F</span> Fullscreen
       </div>
-      <div>Songs are saved locally in your browser via IndexedDB so a refresh won't wipe your list.</div>
+      <div>Songs &amp; custom dares save locally in your browser (IndexedDB + localStorage).</div>
     </footer>
+  </div>
+
+  <!-- CHALLENGE ROULETTE MODAL -->
+  <div class="modal-backdrop" id="challengeModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">×</button>
+      <div class="modal-kicker" id="modalKicker">🚨 CAUGHT OUT · ROUND 1</div>
+      <h3 class="modal-title" id="modalTitle">Choosing Your Fate...</h3>
+
+      <div class="roulette-box" id="rouletteBox">
+        <span class="ch-tag tag-nye" id="modalCatTag">SPINNING</span>
+        <div class="roulette-text" id="modalChallengeText">HOLD ON...</div>
+      </div>
+
+      <div class="modal-timer-row" id="modalTimerRow" style="display:none;">
+        <span class="timer-pill" id="challengeTimerVal">15s</span>
+        <button class="btn-sm gold" id="startTimerBtn" type="button">▶ Start Timer</button>
+      </div>
+
+      <div class="caught-section" id="caughtSection">
+        <div class="caught-label">Tap who got caught (marks them out or logs dare):</div>
+        <div class="caught-chips" id="caughtChips"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-sm" id="rerollBtn" type="button">🔄 Re-roll</button>
+        <button class="btn-sm" id="markOutDoneBtn" type="button" style="display:none;">❌ Out + Done</button>
+        <button class="btn-sm gold" id="doneChallengeBtn" type="button">✅ Done!</button>
+        <button class="btn-sm primary" id="modalNextRoundBtn" type="button">▶ Next Round</button>
+      </div>
+      <div class="modal-auto-note" id="modalAutoNote" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- WINNER MODAL -->
+  <div class="modal-backdrop" id="winnerModal" role="dialog" aria-modal="true">
+    <div class="modal-card winner-card">
+      <div class="trophy">🏆</div>
+      <div class="modal-kicker" style="background:rgba(255,209,102,0.28);color:#ffe9a6;">CHAMPION OF THE NIGHT</div>
+      <h3 class="modal-title" id="winnerModalName">Winner!</h3>
+      <p style="color:var(--muted);font-size:0.9rem;margin:0 0 18px;">
+        Last player standing! Everyone else gives them a 10-second standing ovation (and crowns them Passing the Pillow Legend of 2027!).
+      </p>
+      <div class="modal-actions">
+        <button class="btn-sm gold" id="winnerNewGameBtn" type="button">🔁 Play Again</button>
+        <button class="btn-sm" id="winnerCloseBtn" type="button">Close</button>
+      </div>
+    </div>
   </div>
 
   <audio id="audioPlayer" preload="auto" playsinline></audio>
@@ -1320,35 +1434,97 @@
   <script>
     (() => {
       // ============================================================
-      // Defaults & State
+      // Crazy Challenges Library (45 built-in, safe & hilarious!)
       // ============================================================
-      const DEFAULT_DARES = [
-        "Sing the next line of the song out loud!",
-        "Do your best 10-second dance move in the center.",
-        "Speak in a movie-trailer voice until the next STOP.",
-        "Give a dramatic 2027 New Year's resolution!",
-        "Swap seats with the person across from you.",
-        "Answer one rapid-fire truth question from the group.",
-        "Do 5 squats (or pretend you're hosting a TV show)!",
-        "Compliment the person on your left in the funniest way.",
-        "Imitate your favorite animal or celebrity for 5 seconds.",
-        "Pick the next song order or keep the pillow for 2 rounds!"
+      const CAT_META = {
+        funny: { label: "Funny", cls: "tag-funny" },
+        wild: { label: "Wild", cls: "tag-wild" },
+        music: { label: "Musical", cls: "tag-music" },
+        fast: { label: "Fast 15s", cls: "tag-fast" },
+        nye: { label: "NYE 2027", cls: "tag-nye" },
+        custom: { label: "Custom", cls: "tag-custom" }
+      };
+
+      const BUILTIN_CHALLENGES = [
+        // 😂 Funny
+        { id: "f1", cat: "funny", text: "Speak strictly like a dramatic movie-trailer narrator until the next STOP!", secs: 0 },
+        { id: "f2", cat: "funny", text: "Hold a straight face for 20 seconds while everyone tries their hardest to make you laugh.", secs: 20 },
+        { id: "f3", cat: "funny", text: "Walk across the room like a runway supermodel wearing invisible high heels and strike 3 poses.", secs: 0 },
+        { id: "f4", cat: "funny", text: "Act out your favorite Bollywood/Hollywood dramatic slow-motion scene with zero words.", secs: 15 },
+        { id: "f5", cat: "funny", text: "Describe your day using only ridiculous animal noises and hand gestures.", secs: 15 },
+        { id: "f6", cat: "funny", text: "Give the pillow a heartfelt 15-second Oscar acceptance speech thanking it for changing your life.", secs: 15 },
+        { id: "f7", cat: "funny", text: "Do your absolute best evil-villain laugh for 5 full seconds straight.", secs: 0 },
+        { id: "f8", cat: "funny", text: "Compliment the person on your left like they are a priceless antique vase.", secs: 0 },
+        { id: "f9", cat: "funny", text: "Pretend you're a frantic sports commentator narrating the person across from you sitting down.", secs: 15 },
+        { id: "f10", cat: "funny", text: "You can't say the words 'YES' or 'NO' until the next time the music stops (group quizzes you!).", secs: 0 },
+
+        // 🔥 Wild / Hilarious
+        { id: "w1", cat: "wild", text: "Let the person on your right pick your phone lock-screen selfie pose — take it together right now!", secs: 0 },
+        { id: "w2", cat: "wild", text: "Read aloud the last 3 emojis you used and invent a dramatic soap-opera plot around them.", secs: 0 },
+        { id: "w3", cat: "wild", text: "Rank everyone in the room by 'who survives a zombie apocalypse longest' and defend your #4 pick!", secs: 0 },
+        { id: "w4", cat: "wild", text: "Swap your seating spot with someone AND steal their pillow-passing strategy for 2 rounds.", secs: 0 },
+        { id: "w5", cat: "wild", text: "Tell the group your funniest embarrassing story from this year — no skipping!", secs: 0 },
+        { id: "w6", cat: "wild", text: "Spin around 5 times, stop, and try to touch the ceiling while shouting 'HAPPY NEW YEAR!'", secs: 0 },
+        { id: "w7", cat: "wild", text: "Balance the pillow on your head without hands until the next music STOP — if it falls, double dare!", secs: 0 },
+        { id: "w8", cat: "wild", text: "Let the group choose a random word; you must sneak it into every sentence until next STOP.", secs: 0 },
+        { id: "w9", cat: "wild", text: "Reveal the most absurd screenshot or meme currently saved in your phone gallery (or act it out!).", secs: 0 },
+        { id: "w10", cat: "wild", text: "Speak in a dramatic fake British or cartoon accent for the next 2 full rounds.", secs: 0 },
+
+        // 🎤 Musical
+        { id: "m1", cat: "music", text: "Belt out the chorus of the LAST song you listened to — full passion, zero shyness!", secs: 0 },
+        { id: "m2", cat: "music", text: "Freestyle a 15-second rap about the snacks, room, and players right here!", secs: 15 },
+        { id: "m3", cat: "music", text: "Hum a famous hit song with your mouth closed until someone guesses it correctly!", secs: 25 },
+        { id: "m4", cat: "music", text: "Sing 'Happy Birthday' like an intense opera superstar waving imaginary roses.", secs: 0 },
+        { id: "m5", cat: "music", text: "Do a dramatic 15-second air-guitar / invisible-drums solo to imaginary stadium fans.", secs: 15 },
+        { id: "m6", cat: "music", text: "Invent a 10-second catchy commercial jingle selling a totally useless object near you.", secs: 15 },
+        { id: "m7", cat: "music", text: "Sing the next 2 lines of whatever song is playing — even if you don't know the lyrics!", secs: 0 },
+        { id: "m8", cat: "music", text: "Dance in extreme slow motion while the group cheers you on for 15 seconds.", secs: 15 },
+        { id: "m9", cat: "music", text: "Beatbox for 10 seconds while the person on your right busts a dance move!", secs: 10 },
+
+        // ⚡ Fast 15s
+        { id: "q1", cat: "fast", text: "Name 7 foods that are YELLOW before the timer hits zero!", secs: 15 },
+        { id: "q2", cat: "fast", text: "Do 10 jumping jacks while shouting each player's name!", secs: 15 },
+        { id: "q3", cat: "fast", text: "Name 5 movies starting with the letter 'S' in 15 seconds!", secs: 15 },
+        { id: "q4", cat: "fast", text: "Hold a wall-sit or squat pose for 20 seconds straight — no wobbling!", secs: 20 },
+        { id: "q5", cat: "fast", text: "Say the alphabet backwards from Z to M without stumbling!", secs: 15 },
+        { id: "q6", cat: "fast", text: "Stand on one leg with your eyes closed for 15 full seconds!", secs: 15 },
+        { id: "q7", cat: "fast", text: "Say 'Red lorry, yellow lorry' 5 times super fast without laughing!", secs: 15 },
+        { id: "q8", cat: "fast", text: "Name 6 countries in Asia before time runs out!", secs: 15 },
+        { id: "q9", cat: "fast", text: "Do 8 goofy dance moves — a brand-new pose every 2 seconds!", secs: 15 },
+
+        // 🥂 NYE 2027
+        { id: "n1", cat: "nye", text: "Deliver a wildly unrealistic 2027 New Year's resolution with total deadpan seriousness!", secs: 0 },
+        { id: "n2", cat: "nye", text: "Give a 2026 'Best Plot Twist' award speech to someone else in the room!", secs: 15 },
+        { id: "n3", cat: "nye", text: "Predict one hilarious thing that will definitely happen to the group in 2027!", secs: 0 },
+        { id: "n4", cat: "nye", text: "Lead a dramatic fake midnight countdown from 5 to 1 — everyone throws hands up & cheers!", secs: 10 },
+        { id: "n5", cat: "nye", text: "Raise an imaginary champagne glass and give a classy 2-sentence toast to tonight's crew!", secs: 0 },
+        { id: "n6", cat: "nye", text: "Name your #1 song of 2026 and dance to 10 seconds of your mental replay of it!", secs: 10 },
+        { id: "n7", cat: "nye", text: "Confess one tiny habit you promise to laugh off and leave behind in 2026!", secs: 0 }
       ];
 
-      const STORAGE_KEY = "passing_pillow_prefs_v1";
+      const BUILTIN_BEATS = [
+        { id: "beat-funk", name: "Midnight Funk Pulse (Built-in)", bpm: 120, style: "funk" },
+        { id: "beat-synth", name: "NYE Synth Groove (Built-in)", bpm: 128, style: "synth" },
+        { id: "beat-clap", name: "House Clap Bounce (Built-in)", bpm: 116, style: "clap" }
+      ];
+
+      const STORAGE_KEY = "passing_pillow_v2_prefs";
       const DB_NAME = "passing_pillow_audio_v1";
       const STORE_NAME = "tracks";
 
       const state = {
-        mode: "pillow", // "pillow" | "normal"
-        phase: "idle",  // "idle" | "playing" | "paused" | "stopped" | "resume"
+        theme: "neon",
+        mode: "pillow",
+        phase: "idle", // idle | playing | paused | stopped | fakeout | resume
         round: 1,
-        tracks: [],     // { id, name, type: "file"|"beat", beatId?, url?, duration, size?, error? }
+        tracks: [],
         currentIndex: 0,
         minSec: 8,
         maxSec: 22,
-        autoResumeSec: 10,
-        sfx: "buzzer",  // "buzzer" | "airhorn" | "scratch" | "silent"
+        autoResumeSec: 0,
+        sfx: "airhorn",
+        fakeoutChance: 0.25,
+        speedUp: false,
         resumeContinue: true,
         hideTimer: true,
         countdownBeep: true,
@@ -1362,53 +1538,32 @@
           { id: 3, name: "Player 3", out: false },
           { id: 4, name: "Player 4", out: false }
         ],
-        dares: [...DEFAULT_DARES],
-        lastDare: "",
+        enabledCats: { funny: true, wild: true, music: true, fast: true, nye: true, custom: true },
+        customChallenges: [],
+        usedChallengeIds: [],
+        activeChallenge: null,
+        selectedCaughtId: null,
+        history: [],
+        fakeoutUsedThisRound: false,
         stopTimeoutId: null,
+        fakeoutResumeId: null,
         autoResumeIntervalId: null,
         countdownTimers: [],
+        rouletteIntervalId: null,
+        challengeTimerId: null,
+        challengeTimerLeft: 0,
         beatTimerId: null,
         beatStep: 0,
-        beatAudioCtx: null,
         beatMasterGain: null,
         sfxCtx: null,
         wakeLock: null,
         autoResumeTargetMs: 0,
-        roundStartedOnce: false,
         audioCurrentIsBeat: false
       };
 
-      // ============================================================
-      // Elements
-      // ============================================================
       const $ = (id) => document.getElementById(id);
       const audioEl = $("audioPlayer");
       const stageVisual = $("stageVisual");
-      const statusText = $("statusText");
-      const stageHeadline = $("stageHeadline");
-      const stageSub = $("stageSub");
-      const eqBars = $("eqBars");
-      const dareBox = $("dareBox");
-      const dareText = $("dareText");
-      const autoBarWrap = $("autoBarWrap");
-      const autoBarLabel = $("autoBarLabel");
-      const autoBarFill = $("autoBarFill");
-      const nowTitle = $("nowTitle");
-      const nowTime = $("nowTime");
-      const progressFill = $("progressFill");
-      const progressTrack = $("progressTrack");
-      const antiPeekNote = $("antiPeekNote");
-      const roundCounter = $("roundCounter");
-      const playBtn = $("playBtn");
-      const playIcon = $("playIcon");
-      const playLabel = $("playLabel");
-      const forceStopBtn = $("forceStopBtn");
-      const volumeSlider = $("volumeSlider");
-      const muteBtn = $("muteBtn");
-      const playlistEl = $("playlistEl");
-      const emptyPlaylist = $("emptyPlaylist");
-      const songCount = $("songCount");
-      const queueStats = $("queueStats");
       const dropzone = $("dropzone");
       const fileInput = $("fileInput");
       const toastEl = $("toast");
@@ -1422,16 +1577,127 @@
       }
 
       // ============================================================
-      // Persistence (Preferences in localStorage, Audio Files in IndexedDB)
+      // FX Canvas (Floating Bokeh + Confetti Explosions + Shockwaves)
+      // ============================================================
+      const canvas = $("fxCanvas");
+      const ctx2d = canvas.getContext("2d");
+      let W = 0, H = 0;
+      const orbs = [];
+      const confetti = [];
+      const waves = [];
+
+      function resizeCanvas() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      for (let i = 0; i < 24; i++) {
+        orbs.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: 1.5 + Math.random() * 3.5,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: -0.18 - Math.random() * 0.4,
+          hue: Math.random() * 60 + 330,
+          alpha: 0.14 + Math.random() * 0.25
+        });
+      }
+
+      function spawnConfetti(count = 95, cx = W / 2, cy = H * 0.35, palette = null) {
+        const colors = palette || ["#ff5f6d", "#ffc371", "#ffd166", "#22f3a1", "#38bdf8", "#a855f7", "#ffffff"];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3 + Math.random() * 11;
+          confetti.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 4.5,
+            size: 5 + Math.random() * 7,
+            color: colors[i % colors.length],
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.25,
+            life: 1,
+            decay: 0.008 + Math.random() * 0.008,
+            shape: i % 3 === 0 ? "circle" : "rect"
+          });
+        }
+      }
+
+      function spawnShockwave(color = "rgba(255, 46, 99, 0.85)") {
+        waves.push({ x: W / 2, y: H * 0.36, r: 20, maxR: Math.max(W, H) * 0.72, color, alpha: 0.9 });
+      }
+
+      function fxLoop() {
+        ctx2d.clearRect(0, 0, W, H);
+        const boost = state.phase === "playing" ? 2.4 : 1;
+        for (const o of orbs) {
+          o.x += o.vx * boost;
+          o.y += o.vy * boost;
+          if (o.y < -20) { o.y = H + 20; o.x = Math.random() * W; }
+          if (o.x < -20) o.x = W + 20;
+          if (o.x > W + 20) o.x = -20;
+          ctx2d.beginPath();
+          ctx2d.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+          ctx2d.fillStyle = state.phase === "playing"
+            ? `rgba(34, 243, 161, ${o.alpha})`
+            : `hsla(${o.hue}, 90%, 72%, ${o.alpha})`;
+          ctx2d.fill();
+        }
+        for (let i = waves.length - 1; i >= 0; i--) {
+          const w = waves[i];
+          w.r += 22;
+          w.alpha *= 0.93;
+          ctx2d.beginPath();
+          ctx2d.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+          ctx2d.lineWidth = 4;
+          ctx2d.strokeStyle = w.color.replace(/[\d.]+\)$/, `${w.alpha.toFixed(2)})`);
+          ctx2d.stroke();
+          if (w.alpha < 0.04 || w.r > w.maxR) waves.splice(i, 1);
+        }
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const c = confetti[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vy += 0.24;
+          c.vx *= 0.99;
+          c.rot += c.vr;
+          c.life -= c.decay;
+          ctx2d.save();
+          ctx2d.translate(c.x, c.y);
+          ctx2d.rotate(c.rot);
+          ctx2d.globalAlpha = Math.max(0, c.life);
+          ctx2d.fillStyle = c.color;
+          if (c.shape === "circle") {
+            ctx2d.beginPath();
+            ctx2d.arc(0, 0, c.size / 2, 0, Math.PI * 2);
+            ctx2d.fill();
+          } else {
+            ctx2d.fillRect(-c.size / 2, -c.size / 3, c.size, c.size * 0.65);
+          }
+          ctx2d.restore();
+          if (c.life <= 0 || c.y > H + 40) confetti.splice(i, 1);
+        }
+        requestAnimationFrame(fxLoop);
+      }
+      requestAnimationFrame(fxLoop);
+
+      // ============================================================
+      // Persistence
       // ============================================================
       function savePrefs() {
         try {
-          const data = {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            theme: state.theme,
             mode: state.mode,
             minSec: state.minSec,
             maxSec: state.maxSec,
             autoResumeSec: state.autoResumeSec,
             sfx: state.sfx,
+            fakeoutChance: state.fakeoutChance,
+            speedUp: state.speedUp,
             resumeContinue: state.resumeContinue,
             hideTimer: state.hideTimer,
             countdownBeep: state.countdownBeep,
@@ -1439,28 +1705,32 @@
             loopPlaylist: state.loopPlaylist,
             volume: state.volume,
             players: state.players,
-            dares: state.dares
-          };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            enabledCats: state.enabledCats,
+            customChallenges: state.customChallenges,
+            history: state.history.slice(0, 20)
+          }));
         } catch (_) {}
       }
 
       function loadPrefs() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return;
-          const p = JSON.parse(raw);
+          const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (!p) return;
+          if (["neon", "gold", "disco"].includes(p.theme)) state.theme = p.theme;
           if (p.mode === "normal" || p.mode === "pillow") state.mode = p.mode;
           if (typeof p.minSec === "number") state.minSec = Math.max(2, Math.min(120, p.minSec));
           if (typeof p.maxSec === "number") state.maxSec = Math.max(state.minSec + 1, Math.min(180, p.maxSec));
           if (typeof p.autoResumeSec === "number") state.autoResumeSec = p.autoResumeSec;
-          if (["buzzer", "airhorn", "scratch", "silent"].includes(p.sfx)) state.sfx = p.sfx;
-          ["resumeContinue", "hideTimer", "countdownBeep", "showDare", "loopPlaylist"].forEach((k) => {
+          if (["airhorn", "buzzer", "scratch", "silent"].includes(p.sfx)) state.sfx = p.sfx;
+          if (typeof p.fakeoutChance === "number") state.fakeoutChance = p.fakeoutChance;
+          ["speedUp", "resumeContinue", "hideTimer", "countdownBeep", "showDare", "loopPlaylist"].forEach((k) => {
             if (typeof p[k] === "boolean") state[k] = p[k];
           });
           if (typeof p.volume === "number") state.volume = Math.max(0, Math.min(1, p.volume));
-          if (Array.isArray(p.players) && p.players.length > 0) state.players = p.players;
-          if (Array.isArray(p.dares) && p.dares.length > 0) state.dares = p.dares;
+          if (Array.isArray(p.players) && p.players.length) state.players = p.players;
+          if (p.enabledCats && typeof p.enabledCats === "object") state.enabledCats = { ...state.enabledCats, ...p.enabledCats };
+          if (Array.isArray(p.customChallenges)) state.customChallenges = p.customChallenges;
+          if (Array.isArray(p.history)) state.history = p.history;
         } catch (_) {}
       }
 
@@ -1473,15 +1743,11 @@
             const req = indexedDB.open(DB_NAME, 1);
             req.onupgradeneeded = () => {
               const db = req.result;
-              if (!db.objectStoreNames.contains(STORE_NAME)) {
-                db.createObjectStore(STORE_NAME, { keyPath: "id" });
-              }
+              if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: "id" });
             };
             req.onsuccess = () => resolve(req.result);
             req.onerror = () => resolve(null);
-          } catch (_) {
-            resolve(null);
-          }
+          } catch (_) { resolve(null); }
         });
         return dbPromise;
       }
@@ -1490,77 +1756,46 @@
         const db = await openDB();
         if (!db) return;
         try {
-          const tx = db.transaction(STORE_NAME, "readwrite");
-          tx.objectStore(STORE_NAME).put({
-            id: track.id,
-            name: track.name,
-            order: state.tracks.indexOf(track),
-            type: "file",
-            blob: file,
-            size: file.size
+          db.transaction(STORE_NAME, "readwrite").objectStore(STORE_NAME).put({
+            id: track.id, name: track.name, order: state.tracks.indexOf(track), type: "file", blob: file, size: file.size
           });
         } catch (_) {}
       }
-
       async function persistTrackOrder() {
         const db = await openDB();
         if (!db) return;
         try {
-          const tx = db.transaction(STORE_NAME, "readwrite");
-          const store = tx.objectStore(STORE_NAME);
+          const store = db.transaction(STORE_NAME, "readwrite").objectStore(STORE_NAME);
           state.tracks.forEach((t, idx) => {
             if (t.type !== "file") return;
             const req = store.get(t.id);
-            req.onsuccess = () => {
-              if (req.result) {
-                req.result.order = idx;
-                store.put(req.result);
-              }
-            };
+            req.onsuccess = () => { if (req.result) { req.result.order = idx; store.put(req.result); } };
           });
         } catch (_) {}
       }
-
       async function deleteTrackFromDB(id) {
         const db = await openDB();
         if (!db) return;
-        try {
-          const tx = db.transaction(STORE_NAME, "readwrite");
-          tx.objectStore(STORE_NAME).delete(id);
-        } catch (_) {}
+        try { db.transaction(STORE_NAME, "readwrite").objectStore(STORE_NAME).delete(id); } catch (_) {}
       }
-
       async function clearDB() {
         const db = await openDB();
         if (!db) return;
-        try {
-          const tx = db.transaction(STORE_NAME, "readwrite");
-          tx.objectStore(STORE_NAME).clear();
-        } catch (_) {}
+        try { db.transaction(STORE_NAME, "readwrite").objectStore(STORE_NAME).clear(); } catch (_) {}
       }
-
       async function restoreTracksFromDB() {
         const db = await openDB();
         if (!db) return;
         try {
           const items = await new Promise((resolve) => {
-            const tx = db.transaction(STORE_NAME, "readonly");
-            const req = tx.objectStore(STORE_NAME).getAll();
+            const req = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).getAll();
             req.onsuccess = () => resolve(req.result || []);
             req.onerror = () => resolve([]);
           });
           if (!items.length) return;
           items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
           for (const item of items) {
-            const url = URL.createObjectURL(item.blob);
-            const t = {
-              id: item.id,
-              name: item.name,
-              type: "file",
-              url,
-              duration: 0,
-              size: item.size || 0
-            };
+            const t = { id: item.id, name: item.name, type: "file", url: URL.createObjectURL(item.blob), duration: 0, size: item.size || 0 };
             state.tracks.push(t);
             probeDuration(t);
           }
@@ -1571,22 +1806,18 @@
       }
 
       // ============================================================
-      // Audio Context for SFX & Built-in Party Beats
+      // Web Audio SFX + Beats
       // ============================================================
       function ensureAudioCtx() {
         try {
-          if (navigator.audioSession && navigator.audioSession.type !== "playback") {
-            navigator.audioSession.type = "playback";
-          }
+          if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback";
         } catch (_) {}
         if (!state.sfxCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return null;
           state.sfxCtx = new AC();
         }
-        if (state.sfxCtx.state === "suspended") {
-          state.sfxCtx.resume().catch(() => {});
-        }
+        if (state.sfxCtx.state === "suspended") state.sfxCtx.resume().catch(() => {});
         return state.sfxCtx;
       }
 
@@ -1596,197 +1827,123 @@
         if (!ctx) return;
         const now = ctx.currentTime;
         const master = ctx.createGain();
-        master.gain.value = Math.max(0.2, state.volume * 0.65);
+        master.gain.value = Math.max(0.22, state.volume * 0.68);
         master.connect(ctx.destination);
 
         if (type === "buzzer") {
-          // Classic game-show buzzer (dual detuned sawtooth)
-          [148, 155, 222].forEach((freq, i) => {
-            const osc = ctx.createOscillator();
-            const g = ctx.createGain();
+          [148, 155, 222].forEach((f, i) => {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
             osc.type = i === 2 ? "square" : "sawtooth";
-            osc.frequency.setValueAtTime(freq, now);
-            osc.frequency.linearRampToValueAtTime(freq * 0.9, now + 0.55);
+            osc.frequency.setValueAtTime(f, now);
+            osc.frequency.linearRampToValueAtTime(f * 0.88, now + 0.55);
             g.gain.setValueAtTime(i === 2 ? 0.14 : 0.24, now);
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
-            osc.connect(g);
-            g.connect(master);
-            osc.start(now);
-            osc.stop(now + 0.6);
+            osc.connect(g); g.connect(master); osc.start(now); osc.stop(now + 0.6);
           });
         } else if (type === "airhorn") {
-          // Punchy triple-blast party airhorn
-          [0, 0.22, 0.44].forEach((offset, idx) => {
-            const dur = idx === 2 ? 0.52 : 0.18;
+          [0, 0.21, 0.42].forEach((off, idx) => {
+            const dur = idx === 2 ? 0.54 : 0.17;
             [392, 493.88, 587.33].forEach((f) => {
-              const osc = ctx.createOscillator();
-              const filter = ctx.createBiquadFilter();
-              const g = ctx.createGain();
+              const osc = ctx.createOscillator(), flt = ctx.createBiquadFilter(), g = ctx.createGain();
               osc.type = "sawtooth";
-              osc.frequency.setValueAtTime(f * 1.02, now + offset);
-              osc.frequency.linearRampToValueAtTime(f * 0.985, now + offset + dur);
-              filter.type = "bandpass";
-              filter.frequency.value = 1400;
-              filter.Q.value = 1.2;
-              g.gain.setValueAtTime(0.001, now + offset);
-              g.gain.linearRampToValueAtTime(0.24, now + offset + 0.015);
-              g.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
-              osc.connect(filter);
-              filter.connect(g);
-              g.connect(master);
-              osc.start(now + offset);
-              osc.stop(now + offset + dur + 0.02);
+              osc.frequency.setValueAtTime(f * 1.02, now + off);
+              osc.frequency.linearRampToValueAtTime(f * 0.985, now + off + dur);
+              flt.type = "bandpass"; flt.frequency.value = 1450; flt.Q.value = 1.2;
+              g.gain.setValueAtTime(0.001, now + off);
+              g.gain.linearRampToValueAtTime(0.24, now + off + 0.015);
+              g.gain.exponentialRampToValueAtTime(0.001, now + off + dur);
+              osc.connect(flt); flt.connect(g); g.connect(master); osc.start(now + off); osc.stop(now + off + dur + 0.02);
             });
           });
         } else if (type === "scratch") {
-          // Vinyl record brake + subtle noise zip
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
+          const osc = ctx.createOscillator(), g = ctx.createGain();
           osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(680, now);
-          osc.frequency.exponentialRampToValueAtTime(42, now + 0.48);
-          g.gain.setValueAtTime(0.28, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
-          osc.connect(g);
-          g.connect(master);
-          osc.start(now);
-          osc.stop(now + 0.54);
-
-          const bufferSize = Math.floor(ctx.sampleRate * 0.35);
-          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-          const data = buffer.getChannelData(0);
-          for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
-          const noise = ctx.createBufferSource();
-          noise.buffer = buffer;
-          const filter = ctx.createBiquadFilter();
-          filter.type = "bandpass";
-          filter.frequency.setValueAtTime(2200, now);
-          filter.frequency.exponentialRampToValueAtTime(300, now + 0.35);
-          const ng = ctx.createGain();
-          ng.gain.value = 0.18;
-          noise.connect(filter);
-          filter.connect(ng);
-          ng.connect(master);
-          noise.start(now);
+          osc.frequency.setValueAtTime(720, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.46);
+          g.gain.setValueAtTime(0.28, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          osc.connect(g); g.connect(master); osc.start(now); osc.stop(now + 0.52);
+          const bufLen = Math.floor(ctx.sampleRate * 0.34);
+          const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+          const noise = ctx.createBufferSource(); noise.buffer = buf;
+          const bp = ctx.createBiquadFilter(); bp.type = "bandpass";
+          bp.frequency.setValueAtTime(2200, now); bp.frequency.exponentialRampToValueAtTime(300, now + 0.34);
+          const ng = ctx.createGain(); ng.gain.value = 0.2;
+          noise.connect(bp); bp.connect(ng); ng.connect(master); noise.start(now);
         }
       }
 
-      function playCountdownPip(high = false) {
+      function playTone(freq, dur = 0.08, vol = 0.14, type = "triangle", slideTo = null) {
         if (state.muted) return;
         const ctx = ensureAudioCtx();
         if (!ctx) return;
         const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(high ? 987.77 : 523.25, now);
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
         g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(0.26 * state.volume, now + 0.01);
-        g.gain.exponentialRampToValueAtTime(0.001, now + (high ? 0.28 : 0.14));
-        osc.connect(g);
-        g.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.32);
+        g.gain.linearRampToValueAtTime(vol * state.volume, now + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + dur + 0.02);
       }
 
-      // ============================================================
-      // Built-in Party Beats (Zero-file synthesized grooves)
-      // ============================================================
-      const BUILTIN_BEATS = [
-        { id: "beat-funk", name: "Midnight Funk Pulse (Built-in)", bpm: 120, style: "funk" },
-        { id: "beat-synth", name: "NYE Synth Groove (Built-in)", bpm: 128, style: "synth" },
-        { id: "beat-clap", name: "House Clap Bounce (Built-in)", bpm: 116, style: "clap" }
-      ];
+      function playLockChime() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          setTimeout(() => playTone(f, 0.24, 0.18, "triangle"), i * 65);
+        });
+      }
 
+      function playFanfare() {
+        [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => {
+          const delays = [0, 110, 220, 340, 520, 650];
+          const durs = [0.14, 0.14, 0.14, 0.22, 0.15, 0.65];
+          setTimeout(() => playTone(f, durs[i], 0.22, "sawtooth"), delays[i]);
+        });
+      }
+
+      function playFakeoutBoing() {
+        playTone(300, 0.18, 0.22, "sine", 780);
+        setTimeout(() => playTone(780, 0.22, 0.18, "sine", 420), 150);
+      }
+
+      // Built-in Party Beats
       function stopBeatLoop() {
-        if (state.beatTimerId) {
-          clearInterval(state.beatTimerId);
-          state.beatTimerId = null;
-        }
+        if (state.beatTimerId) { clearInterval(state.beatTimerId); state.beatTimerId = null; }
       }
-
-      function triggerKick(ctx, out, t, gainVal = 0.65) {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.frequency.setValueAtTime(145, t);
-        osc.frequency.exponentialRampToValueAtTime(38, t + 0.14);
-        g.gain.setValueAtTime(gainVal, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-        osc.connect(g);
-        g.connect(out);
-        osc.start(t);
-        osc.stop(t + 0.24);
+      function triggerKick(ctx, out, t, gain = 0.65) {
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.frequency.setValueAtTime(150, t); osc.frequency.exponentialRampToValueAtTime(38, t + 0.14);
+        g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+        osc.connect(g); g.connect(out); osc.start(t); osc.stop(t + 0.24);
       }
-
-      function triggerHat(ctx, out, t, gainVal = 0.14) {
-        const bufSize = Math.floor(ctx.sampleRate * 0.05);
-        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < bufSize; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
-        const hp = ctx.createBiquadFilter();
-        hp.type = "highpass";
-        hp.frequency.value = 6500;
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(gainVal, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
-        src.connect(hp);
-        hp.connect(g);
-        g.connect(out);
-        src.start(t);
-      }
-
       function triggerClap(ctx, out, t) {
-        const bufSize = Math.floor(ctx.sampleRate * 0.12);
-        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-        const d = buf.getChannelData(0);
-        for (let i = 0; i < bufSize; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 1.8);
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
-        const bp = ctx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.value = 1800;
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.28, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
-        src.connect(bp);
-        bp.connect(g);
-        g.connect(out);
-        src.start(t);
+        const n = Math.floor(ctx.sampleRate * 0.11);
+        const buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 1.8);
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1800;
+        const g = ctx.createGain(); g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+        src.connect(bp); bp.connect(g); g.connect(out); src.start(t);
       }
-
-      function triggerBass(ctx, out, t, freq, dur = 0.2) {
-        const osc = ctx.createOscillator();
-        const flt = ctx.createBiquadFilter();
-        const g = ctx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(freq, t);
-        flt.type = "lowpass";
-        flt.frequency.setValueAtTime(620, t);
-        g.gain.setValueAtTime(0.22, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        osc.connect(flt);
-        flt.connect(g);
-        g.connect(out);
-        osc.start(t);
-        osc.stop(t + dur + 0.02);
+      function triggerHat(ctx, out, t, gain = 0.12) {
+        const n = Math.floor(ctx.sampleRate * 0.05);
+        const buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 6500;
+        const g = ctx.createGain(); g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+        src.connect(hp); hp.connect(g); g.connect(out); src.start(t);
       }
-
-      function triggerPluck(ctx, out, t, freq) {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, t);
-        g.gain.setValueAtTime(0.16, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-        osc.connect(g);
-        g.connect(out);
-        osc.start(t);
-        osc.stop(t + 0.24);
+      function triggerSynth(ctx, out, t, freq, dur = 0.2, type = "sawtooth", cutoff = 720, gain = 0.18) {
+        const osc = ctx.createOscillator(), flt = ctx.createBiquadFilter(), g = ctx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, t);
+        flt.type = "lowpass"; flt.frequency.setValueAtTime(cutoff, t);
+        g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(flt); flt.connect(g); g.connect(out); osc.start(t); osc.stop(t + dur + 0.02);
       }
-
-      function startBeatLoop(beatDef) {
+      function startBeatLoop(def) {
         stopBeatLoop();
         const ctx = ensureAudioCtx();
         if (!ctx) return;
@@ -1794,42 +1951,37 @@
         master.gain.value = state.muted ? 0 : state.volume * 0.72;
         master.connect(ctx.destination);
         state.beatMasterGain = master;
-
-        const stepMs = (60 / beatDef.bpm / 4) * 1000;
-        const funkBass = [110, 0, 0, 110, 0, 130.81, 0, 146.83, 110, 0, 164.81, 0, 146.83, 0, 130.81, 98];
-        const synthNotes = [220, 261.63, 329.63, 392, 329.63, 261.63, 293.66, 349.23, 220, 329.63, 392, 440, 392, 329.63, 293.66, 261.63];
-
+        const stepMs = (60 / def.bpm / 4) * 1000;
+        const funkBass = [110,0,0,110,0,130.81,0,146.83,110,0,164.81,0,146.83,0,130.81,98];
+        const synthNotes = [220,261.63,329.63,392,329.63,261.63,293.66,349.23,220,329.63,392,440,392,329.63,293.66,261.63];
         const playStep = () => {
           if (state.phase !== "playing" || !state.audioCurrentIsBeat) return;
-          const t = ctx.currentTime + 0.01;
-          const s = state.beatStep % 16;
-
-          if (beatDef.style === "funk") {
+          const t = ctx.currentTime + 0.01, s = state.beatStep % 16;
+          if (def.style === "funk") {
             if (s % 4 === 0) triggerKick(ctx, master, t);
             if (s === 4 || s === 12) triggerClap(ctx, master, t);
-            if (s % 2 === 1) triggerHat(ctx, master, t, s % 4 === 2 ? 0.16 : 0.11);
-            if (funkBass[s]) triggerBass(ctx, master, t, funkBass[s], 0.18);
-          } else if (beatDef.style === "synth") {
+            if (s % 2 === 1) triggerHat(ctx, master, t, s % 4 === 2 ? 0.16 : 0.1);
+            if (funkBass[s]) triggerSynth(ctx, master, t, funkBass[s], 0.18, "sawtooth", 640, 0.22);
+          } else if (def.style === "synth") {
             if (s % 4 === 0) triggerKick(ctx, master, t, 0.7);
             if (s === 4 || s === 12) triggerClap(ctx, master, t);
             if (s % 2 === 0) triggerHat(ctx, master, t, 0.09);
-            triggerPluck(ctx, master, t, synthNotes[s]);
-            if (s % 4 === 2) triggerBass(ctx, master, t, s < 8 ? 110 : 87.31, 0.22);
+            triggerSynth(ctx, master, t, synthNotes[s], 0.2, "triangle", 1900, 0.16);
+            if (s % 4 === 2) triggerSynth(ctx, master, t, s < 8 ? 110 : 87.31, 0.22, "sawtooth", 600, 0.2);
           } else {
-            if (s === 0 || s === 6 || s === 8 || s === 14) triggerKick(ctx, master, t, 0.65);
+            if (s === 0 || s === 6 || s === 8 || s === 14) triggerKick(ctx, master, t);
             if (s === 4 || s === 12) triggerClap(ctx, master, t);
             triggerHat(ctx, master, t, s % 2 === 1 ? 0.15 : 0.06);
-            if (s % 4 === 0) triggerBass(ctx, master, t, s < 8 ? 123.47 : 110, 0.24);
+            if (s % 4 === 0) triggerSynth(ctx, master, t, s < 8 ? 123.47 : 110, 0.24, "sawtooth", 620, 0.21);
           }
           state.beatStep = (state.beatStep + 1) % 64;
         };
-
         playStep();
         state.beatTimerId = setInterval(playStep, stepMs);
       }
 
       // ============================================================
-      // Wake Lock (keeps screen awake at the party)
+      // Wake Lock
       // ============================================================
       async function requestWakeLock() {
         try {
@@ -1839,102 +1991,85 @@
           }
         } catch (_) {}
       }
-
       function releaseWakeLock() {
-        try {
-          if (state.wakeLock) {
-            state.wakeLock.release();
-            state.wakeLock = null;
-          }
-        } catch (_) {}
+        try { if (state.wakeLock) { state.wakeLock.release(); state.wakeLock = null; } } catch (_) {}
       }
 
       // ============================================================
       // Helpers
       // ============================================================
-      function cleanName(filename) {
-        return filename
-          .replace(/\.[^/.]+$/, "")
-          .replace(/[_]+/g, " ")
-          .replace(/\s+/g, " ")
-          .trim() || "Untitled Track";
-      }
-
-      function formatTime(sec) {
+      const cleanName = (f) => f.replace(/\.[^/.]+$/, "").replace(/_+/g, " ").replace(/\s+/g, " ").trim() || "Untitled";
+      const formatTime = (sec) => {
         if (!Number.isFinite(sec) || sec < 0) return "0:00";
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return `${m}:${String(s).padStart(2, "0")}`;
-      }
-
+        return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+      };
       function probeDuration(track) {
         if (track.type !== "file") return;
-        const probe = new Audio();
-        probe.preload = "metadata";
-        probe.src = track.url;
-        probe.onloadedmetadata = () => {
-          track.duration = probe.duration || 0;
-          renderPlaylist();
-          updateNowPlaying();
-        };
+        const p = new Audio();
+        p.preload = "metadata";
+        p.src = track.url;
+        p.onloadedmetadata = () => { track.duration = p.duration || 0; renderPlaylist(); updateNowPlaying(); };
       }
 
-      function pickRandomDare() {
-        const list = state.dares.map((d) => d.trim()).filter(Boolean);
-        if (!list.length) return "Hold the pillow for one free sip or take a bow!";
-        if (list.length === 1) return list[0];
-        let pick = list[Math.floor(Math.random() * list.length)];
-        let tries = 0;
-        while (pick === state.lastDare && tries < 6) {
-          pick = list[Math.floor(Math.random() * list.length)];
-          tries++;
+      function allChallenges() { return [...BUILTIN_CHALLENGES, ...state.customChallenges]; }
+      function enabledPool() {
+        const list = allChallenges().filter((c) => state.enabledCats[c.cat]);
+        return list.length ? list : BUILTIN_CHALLENGES;
+      }
+      function pickChallenge() {
+        const pool = enabledPool();
+        let avail = pool.filter((c) => !state.usedChallengeIds.includes(c.id));
+        if (!avail.length) {
+          state.usedChallengeIds = [];
+          avail = pool;
         }
-        state.lastDare = pick;
+        const pick = avail[Math.floor(Math.random() * avail.length)];
+        state.usedChallengeIds.push(pick.id);
+        renderChallenges();
         return pick;
       }
 
-      function randomStopDelayMs() {
-        const min = Math.min(state.minSec, state.maxSec - 1);
-        const max = Math.max(state.maxSec, min + 1);
-        // Uniform random millisecond between min and max
-        return Math.floor((min + Math.random() * (max - min)) * 1000);
+      function currentWindowRange() {
+        let min = state.minSec;
+        let max = state.maxSec;
+        if (state.speedUp && state.round > 1) {
+          const shrink = Math.min(state.round - 1, 8) * 2;
+          min = Math.max(3, min - Math.floor(shrink / 2));
+          max = Math.max(min + 3, max - shrink);
+        }
+        return { min, max };
       }
 
       function clearAllTimers() {
-        if (state.stopTimeoutId) {
-          clearTimeout(state.stopTimeoutId);
-          state.stopTimeoutId = null;
-        }
-        if (state.autoResumeIntervalId) {
-          clearInterval(state.autoResumeIntervalId);
-          state.autoResumeIntervalId = null;
-        }
+        if (state.stopTimeoutId) { clearTimeout(state.stopTimeoutId); state.stopTimeoutId = null; }
+        if (state.fakeoutResumeId) { clearTimeout(state.fakeoutResumeId); state.fakeoutResumeId = null; }
+        if (state.autoResumeIntervalId) { clearInterval(state.autoResumeIntervalId); state.autoResumeIntervalId = null; }
         state.countdownTimers.forEach((id) => clearTimeout(id));
         state.countdownTimers = [];
+      }
+
+      function stopRouletteAndTimer() {
+        if (state.rouletteIntervalId) { clearInterval(state.rouletteIntervalId); state.rouletteIntervalId = null; }
+        if (state.challengeTimerId) { clearInterval(state.challengeTimerId); state.challengeTimerId = null; }
       }
 
       // ============================================================
       // Core Playback Engine
       // ============================================================
-      function loadTrack(index, resetPosition = true) {
+      function loadTrack(idx, resetPos = true) {
         if (!state.tracks.length) return false;
-        const wrapped = ((index % state.tracks.length) + state.tracks.length) % state.tracks.length;
+        const wrapped = ((idx % state.tracks.length) + state.tracks.length) % state.tracks.length;
         state.currentIndex = wrapped;
-        const track = state.tracks[wrapped];
-
+        const t = state.tracks[wrapped];
         stopBeatLoop();
-        if (track.type === "beat") {
+        if (t.type === "beat") {
           audioEl.pause();
           state.audioCurrentIsBeat = true;
-          if (resetPosition) state.beatStep = 0;
+          if (resetPos) state.beatStep = 0;
         } else {
           state.audioCurrentIsBeat = false;
-          if (audioEl.src !== track.url) {
-            audioEl.src = track.url;
-          }
-          if (resetPosition) {
-            try { audioEl.currentTime = 0; } catch (_) {}
-          }
+          if (audioEl.src !== t.url) audioEl.src = t.url;
+          if (resetPos) { try { audioEl.currentTime = 0; } catch (_) {} }
           audioEl.volume = state.muted ? 0 : state.volume;
         }
         renderPlaylist();
@@ -1943,22 +2078,19 @@
       }
 
       function startCurrentPlayback() {
-        const track = state.tracks[state.currentIndex];
-        if (!track) return false;
+        const t = state.tracks[state.currentIndex];
+        if (!t) return false;
         ensureAudioCtx();
-        if (track.type === "beat") {
+        if (t.type === "beat") {
           audioEl.pause();
           state.audioCurrentIsBeat = true;
-          const def = BUILTIN_BEATS.find((b) => b.id === track.beatId) || BUILTIN_BEATS[0];
-          startBeatLoop(def);
+          startBeatLoop(BUILTIN_BEATS.find((b) => b.id === t.beatId) || BUILTIN_BEATS[0]);
           return true;
         }
         state.audioCurrentIsBeat = false;
-        if (audioEl.src !== track.url) audioEl.src = track.url;
+        if (audioEl.src !== t.url) audioEl.src = t.url;
         audioEl.volume = state.muted ? 0 : state.volume;
-        audioEl.play().catch(() => {
-          showToast("Tap Play once to allow browser audio playback");
-        });
+        audioEl.play().catch(() => showToast("Tap Play once to enable browser audio"));
         return true;
       }
 
@@ -1970,10 +2102,35 @@
       function schedulePillowStop() {
         if (state.mode !== "pillow") return;
         if (state.stopTimeoutId) clearTimeout(state.stopTimeoutId);
-        const delayMs = randomStopDelayMs();
+        const { min, max } = currentWindowRange();
+        const delayMs = Math.floor((min + Math.random() * (max - min)) * 1000);
         state.stopTimeoutId = setTimeout(() => {
-          triggerPillowStop();
+          const canFake = state.fakeoutChance > 0 && !state.fakeoutUsedThisRound && Math.random() < state.fakeoutChance;
+          if (canFake) {
+            triggerFakeoutStop();
+          } else {
+            triggerPillowStop();
+          }
         }, delayMs);
+      }
+
+      function triggerFakeoutStop() {
+        if (state.phase !== "playing") return;
+        state.fakeoutUsedThisRound = true;
+        pauseCurrentPlayback();
+        playFakeoutBoing();
+        state.phase = "fakeout";
+        spawnShockwave("rgba(56, 189, 248, 0.85)");
+        updateUI();
+        state.fakeoutResumeId = setTimeout(() => {
+          if (state.phase !== "fakeout") return;
+          state.phase = "playing";
+          startCurrentPlayback();
+          // Resume quickly for a real stop shortly after!
+          const extraMs = Math.floor((3 + Math.random() * 6) * 1000);
+          state.stopTimeoutId = setTimeout(() => triggerPillowStop(), extraMs);
+          updateUI();
+        }, 1250);
       }
 
       function startRound({ advanceTrack = false, resetPos = false } = {}) {
@@ -1983,23 +2140,15 @@
           showToast("Add songs below (or tap 'Add Party Beats')!");
           return;
         }
+        closeChallengeModal(false);
         clearAllTimers();
-
-        if (advanceTrack) {
-          const nextIdx = (state.currentIndex + 1) % state.tracks.length;
-          loadTrack(nextIdx, true);
-        } else if (resetPos || (!audioEl.src && !state.audioCurrentIsBeat)) {
-          loadTrack(state.currentIndex, true);
-        }
-
+        state.fakeoutUsedThisRound = false;
+        if (advanceTrack) loadTrack((state.currentIndex + 1) % state.tracks.length, true);
+        else if (resetPos || (!audioEl.src && !state.audioCurrentIsBeat)) loadTrack(state.currentIndex, true);
         state.phase = "playing";
-        state.roundStartedOnce = true;
         startCurrentPlayback();
         requestWakeLock();
-
-        if (state.mode === "pillow") {
-          schedulePillowStop();
-        }
+        if (state.mode === "pillow") schedulePillowStop();
         updateUI();
       }
 
@@ -2012,24 +2161,24 @@
       }
 
       function triggerPillowStop() {
-        if (state.phase !== "playing" && state.phase !== "resume") return;
+        if (state.phase !== "playing" && state.phase !== "resume" && state.phase !== "fakeout") return;
         clearAllTimers();
         pauseCurrentPlayback();
         playSfx(state.sfx);
 
-        // Flash & vibrate on phone
-        document.body.classList.remove("flash-hit");
+        document.body.classList.remove("flash-hit", "screen-shake");
         void document.body.offsetWidth;
-        document.body.classList.add("flash-hit");
-        if (navigator.vibrate) {
-          try { navigator.vibrate([160, 80, 260]); } catch (_) {}
-        }
+        document.body.classList.add("flash-hit", "screen-shake");
+        spawnShockwave("rgba(255, 46, 99, 0.9)");
+        spawnConfetti(90, W / 2, H * 0.35);
+        if (navigator.vibrate) { try { navigator.vibrate([180, 70, 280]); } catch (_) {} }
 
         state.phase = "stopped";
-        if (state.showDare) {
-          dareText.textContent = pickRandomDare();
-        }
         updateUI();
+
+        if (state.showDare) {
+          openChallengeRoulette({ standalone: false });
+        }
 
         if (state.autoResumeSec > 0 && state.mode === "pillow") {
           beginAutoResumeCountdown(state.autoResumeSec);
@@ -2039,54 +2188,45 @@
       function beginAutoResumeCountdown(totalSec) {
         const totalMs = totalSec * 1000;
         state.autoResumeTargetMs = Date.now() + totalMs;
-        autoBarWrap.style.display = "block";
-        autoBarFill.style.width = "100%";
-        autoBarLabel.textContent = `Next round starts in ${totalSec}s... (tap to start now)`;
-
-        // Optional 3-2-1 beeps
+        $("autoBarWrap").style.display = "block";
+        $("autoBarFill").style.width = "100%";
         if (state.countdownBeep && totalSec >= 3) {
           [3, 2, 1].forEach((s) => {
-            const tId = setTimeout(() => {
+            const tid = setTimeout(() => {
               if (state.phase === "stopped" || state.phase === "resume") {
                 state.phase = "resume";
                 updateUI();
-                playCountdownPip(false);
+                playTone(523.25, 0.14, 0.24, "triangle");
               }
             }, totalMs - s * 1000);
-            state.countdownTimers.push(tId);
+            state.countdownTimers.push(tid);
           });
         }
-
         state.autoResumeIntervalId = setInterval(() => {
           const leftMs = state.autoResumeTargetMs - Date.now();
           if (leftMs <= 0) {
             clearInterval(state.autoResumeIntervalId);
             state.autoResumeIntervalId = null;
-            if (state.countdownBeep) playCountdownPip(true);
+            if (state.countdownBeep) playTone(987.77, 0.28, 0.26, "triangle");
             state.round++;
-            startRound({
-              advanceTrack: !state.resumeContinue,
-              resetPos: !state.resumeContinue
-            });
+            startRound({ advanceTrack: !state.resumeContinue, resetPos: !state.resumeContinue });
             return;
           }
           const pct = Math.max(0, Math.min(100, (leftMs / totalMs) * 100));
-          autoBarFill.style.width = `${pct}%`;
-          const secsLeft = Math.ceil(leftMs / 1000);
-          autoBarLabel.textContent = secsLeft <= 3
-            ? `Get ready to pass! ${secsLeft}...`
-            : `Next round in ${secsLeft}s... (tap to go now)`;
+          $("autoBarFill").style.width = `${pct}%`;
+          const sLeft = Math.ceil(leftMs / 1000);
+          const msg = sLeft <= 3 ? `Get ready to pass! ${sLeft}...` : `Auto-resume in ${sLeft}s (tap to go now)`;
+          $("autoBarLabel").textContent = msg;
+          $("modalAutoNote").textContent = msg;
+          $("modalAutoNote").style.display = "block";
         }, 120);
       }
 
       function nextRoundManual() {
         if (state.phase === "stopped" || state.phase === "resume") {
           state.round++;
-          startRound({
-            advanceTrack: !state.resumeContinue,
-            resetPos: !state.resumeContinue
-          });
-        } else if (state.phase === "playing") {
+          startRound({ advanceTrack: !state.resumeContinue, resetPos: !state.resumeContinue });
+        } else if (state.phase === "playing" || state.phase === "fakeout") {
           pausePlayback();
         } else {
           startRound({ advanceTrack: false, resetPos: false });
@@ -2096,13 +2236,8 @@
       function skipTrack(delta) {
         if (!state.tracks.length) return;
         const wasPlaying = state.phase === "playing";
-        const newIdx = (state.currentIndex + delta + state.tracks.length) % state.tracks.length;
-        loadTrack(newIdx, true);
-        if (wasPlaying) {
-          startCurrentPlayback();
-          // Keep Pillow Mode stop timer untouched so switching songs doesn't stall the round!
-          updateUI();
-        }
+        loadTrack((state.currentIndex + delta + state.tracks.length) % state.tracks.length, true);
+        if (wasPlaying) { startCurrentPlayback(); updateUI(); }
       }
 
       audioEl.addEventListener("ended", () => {
@@ -2113,320 +2248,462 @@
           state.phase = "idle";
           releaseWakeLock();
           updateUI();
-          showToast("Reached the end of your playlist!");
+          showToast("End of playlist reached!");
           return;
         }
         loadTrack(nextIdx % state.tracks.length, true);
         startCurrentPlayback();
       });
-
       audioEl.addEventListener("error", () => {
         const t = state.tracks[state.currentIndex];
         if (!t || t.type !== "file") return;
         t.error = true;
         renderPlaylist();
-        showToast(`Could not play "${t.name}", skipping...`);
-        if (state.tracks.filter((x) => !x.error).length > 0 && state.phase === "playing") {
-          skipTrack(1);
-        } else {
-          pausePlayback();
-        }
+        showToast(`Skipped unreadable file: ${t.name}`);
+        if (state.tracks.some((x) => !x.error) && state.phase === "playing") skipTrack(1);
+        else pausePlayback();
       });
-
       audioEl.addEventListener("timeupdate", updateNowPlaying);
 
-      progressTrack.addEventListener("click", (e) => {
+      $("progressTrack").addEventListener("click", (e) => {
         if (state.mode === "pillow" && state.hideTimer) return;
-        const track = state.tracks[state.currentIndex];
-        if (!track || track.type !== "file" || !audioEl.duration) return;
-        const rect = progressTrack.getBoundingClientRect();
-        const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        audioEl.currentTime = pct * audioEl.duration;
+        const t = state.tracks[state.currentIndex];
+        if (!t || t.type !== "file" || !audioEl.duration) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        audioEl.currentTime = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * audioEl.duration;
         updateNowPlaying();
       });
+
+      // ============================================================
+      // Challenge Roulette Modal
+      // ============================================================
+      function openChallengeRoulette({ standalone = false } = {}) {
+        stopRouletteAndTimer();
+        state.selectedCaughtId = null;
+        const modal = $("challengeModal");
+        modal.classList.add("open");
+        $("modalKicker").textContent = standalone ? "🎰 RANDOM DARE ROULETTE" : `🚨 CAUGHT OUT · ROUND ${state.round}`;
+        $("modalTitle").textContent = "Choosing Your Challenge...";
+        $("modalAutoNote").style.display = state.autoResumeSec > 0 && !standalone ? "block" : "none";
+        $("caughtSection").style.display = standalone ? "none" : "block";
+        $("markOutDoneBtn").style.display = "none";
+        $("modalNextRoundBtn").style.display = standalone ? "none" : "inline-flex";
+        $("modalTimerRow").style.display = "none";
+        renderCaughtChips();
+
+        const box = $("rouletteBox");
+        const tag = $("modalCatTag");
+        const text = $("modalChallengeText");
+        box.classList.remove("locked");
+        box.classList.add("spinning");
+
+        const finalPick = pickChallenge();
+        const pool = enabledPool();
+        let step = 0;
+        const totalSteps = 16;
+
+        const spinStep = () => {
+          const fake = pool[Math.floor(Math.random() * pool.length)];
+          const meta = CAT_META[fake.cat] || CAT_META.custom;
+          tag.className = `ch-tag ${meta.cls}`;
+          tag.textContent = meta.label;
+          text.textContent = fake.text;
+          playTone(360 + step * 28, 0.045, 0.08, "triangle");
+          step++;
+          if (step >= totalSteps) {
+            clearInterval(state.rouletteIntervalId);
+            state.rouletteIntervalId = null;
+            state.activeChallenge = finalPick;
+            const fm = CAT_META[finalPick.cat] || CAT_META.custom;
+            tag.className = `ch-tag ${fm.cls}`;
+            tag.textContent = `LOCKED · ${fm.label.toUpperCase()}`;
+            text.textContent = finalPick.text;
+            box.classList.remove("spinning");
+            box.classList.add("locked");
+            $("modalTitle").textContent = standalone ? "Your Challenge! 🔥" : "OUT ONE DOES THIS! 😈";
+            playLockChime();
+            spawnConfetti(42, W / 2, H * 0.42);
+            if (finalPick.secs > 0) {
+              state.challengeTimerLeft = finalPick.secs;
+              $("challengeTimerVal").textContent = `${finalPick.secs}s`;
+              $("startTimerBtn").textContent = "▶ Start Timer";
+              $("modalTimerRow").style.display = "flex";
+            }
+          }
+        };
+        spinStep();
+        state.rouletteIntervalId = setInterval(spinStep, 85);
+      }
+
+      function closeChallengeModal(resumeFocus = false) {
+        stopRouletteAndTimer();
+        $("challengeModal").classList.remove("open");
+        if (resumeFocus) updateUI();
+      }
+
+      function renderCaughtChips() {
+        const wrap = $("caughtChips");
+        wrap.innerHTML = "";
+        const alive = state.players.filter((p) => !p.out);
+        alive.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "caught-chip" + (state.selectedCaughtId === p.id ? " selected" : "");
+          btn.textContent = p.name;
+          btn.onclick = () => {
+            state.selectedCaughtId = state.selectedCaughtId === p.id ? null : p.id;
+            $("markOutDoneBtn").style.display = state.selectedCaughtId ? "inline-flex" : "none";
+            renderCaughtChips();
+          };
+          wrap.appendChild(btn);
+        });
+      }
+
+      function logRound(markOut) {
+        if (!state.activeChallenge) return;
+        const player = state.players.find((p) => p.id === state.selectedCaughtId);
+        const name = player ? player.name : "Caught Player";
+        state.history.unshift({
+          round: state.round,
+          player: name,
+          challenge: state.activeChallenge.text,
+          out: !!markOut
+        });
+        state.history = state.history.slice(0, 20);
+        if (player && markOut) player.out = true;
+        savePrefs();
+        renderPlayers();
+
+        const alive = state.players.filter((p) => !p.out);
+        if (player && markOut && state.players.length >= 2 && alive.length === 1) {
+          closeChallengeModal();
+          clearAllTimers();
+          pauseCurrentPlayback();
+          celebrateWinner(alive[0]);
+          return true;
+        }
+        return false;
+      }
+
+      function celebrateWinner(player) {
+        document.body.classList.add("state-winner");
+        $("winnerModalName").textContent = `👑 ${player.name} Wins!`;
+        $("winnerModal").classList.add("open");
+        playFanfare();
+        spawnConfetti(140, W * 0.25, H * 0.3, ["#ffd166", "#fff", "#ff5f6d", "#fde047"]);
+        spawnConfetti(140, W * 0.75, H * 0.3, ["#ffd166", "#fff", "#ec4899", "#38bdf8"]);
+        setTimeout(() => spawnConfetti(110, W * 0.5, H * 0.25), 420);
+      }
+
+      // Challenge Timer
+      $("startTimerBtn").onclick = () => {
+        if (state.challengeTimerId) {
+          clearInterval(state.challengeTimerId);
+          state.challengeTimerId = null;
+          $("startTimerBtn").textContent = "▶ Resume Timer";
+          return;
+        }
+        if (state.challengeTimerLeft <= 0 && state.activeChallenge?.secs) {
+          state.challengeTimerLeft = state.activeChallenge.secs;
+        }
+        $("startTimerBtn").textContent = "⏸ Pause";
+        playTone(660, 0.1, 0.18, "triangle");
+        state.challengeTimerId = setInterval(() => {
+          state.challengeTimerLeft--;
+          if (state.challengeTimerLeft <= 0) {
+            clearInterval(state.challengeTimerId);
+            state.challengeTimerId = null;
+            $("challengeTimerVal").textContent = "TIME UP!";
+            $("startTimerBtn").textContent = "↺ Restart";
+            playSfx("buzzer");
+            spawnShockwave("rgba(255, 209, 102, 0.85)");
+            return;
+          }
+          $("challengeTimerVal").textContent = `${state.challengeTimerLeft}s`;
+          if (state.challengeTimerLeft <= 3) playTone(523.25, 0.1, 0.18, "triangle");
+        }, 1000);
+      };
 
       // ============================================================
       // UI Rendering
       // ============================================================
       function updateNowPlaying() {
-        const track = state.tracks[state.currentIndex];
-        if (!track) {
-          nowTitle.textContent = "No songs loaded yet";
-          nowTime.textContent = "0:00 / 0:00";
-          progressFill.style.width = "0%";
+        const t = state.tracks[state.currentIndex];
+        if (!t) {
+          $("nowTitle").textContent = "No songs loaded yet";
+          $("nowTime").textContent = "0:00 / 0:00";
+          $("progressFill").style.width = "0%";
           return;
         }
-        nowTitle.textContent = `${state.currentIndex + 1}. ${track.name}`;
-
-        if (state.mode === "pillow" && state.hideTimer && (state.phase === "playing" || state.phase === "resume")) {
-          nowTime.textContent = "Hidden";
-          progressFill.style.width = "100%";
-          progressFill.style.opacity = "0.28";
+        $("nowTitle").textContent = `${state.currentIndex + 1}. ${t.name}`;
+        if (state.mode === "pillow" && state.hideTimer && (state.phase === "playing" || state.phase === "resume" || state.phase === "fakeout")) {
+          $("nowTime").textContent = "Hidden";
+          $("progressFill").style.width = "100%";
+          $("progressFill").style.opacity = "0.25";
           return;
         }
-        progressFill.style.opacity = "1";
-        if (track.type === "beat") {
-          nowTime.textContent = state.phase === "playing" ? "Looping beat ∞" : "Built-in beat";
-          progressFill.style.width = state.phase === "playing" ? "100%" : "0%";
+        $("progressFill").style.opacity = "1";
+        if (t.type === "beat") {
+          $("nowTime").textContent = state.phase === "playing" ? "Looping beat ∞" : "Built-in beat";
+          $("progressFill").style.width = state.phase === "playing" ? "100%" : "0%";
         } else {
-          const cur = audioEl.currentTime || 0;
-          const dur = audioEl.duration || track.duration || 0;
-          nowTime.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
-          progressFill.style.width = dur > 0 ? `${Math.min(100, (cur / dur) * 100)}%` : "0%";
+          const cur = audioEl.currentTime || 0, dur = audioEl.duration || t.duration || 0;
+          $("nowTime").textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+          $("progressFill").style.width = dur > 0 ? `${Math.min(100, (cur / dur) * 100)}%` : "0%";
         }
       }
 
       function updateUI() {
-        document.body.classList.remove("state-playing", "state-stopped", "state-resume");
-        stageVisual.classList.remove("playing", "stopped", "resume");
+        document.body.dataset.theme = state.theme;
+        document.querySelectorAll(".theme-dot").forEach((d) => d.classList.toggle("active", d.dataset.t === state.theme));
+        document.body.classList.remove("state-playing", "state-stopped", "state-fakeout", "state-winner");
+        stageVisual.classList.remove("playing", "stopped", "fakeout", "resume");
 
         const isPillow = state.mode === "pillow";
         $("modePillowBtn").classList.toggle("active", isPillow);
         $("modeNormalBtn").classList.toggle("active", !isPillow);
         $("pillowSettings").style.display = isPillow ? "grid" : "none";
-        antiPeekNote.style.display = isPillow && state.hideTimer ? "flex" : "none";
-        roundCounter.textContent = `Round ${state.round}`;
-        forceStopBtn.style.display = isPillow && state.phase === "playing" ? "inline-flex" : "none";
+        $("antiPeekNote").style.display = isPillow && state.hideTimer ? "flex" : "none";
+        $("roundCounter").textContent = `Round ${state.round}`;
+        $("forceStopBtn").style.display = isPillow && state.phase === "playing" ? "inline-flex" : "none";
 
+        const playBtn = $("playBtn");
         if (state.phase === "playing") {
           document.body.classList.add("state-playing");
           stageVisual.classList.add("playing");
-          statusText.textContent = isPillow ? `PASSING · Round ${state.round}` : "Playing Playlist";
-          stageHeadline.textContent = isPillow ? "PASS IT!" : (state.tracks[state.currentIndex]?.name || "Playing");
-          stageSub.textContent = isPillow
-            ? "Keep passing the pillow! Music will stop automatically at a secret moment."
+          $("discEmoji").textContent = "🎶";
+          $("statusText").textContent = isPillow ? `PASSING · ROUND ${state.round}` : "PLAYING";
+          $("stageHeadline").textContent = isPillow ? "PASS IT!" : (state.tracks[state.currentIndex]?.name || "Playing");
+          $("stageSub").textContent = isPillow
+            ? "Keep passing fast! Music drops out at a random secret moment..."
             : "Songs play in order automatically. Tap to pause.";
-          eqBars.style.display = "inline-flex";
-          dareBox.style.display = "none";
-          autoBarWrap.style.display = "none";
+          $("eqBars").style.display = "inline-flex";
+          $("autoBarWrap").style.display = "none";
           playBtn.classList.add("is-playing");
-          playIcon.textContent = "⏸";
-          playLabel.textContent = "Pause";
+          $("playIcon").textContent = "⏸"; $("playLabel").textContent = "Pause";
+        } else if (state.phase === "fakeout") {
+          document.body.classList.add("state-fakeout");
+          stageVisual.classList.add("fakeout");
+          $("discEmoji").textContent = "😂";
+          $("statusText").textContent = "FAKE-OUT!!";
+          $("stageHeadline").textContent = "JK! KEEP PASSING!";
+          $("stageSub").textContent = "Got you!! Hold tight, the real stop is coming...";
+          $("eqBars").style.display = "none";
+          $("autoBarWrap").style.display = "none";
         } else if (state.phase === "stopped" || state.phase === "resume") {
-          const isResume = state.phase === "resume";
-          document.body.classList.add(isResume ? "state-resume" : "state-stopped");
-          stageVisual.classList.add(isResume ? "resume" : "stopped");
-          statusText.textContent = isResume ? `GET READY · Round ${state.round + 1}` : `STOPPED · Round ${state.round}`;
-          stageHeadline.textContent = isResume ? "GET READY!" : "STOP! ✋";
-          stageSub.textContent = isResume
-            ? "Pillow back in position — music restarts in a moment!"
-            : "Whoever holds the pillow is caught! Tap here (or press Space) for the next round.";
-          eqBars.style.display = "none";
-          dareBox.style.display = state.showDare ? "block" : "none";
-          autoBarWrap.style.display = state.autoResumeSec > 0 ? "block" : "none";
+          const isRes = state.phase === "resume";
+          document.body.classList.add("state-stopped");
+          stageVisual.classList.add(isRes ? "resume" : "stopped");
+          $("discEmoji").textContent = isRes ? "⏱️" : "🛑";
+          $("statusText").textContent = isRes ? `GET READY · ROUND ${state.round + 1}` : `STOPPED · ROUND ${state.round}`;
+          $("stageHeadline").textContent = isRes ? "GET READY!" : "STOP! ✋";
+          $("stageSub").textContent = isRes
+            ? "Hands ready — music restarts right now!"
+            : "Tap here (or Next Round) when everyone's ready for the next round!";
+          $("eqBars").style.display = "none";
+          $("autoBarWrap").style.display = state.autoResumeSec > 0 ? "block" : "none";
           playBtn.classList.remove("is-playing");
-          playIcon.textContent = "▶";
-          playLabel.textContent = "Next Round";
+          $("playIcon").textContent = "▶"; $("playLabel").textContent = "Next Round";
         } else if (state.phase === "paused") {
-          statusText.textContent = `Paused · Round ${state.round}`;
-          stageHeadline.textContent = "Paused";
-          stageSub.textContent = "Tap here or press Space to resume playing.";
-          eqBars.style.display = "none";
-          dareBox.style.display = "none";
-          autoBarWrap.style.display = "none";
+          $("discEmoji").textContent = "🛋️";
+          $("statusText").textContent = `PAUSED · ROUND ${state.round}`;
+          $("stageHeadline").textContent = "Paused";
+          $("stageSub").textContent = "Tap here or press Space to keep the party rolling.";
+          $("eqBars").style.display = "none"; $("autoBarWrap").style.display = "none";
           playBtn.classList.remove("is-playing");
-          playIcon.textContent = "▶";
-          playLabel.textContent = "Resume";
+          $("playIcon").textContent = "▶"; $("playLabel").textContent = "Resume";
         } else {
-          statusText.textContent = isPillow ? `Ready · Round ${state.round}` : "Normal Player";
-          stageHeadline.textContent = isPillow ? "Pass the Pillow" : "Party Playlist";
-          stageSub.textContent = state.tracks.length
-            ? `${state.tracks.length} song${state.tracks.length > 1 ? "s" : ""} ready. Tap here or press Start — everyone can play!`
-            : "Drop your MP3/M4A/WAV files on the right (or tap Add Party Beats to test immediately).";
-          eqBars.style.display = "none";
-          dareBox.style.display = "none";
-          autoBarWrap.style.display = "none";
+          $("discEmoji").textContent = "🛋️";
+          $("statusText").textContent = isPillow ? `READY · ROUND ${state.round}` : "NORMAL PLAYER";
+          $("stageHeadline").textContent = isPillow ? "Pass the Pillow!" : "Party Playlist";
+          $("stageSub").textContent = state.tracks.length
+            ? `${state.tracks.length} song${state.tracks.length > 1 ? "s" : ""} loaded. Hit Start — nobody has to sit out!`
+            : "Add your MP3/M4A songs (or tap 'Add Party Beats'), hit Start, and pass!";
+          $("eqBars").style.display = "none"; $("autoBarWrap").style.display = "none";
           playBtn.classList.remove("is-playing");
-          playIcon.textContent = "▶";
-          playLabel.textContent = isPillow ? "Start Round" : "Play";
+          $("playIcon").textContent = "▶"; $("playLabel").textContent = isPillow ? "Start Round" : "Play";
         }
 
-        // Sync setting chip UI
-        $("windowSummary").textContent = `${state.minSec}s – ${state.maxSec}s`;
+        const win = currentWindowRange();
+        $("windowSummary").textContent = state.speedUp && state.round > 1
+          ? `${win.min}s – ${win.max}s (Speed-up!)`
+          : `${state.minSec}s – ${state.maxSec}s`;
         $("minSecInput").value = state.minSec;
         $("maxSecInput").value = state.maxSec;
 
-        let matchedPreset = false;
-        document.querySelectorAll("#presetChips .chip").forEach((btn) => {
-          if (btn.dataset.custom) return;
-          const hit = Number(btn.dataset.min) === state.minSec && Number(btn.dataset.max) === state.maxSec;
-          btn.classList.toggle("active", hit);
-          if (hit) matchedPreset = true;
+        let matched = false;
+        document.querySelectorAll("#presetChips .chip").forEach((b) => {
+          if (b.dataset.custom) return;
+          const hit = Number(b.dataset.min) === state.minSec && Number(b.dataset.max) === state.maxSec;
+          b.classList.toggle("active", hit); if (hit) matched = true;
         });
-        const customBtn = document.querySelector("#presetChips .chip[data-custom='1']");
-        if (customBtn && !matchedPreset) customBtn.classList.add("active");
-        else if (customBtn && matchedPreset && $("customRangeRow").style.display === "none") customBtn.classList.remove("active");
+        const cb = document.querySelector("#presetChips .chip[data-custom='1']");
+        if (cb) cb.classList.toggle("active", !matched || $("customRangeRow").style.display === "flex");
 
-        document.querySelectorAll("#autoResumeChips .chip").forEach((btn) => {
-          btn.classList.toggle("active", Number(btn.dataset.auto) === state.autoResumeSec);
-        });
-        document.querySelectorAll("#sfxChips .chip").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.sfx === state.sfx);
-        });
+        document.querySelectorAll("#autoResumeChips .chip").forEach((b) => b.classList.toggle("active", Number(b.dataset.auto) === state.autoResumeSec));
+        document.querySelectorAll("#sfxChips .chip").forEach((b) => b.classList.toggle("active", b.dataset.sfx === state.sfx));
+        document.querySelectorAll("#fakeoutChips .chip").forEach((b) => b.classList.toggle("active", Number(b.dataset.fake) === state.fakeoutChance));
+        document.querySelectorAll("#catFilterChips .chip").forEach((b) => b.classList.toggle("active", !!state.enabledCats[b.dataset.cat]));
 
-        $("resumeContinue").checked = state.resumeContinue;
+        $("speedUp").checked = state.speedUp;
         $("hideTimer").checked = state.hideTimer;
+        $("resumeContinue").checked = state.resumeContinue;
         $("countdownBeep").checked = state.countdownBeep;
         $("showDare").checked = state.showDare;
         $("loopPlaylist").checked = state.loopPlaylist;
-        volumeSlider.value = state.volume;
-        muteBtn.textContent = state.muted || state.volume === 0 ? "🔇" : "🔊";
-
+        $("volumeSlider").value = state.volume;
+        $("muteBtn").textContent = state.muted || state.volume === 0 ? "🔇" : "🔊";
         updateNowPlaying();
       }
 
       function renderPlaylist() {
-        songCount.textContent = state.tracks.length;
-        const totalDur = state.tracks.reduce((acc, t) => acc + (t.duration || 0), 0);
-        queueStats.textContent = state.tracks.length
-          ? `${state.tracks.length} song${state.tracks.length > 1 ? "s" : ""}${totalDur > 0 ? " · " + formatTime(totalDur) : ""} · plays in order`
+        $("songCount").textContent = state.tracks.length;
+        const totalDur = state.tracks.reduce((a, t) => a + (t.duration || 0), 0);
+        $("queueStats").textContent = state.tracks.length
+          ? `${state.tracks.length} song${state.tracks.length > 1 ? "s" : ""}${totalDur > 0 ? " · " + formatTime(totalDur) : ""} · in order`
           : "0 songs · plays in order";
-
-        emptyPlaylist.style.display = state.tracks.length ? "none" : "block";
-        playlistEl.innerHTML = "";
-
-        state.tracks.forEach((track, idx) => {
+        $("emptyPlaylist").style.display = state.tracks.length ? "none" : "block";
+        const ul = $("playlistEl"); ul.innerHTML = "";
+        state.tracks.forEach((t, idx) => {
           const li = document.createElement("li");
           li.className = "track-item" + (idx === state.currentIndex ? " active" : "");
-
-          const num = document.createElement("div");
-          num.className = "track-num";
+          const num = document.createElement("div"); num.className = "track-num";
           num.textContent = idx === state.currentIndex && state.phase === "playing" ? "♫" : String(idx + 1);
-
-          const info = document.createElement("div");
-          info.className = "track-info";
-          const name = document.createElement("div");
-          name.className = "track-name";
-          name.textContent = track.name;
-          const sub = document.createElement("div");
-          sub.className = "track-sub";
-          sub.textContent = track.error
-            ? "⚠ Unsupported audio format"
-            : track.type === "beat"
-              ? "Built-in looping beat"
-              : track.duration > 0
-                ? formatTime(track.duration)
-                : "Local audio file";
-          info.append(name, sub);
-
-          const btns = document.createElement("div");
-          btns.className = "mini-btns";
-
-          const up = document.createElement("button");
-          up.className = "mini-btn";
-          up.type = "button";
-          up.textContent = "↑";
-          up.title = "Move up";
-          up.disabled = idx === 0;
-          up.style.opacity = idx === 0 ? "0.25" : "1";
-          up.onclick = (e) => {
-            e.stopPropagation();
-            moveTrack(idx, -1);
-          };
-
-          const down = document.createElement("button");
-          down.className = "mini-btn";
-          down.type = "button";
-          down.textContent = "↓";
-          down.title = "Move down";
-          down.disabled = idx === state.tracks.length - 1;
-          down.style.opacity = idx === state.tracks.length - 1 ? "0.25" : "1";
-          down.onclick = (e) => {
-            e.stopPropagation();
-            moveTrack(idx, 1);
-          };
-
-          const del = document.createElement("button");
-          del.className = "mini-btn del";
-          del.type = "button";
-          del.textContent = "×";
-          del.title = "Remove song";
-          del.onclick = (e) => {
-            e.stopPropagation();
-            removeTrack(idx);
-          };
-
-          btns.append(up, down, del);
+          const info = document.createElement("div"); info.className = "track-info";
+          const nm = document.createElement("div"); nm.className = "track-name"; nm.textContent = t.name;
+          const sb = document.createElement("div"); sb.className = "track-sub";
+          sb.textContent = t.error ? "⚠ Unsupported format" : t.type === "beat" ? "Built-in groove" : t.duration > 0 ? formatTime(t.duration) : "Local file";
+          info.append(nm, sb);
+          const btns = document.createElement("div"); btns.className = "mini-btns";
+          const up = document.createElement("button"); up.className = "mini-btn"; up.type = "button"; up.textContent = "↑"; up.disabled = idx === 0; up.style.opacity = idx === 0 ? "0.25" : "1";
+          up.onclick = (e) => { e.stopPropagation(); moveTrack(idx, -1); };
+          const dn = document.createElement("button"); dn.className = "mini-btn"; dn.type = "button"; dn.textContent = "↓"; dn.disabled = idx === state.tracks.length - 1; dn.style.opacity = idx === state.tracks.length - 1 ? "0.25" : "1";
+          dn.onclick = (e) => { e.stopPropagation(); moveTrack(idx, 1); };
+          const del = document.createElement("button"); del.className = "mini-btn del"; del.type = "button"; del.textContent = "×";
+          del.onclick = (e) => { e.stopPropagation(); removeTrack(idx); };
+          btns.append(up, dn, del);
           li.append(num, info, btns);
-
           li.onclick = () => {
-            const wasPlaying = state.phase === "playing";
+            const was = state.phase === "playing";
             loadTrack(idx, true);
-            if (wasPlaying) {
-              startCurrentPlayback();
-              updateUI();
-            }
+            if (was) { startCurrentPlayback(); updateUI(); }
           };
-
-          playlistEl.appendChild(li);
+          ul.appendChild(li);
         });
+      }
+
+      function renderChallenges() {
+        const all = allChallenges();
+        const enabled = all.filter((c) => state.enabledCats[c.cat]);
+        const left = enabled.filter((c) => !state.usedChallengeIds.includes(c.id)).length;
+        $("challengeCount").textContent = enabled.length;
+        $("challengeDeckStats").textContent = `${left} of ${enabled.length} fresh dares remaining`;
+
+        const list = $("challengeList");
+        list.innerHTML = "";
+        all.filter((c) => state.enabledCats[c.cat]).forEach((c) => {
+          const item = document.createElement("div");
+          const used = state.usedChallengeIds.includes(c.id);
+          item.className = "ch-item" + (used ? " used" : "");
+          const meta = CAT_META[c.cat] || CAT_META.custom;
+          const tag = document.createElement("span");
+          tag.className = `ch-tag ${meta.cls}`;
+          tag.textContent = meta.label;
+          const body = document.createElement("div"); body.className = "ch-body";
+          body.textContent = c.text;
+          if (c.secs > 0 || used) {
+            const m = document.createElement("div"); m.className = "ch-meta";
+            m.textContent = [c.secs > 0 ? `⏱ ${c.secs}s timer` : "", used ? "Done already" : ""].filter(Boolean).join(" · ");
+            body.appendChild(m);
+          }
+          item.append(tag, body);
+          if (c.cat === "custom") {
+            const del = document.createElement("button");
+            del.className = "mini-btn del"; del.type = "button"; del.textContent = "×";
+            del.onclick = () => {
+              state.customChallenges = state.customChallenges.filter((x) => x.id !== c.id);
+              savePrefs(); renderChallenges();
+            };
+            item.appendChild(del);
+          }
+          list.appendChild(item);
+        });
+      }
+
+      function renderPlayers() {
+        const list = $("playerList"); list.innerHTML = "";
+        const alive = state.players.filter((p) => !p.out);
+        const banner = $("winnerBanner");
+        if (state.players.length >= 2 && alive.length === 1) {
+          banner.style.display = "block";
+          banner.textContent = `🏆 Winner: ${alive[0].name}!`;
+        } else {
+          banner.style.display = "none";
+        }
+        state.players.forEach((p) => {
+          const row = document.createElement("div");
+          row.className = "player-row" + (p.out ? " out" : "") + (alive.length === 1 && !p.out ? " winner" : "");
+          const nm = document.createElement("div"); nm.className = "player-name"; nm.textContent = p.name;
+          const tb = document.createElement("button"); tb.className = "btn-sm"; tb.type = "button"; tb.textContent = p.out ? "Back In" : "Mark Out";
+          tb.onclick = () => {
+            p.out = !p.out;
+            savePrefs(); renderPlayers();
+            const left = state.players.filter((x) => !x.out);
+            if (state.players.length >= 2 && left.length === 1 && p.out) celebrateWinner(left[0]);
+          };
+          const db = document.createElement("button"); db.className = "mini-btn del"; db.type = "button"; db.textContent = "×";
+          db.onclick = () => { state.players = state.players.filter((x) => x.id !== p.id); savePrefs(); renderPlayers(); };
+          row.append(nm, tb, db);
+          list.appendChild(row);
+        });
+
+        const hEl = $("historyList"); hEl.innerHTML = "";
+        if (!state.history.length) {
+          hEl.innerHTML = `<div style="font-size:0.75rem;color:var(--muted);">No rounds played yet. Start Passing the Pillow!</div>`;
+        } else {
+          state.history.forEach((h) => {
+            const d = document.createElement("div"); d.className = "hist-item";
+            d.textContent = `R${h.round} · ${h.player}${h.out ? " (OUT)" : ""}: ${h.challenge}`;
+            hEl.appendChild(d);
+          });
+        }
       }
 
       function moveTrack(idx, dir) {
-        const target = idx + dir;
-        if (target < 0 || target >= state.tracks.length) return;
+        const tgt = idx + dir;
+        if (tgt < 0 || tgt >= state.tracks.length) return;
         const [item] = state.tracks.splice(idx, 1);
-        state.tracks.splice(target, 0, item);
-        if (state.currentIndex === idx) state.currentIndex = target;
-        else if (state.currentIndex === target) state.currentIndex = idx;
-        renderPlaylist();
-        persistTrackOrder();
+        state.tracks.splice(tgt, 0, item);
+        if (state.currentIndex === idx) state.currentIndex = tgt;
+        else if (state.currentIndex === tgt) state.currentIndex = idx;
+        renderPlaylist(); persistTrackOrder();
       }
-
       function removeTrack(idx) {
-        const removed = state.tracks[idx];
-        if (!removed) return;
-        if (removed.url) {
-          try { URL.revokeObjectURL(removed.url); } catch (_) {}
-        }
-        deleteTrackFromDB(removed.id);
+        const r = state.tracks[idx]; if (!r) return;
+        if (r.url) try { URL.revokeObjectURL(r.url); } catch (_) {}
+        deleteTrackFromDB(r.id);
         state.tracks.splice(idx, 1);
-
         if (!state.tracks.length) {
-          clearAllTimers();
-          pauseCurrentPlayback();
-          audioEl.removeAttribute("src");
-          state.phase = "idle";
-          state.currentIndex = 0;
+          clearAllTimers(); pauseCurrentPlayback(); audioEl.removeAttribute("src"); audioEl.load();
+          state.phase = "idle"; state.currentIndex = 0;
         } else if (idx === state.currentIndex) {
           state.currentIndex = Math.min(idx, state.tracks.length - 1);
-          const wasPlaying = state.phase === "playing";
+          const was = state.phase === "playing";
           loadTrack(state.currentIndex, true);
-          if (wasPlaying) startCurrentPlayback();
-        } else if (idx < state.currentIndex) {
-          state.currentIndex--;
-        }
-        renderPlaylist();
-        persistTrackOrder();
-        updateUI();
+          if (was) startCurrentPlayback();
+        } else if (idx < state.currentIndex) state.currentIndex--;
+        renderPlaylist(); persistTrackOrder(); updateUI();
       }
 
       function addFiles(fileList) {
-        const files = Array.from(fileList || []).filter((f) =>
-          f.type.startsWith("audio/") || /\.(mp3|m4a|wav|ogg|flac|aac|webm|opus)$/i.test(f.name)
-        );
-        if (!files.length) {
-          showToast("No audio files detected. Try MP3, M4A, WAV, or OGG.");
-          return;
-        }
+        const files = Array.from(fileList || []).filter((f) => f.type.startsWith("audio/") || /\.(mp3|m4a|wav|ogg|flac|aac|webm|opus)$/i.test(f.name));
+        if (!files.length) { showToast("Pick MP3, M4A, WAV, or OGG files."); return; }
         files.forEach((file) => {
-          const track = {
-            id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-            name: cleanName(file.name),
-            type: "file",
-            url: URL.createObjectURL(file),
-            duration: 0,
-            size: file.size
-          };
-          state.tracks.push(track);
-          probeDuration(track);
-          persistTrackBlob(track, file);
+          const t = { id: `${Date.now()}-${Math.random().toString(36).slice(2,8)}`, name: cleanName(file.name), type: "file", url: URL.createObjectURL(file), duration: 0, size: file.size };
+          state.tracks.push(t); probeDuration(t); persistTrackBlob(t, file);
         });
-        if (state.tracks.length === files.length) {
-          loadTrack(0, true);
-        }
-        renderPlaylist();
-        updateUI();
+        if (state.tracks.length === files.length) loadTrack(0, true);
+        renderPlaylist(); updateUI();
         showToast(`Added ${files.length} song${files.length > 1 ? "s" : ""}!`);
       }
 
@@ -2434,227 +2711,97 @@
         let added = 0;
         BUILTIN_BEATS.forEach((b) => {
           if (state.tracks.some((t) => t.beatId === b.id)) return;
-          state.tracks.push({
-            id: b.id,
-            name: b.name,
-            type: "beat",
-            beatId: b.id,
-            duration: 0
-          });
+          state.tracks.push({ id: b.id, name: b.name, type: "beat", beatId: b.id, duration: 0 });
           added++;
         });
-        if (!added) {
-          showToast("Built-in party beats are already in your playlist!");
-          return;
-        }
+        if (!added) { showToast("Party beats already loaded!"); return; }
         if (state.tracks.length === added) loadTrack(0, true);
-        renderPlaylist();
-        updateUI();
+        renderPlaylist(); updateUI();
         showToast(`Added ${added} copyright-free party beats!`);
-      }
-
-      function renderPlayers() {
-        const listEl = $("playerList");
-        const banner = $("winnerBanner");
-        listEl.innerHTML = "";
-
-        const alive = state.players.filter((p) => !p.out);
-        if (state.players.length >= 2 && alive.length === 1) {
-          banner.style.display = "block";
-          banner.textContent = `🏆 Winner: ${alive[0].name}!`;
-        } else {
-          banner.style.display = "none";
-        }
-
-        state.players.forEach((p) => {
-          const row = document.createElement("div");
-          row.className = "player-row" + (p.out ? " out" : "") + (alive.length === 1 && !p.out ? " winner" : "");
-
-          const name = document.createElement("div");
-          name.className = "player-name";
-          name.textContent = p.name;
-
-          const toggleBtn = document.createElement("button");
-          toggleBtn.className = "btn-sm";
-          toggleBtn.type = "button";
-          toggleBtn.textContent = p.out ? "Back In" : "Mark Out";
-          toggleBtn.onclick = () => {
-            p.out = !p.out;
-            savePrefs();
-            renderPlayers();
-          };
-
-          const delBtn = document.createElement("button");
-          delBtn.className = "mini-btn del";
-          delBtn.type = "button";
-          delBtn.textContent = "×";
-          delBtn.onclick = () => {
-            state.players = state.players.filter((x) => x.id !== p.id);
-            savePrefs();
-            renderPlayers();
-          };
-
-          row.append(name, toggleBtn, delBtn);
-          listEl.appendChild(row);
-        });
       }
 
       // ============================================================
       // Events
       // ============================================================
-      $("modePillowBtn").onclick = () => {
-        state.mode = "pillow";
-        savePrefs();
-        if (state.phase === "playing") schedulePillowStop();
-        updateUI();
-      };
-      $("modeNormalBtn").onclick = () => {
-        state.mode = "normal";
-        clearAllTimers();
-        savePrefs();
-        if (state.phase === "stopped" || state.phase === "resume") state.phase = "paused";
-        updateUI();
-      };
-
-      $("fullscreenBtn").onclick = () => {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen?.().catch(() => {});
-        } else {
-          document.exitFullscreen?.().catch(() => {});
-        }
-      };
+      document.querySelectorAll(".theme-dot").forEach((d) => {
+        d.onclick = () => { state.theme = d.dataset.t; savePrefs(); updateUI(); };
+      });
+      $("modePillowBtn").onclick = () => { state.mode = "pillow"; savePrefs(); if (state.phase === "playing") schedulePillowStop(); updateUI(); };
+      $("modeNormalBtn").onclick = () => { state.mode = "normal"; clearAllTimers(); savePrefs(); if (state.phase === "stopped" || state.phase === "resume") state.phase = "paused"; updateUI(); };
+      $("fullscreenBtn").onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); };
 
       stageVisual.onclick = () => nextRoundManual();
-      stageVisual.onkeydown = (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          e.stopPropagation();
-          nextRoundManual();
-        }
-      };
-
-      playBtn.onclick = () => nextRoundManual();
+      stageVisual.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); nextRoundManual(); } };
+      $("playBtn").onclick = () => nextRoundManual();
       $("prevBtn").onclick = () => skipTrack(-1);
       $("nextBtn").onclick = () => skipTrack(1);
-      forceStopBtn.onclick = () => triggerPillowStop();
+      $("forceStopBtn").onclick = () => triggerPillowStop();
+      $("spinAnytimeBtn").onclick = () => openChallengeRoulette({ standalone: true });
+      $("spinWheelBtn").onclick = () => openChallengeRoulette({ standalone: true });
 
-      volumeSlider.oninput = (e) => {
-        state.volume = Number(e.target.value);
-        state.muted = state.volume === 0;
+      $("volumeSlider").oninput = (e) => {
+        state.volume = Number(e.target.value); state.muted = state.volume === 0;
         audioEl.volume = state.volume;
         if (state.beatMasterGain) state.beatMasterGain.gain.value = state.muted ? 0 : state.volume * 0.72;
-        savePrefs();
-        updateUI();
+        savePrefs(); updateUI();
       };
-
-      muteBtn.onclick = () => {
-        state.muted = !state.muted;
-        audioEl.volume = state.muted ? 0 : state.volume;
+      $("muteBtn").onclick = () => {
+        state.muted = !state.muted; audioEl.volume = state.muted ? 0 : state.volume;
         if (state.beatMasterGain) state.beatMasterGain.gain.value = state.muted ? 0 : state.volume * 0.72;
         updateUI();
       };
 
-      // Preset Chips
-      document.querySelectorAll("#presetChips .chip").forEach((btn) => {
-        btn.onclick = () => {
-          if (btn.dataset.custom) {
+      document.querySelectorAll("#presetChips .chip").forEach((b) => {
+        b.onclick = () => {
+          if (b.dataset.custom) {
             const row = $("customRangeRow");
             row.style.display = row.style.display === "none" ? "flex" : "none";
             document.querySelectorAll("#presetChips .chip").forEach((c) => c.classList.remove("active"));
-            btn.classList.add("active");
-            return;
+            b.classList.add("active"); return;
           }
           $("customRangeRow").style.display = "none";
-          state.minSec = Number(btn.dataset.min);
-          state.maxSec = Number(btn.dataset.max);
-          savePrefs();
-          if (state.phase === "playing" && state.mode === "pillow") schedulePillowStop();
-          updateUI();
+          state.minSec = Number(b.dataset.min); state.maxSec = Number(b.dataset.max);
+          savePrefs(); if (state.phase === "playing") schedulePillowStop(); updateUI();
         };
       });
-
-      const applyCustomRange = () => {
+      const applyCustom = () => {
         const minV = Math.max(2, Math.min(120, Number($("minSecInput").value) || 8));
         const maxV = Math.max(minV + 1, Math.min(180, Number($("maxSecInput").value) || minV + 5));
-        state.minSec = minV;
-        state.maxSec = maxV;
-        savePrefs();
-        if (state.phase === "playing" && state.mode === "pillow") schedulePillowStop();
-        updateUI();
+        state.minSec = minV; state.maxSec = maxV; savePrefs();
+        if (state.phase === "playing") schedulePillowStop(); updateUI();
       };
-      $("minSecInput").onchange = applyCustomRange;
-      $("maxSecInput").onchange = applyCustomRange;
+      $("minSecInput").onchange = applyCustom; $("maxSecInput").onchange = applyCustom;
 
-      document.querySelectorAll("#autoResumeChips .chip").forEach((btn) => {
-        btn.onclick = () => {
-          state.autoResumeSec = Number(btn.dataset.auto);
-          savePrefs();
-          updateUI();
-        };
+      document.querySelectorAll("#autoResumeChips .chip").forEach((b) => {
+        b.onclick = () => { state.autoResumeSec = Number(b.dataset.auto); savePrefs(); updateUI(); };
       });
-
-      document.querySelectorAll("#sfxChips .chip").forEach((btn) => {
-        btn.onclick = () => {
-          state.sfx = btn.dataset.sfx;
-          savePrefs();
-          updateUI();
-        };
+      document.querySelectorAll("#sfxChips .chip").forEach((b) => {
+        b.onclick = () => { state.sfx = b.dataset.sfx; savePrefs(); updateUI(); };
+      });
+      document.querySelectorAll("#fakeoutChips .chip").forEach((b) => {
+        b.onclick = () => { state.fakeoutChance = Number(b.dataset.fake); savePrefs(); updateUI(); };
       });
       $("testSfxBtn").onclick = () => playSfx(state.sfx);
 
-      [
-        ["resumeContinue", "resumeContinue"],
-        ["hideTimer", "hideTimer"],
-        ["countdownBeep", "countdownBeep"],
-        ["showDare", "showDare"],
-        ["loopPlaylist", "loopPlaylist"]
-      ].forEach(([elId, key]) => {
-        $(elId).onchange = (e) => {
-          state[key] = e.target.checked;
-          savePrefs();
-          updateUI();
-        };
+      [["speedUp","speedUp"],["hideTimer","hideTimer"],["resumeContinue","resumeContinue"],["countdownBeep","countdownBeep"],["showDare","showDare"],["loopPlaylist","loopPlaylist"]].forEach(([id,k]) => {
+        $(id).onchange = (e) => { state[k] = e.target.checked; savePrefs(); updateUI(); };
       });
 
-      // Tabs
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.onclick = () => {
           document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
           document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-          btn.classList.add("active");
-          $("tab-" + btn.dataset.tab).classList.add("active");
+          btn.classList.add("active"); $("tab-" + btn.dataset.tab).classList.add("active");
         };
       });
 
-      // File upload & Drag/Drop
-      $("addFilesBtn").onclick = (e) => {
-        e.stopPropagation();
-        fileInput.click();
-      };
-      $("addBeatsBtn").onclick = (e) => {
-        e.stopPropagation();
-        addBuiltinBeats();
-      };
+      $("addFilesBtn").onclick = (e) => { e.stopPropagation(); fileInput.click(); };
+      $("addBeatsBtn").onclick = (e) => { e.stopPropagation(); addBuiltinBeats(); };
       dropzone.onclick = () => fileInput.click();
-      fileInput.onchange = (e) => {
-        addFiles(e.target.files);
-        fileInput.value = "";
-      };
-
-      ["dragenter", "dragover"].forEach((ev) => {
-        window.addEventListener(ev, (e) => {
-          e.preventDefault();
-          dropzone.classList.add("dragover");
-        });
-      });
-      window.addEventListener("dragleave", (e) => {
-        if (!e.relatedTarget) dropzone.classList.remove("dragover");
-      });
-      window.addEventListener("drop", (e) => {
-        e.preventDefault();
-        dropzone.classList.remove("dragover");
-        if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files);
-      });
+      fileInput.onchange = (e) => { addFiles(e.target.files); fileInput.value = ""; };
+      ["dragenter","dragover"].forEach((ev) => window.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add("dragover"); }));
+      window.addEventListener("dragleave", (e) => { if (!e.relatedTarget) dropzone.classList.remove("dragover"); });
+      window.addEventListener("drop", (e) => { e.preventDefault(); dropzone.classList.remove("dragover"); if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files); });
 
       $("shuffleBtn").onclick = () => {
         if (state.tracks.length < 2) return;
@@ -2664,77 +2811,93 @@
           [state.tracks[i], state.tracks[j]] = [state.tracks[j], state.tracks[i]];
         }
         state.currentIndex = Math.max(0, state.tracks.indexOf(cur));
-        renderPlaylist();
-        persistTrackOrder();
-        showToast("Shuffled playlist order!");
+        renderPlaylist(); persistTrackOrder(); showToast("Shuffled!");
       };
-
       $("clearSongsBtn").onclick = () => {
         if (!state.tracks.length) return;
-        clearAllTimers();
-        pauseCurrentPlayback();
+        clearAllTimers(); pauseCurrentPlayback();
         state.tracks.forEach((t) => { if (t.url) try { URL.revokeObjectURL(t.url); } catch (_) {} });
-        state.tracks = [];
-        state.currentIndex = 0;
-        state.phase = "idle";
-        state.round = 1;
-        audioEl.removeAttribute("src");
-        audioEl.load();
-        clearDB();
-        renderPlaylist();
-        updateUI();
-        showToast("Cleared playlist");
+        state.tracks = []; state.currentIndex = 0; state.phase = "idle"; state.round = 1;
+        audioEl.removeAttribute("src"); audioEl.load(); clearDB();
+        renderPlaylist(); updateUI(); showToast("Playlist cleared");
       };
 
-      // Players & Dares
-      const addPlayer = () => {
-        const val = $("playerInput").value.trim();
+      // Challenges Events
+      document.querySelectorAll("#catFilterChips .chip").forEach((b) => {
+        b.onclick = () => {
+          const cat = b.dataset.cat;
+          state.enabledCats[cat] = !state.enabledCats[cat];
+          if (!Object.values(state.enabledCats).some(Boolean)) { state.enabledCats[cat] = true; showToast("Keep at least one category on!"); }
+          savePrefs(); renderChallenges(); updateUI();
+        };
+      });
+      const addChallenge = () => {
+        const val = $("newChallengeInput").value.trim();
         if (!val) return;
+        state.customChallenges.unshift({ id: `c-${Date.now()}`, cat: "custom", text: val, secs: 0 });
+        state.enabledCats.custom = true;
+        $("newChallengeInput").value = "";
+        savePrefs(); renderChallenges(); updateUI(); showToast("Added custom challenge!");
+      };
+      $("addChallengeBtn").onclick = addChallenge;
+      $("newChallengeInput").onkeydown = (e) => { if (e.key === "Enter") addChallenge(); };
+      $("resetDeckBtn").onclick = () => { state.usedChallengeIds = []; renderChallenges(); showToast("All challenges reset!"); };
+
+      // Modal Events
+      $("closeModalBtn").onclick = () => closeChallengeModal(true);
+      $("rerollBtn").onclick = () => openChallengeRoulette({ standalone: $("modalNextRoundBtn").style.display === "none" });
+      $("doneChallengeBtn").onclick = () => {
+        if ($("modalNextRoundBtn").style.display !== "none") logRound(false);
+        closeChallengeModal(true);
+        showToast("Dare completed! Legend! 🔥");
+      };
+      $("markOutDoneBtn").onclick = () => {
+        const won = logRound(true);
+        if (!won) closeChallengeModal(true);
+      };
+      $("modalNextRoundBtn").onclick = () => {
+        if (state.selectedCaughtId && logRound(false)) return;
+        state.round++;
+        startRound({ advanceTrack: !state.resumeContinue, resetPos: !state.resumeContinue });
+      };
+
+      // Players & Winner Modal
+      const addPlayer = () => {
+        const val = $("playerInput").value.trim(); if (!val) return;
         state.players.push({ id: Date.now(), name: val, out: false });
-        $("playerInput").value = "";
-        savePrefs();
-        renderPlayers();
+        $("playerInput").value = ""; savePrefs(); renderPlayers();
       };
       $("addPlayerBtn").onclick = addPlayer;
       $("playerInput").onkeydown = (e) => { if (e.key === "Enter") addPlayer(); };
-      $("resetPlayersBtn").onclick = () => {
+      const resetGame = () => {
         state.players.forEach((p) => { p.out = false; });
-        state.round = 1;
-        savePrefs();
-        renderPlayers();
-        updateUI();
-        showToast("All players are back in!");
+        state.round = 1; state.history = [];
+        $("winnerModal").classList.remove("open");
+        savePrefs(); renderPlayers(); updateUI();
+        showToast("New game started! All players back in!");
       };
-
-      const daresInput = $("daresInput");
-      daresInput.oninput = () => {
-        state.dares = daresInput.value.split("\n");
-        savePrefs();
-      };
+      $("resetPlayersBtn").onclick = resetGame;
+      $("winnerNewGameBtn").onclick = resetGame;
+      $("winnerCloseBtn").onclick = () => { $("winnerModal").classList.remove("open"); updateUI(); };
+      $("clearHistoryBtn").onclick = () => { state.history = []; savePrefs(); renderPlayers(); };
 
       // Keyboard Shortcuts
       window.addEventListener("keydown", (e) => {
-        const tag = e.target.tagName;
-        if (tag === "INPUT" || tag === "TEXTAREA") return;
-        if (e.code === "Space") {
-          e.preventDefault();
-          nextRoundManual();
-        } else if (e.key === "ArrowRight") {
-          skipTrack(1);
-        } else if (e.key === "ArrowLeft") {
-          skipTrack(-1);
-        } else if (e.key === "m" || e.key === "M") {
-          muteBtn.click();
-        } else if (e.key === "f" || e.key === "F") {
-          $("fullscreenBtn").click();
-        }
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+        if (e.code === "Space") { e.preventDefault(); nextRoundManual(); }
+        else if (e.key === "ArrowRight") skipTrack(1);
+        else if (e.key === "ArrowLeft") skipTrack(-1);
+        else if (e.key === "d" || e.key === "D") openChallengeRoulette({ standalone: true });
+        else if (e.key === "m" || e.key === "M") $("muteBtn").click();
+        else if (e.key === "f" || e.key === "F") $("fullscreenBtn").click();
+        else if (e.key === "Escape") { closeChallengeModal(true); $("winnerModal").classList.remove("open"); }
       });
 
       // Boot
       loadPrefs();
-      daresInput.value = state.dares.join("\n");
       audioEl.volume = state.volume;
       renderPlaylist();
+      renderChallenges();
       renderPlayers();
       updateUI();
       restoreTracksFromDB();
