@@ -3,43 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Passing the Pillow</title>
-  <meta name="theme-color" content="#09090b" />
+  <title>Passing the Pillow — Family Party</title>
+  <meta name="theme-color" content="#140c1f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #121216;
-      --surface-2: #1b1b22;
-      --surface-glass: rgba(18, 18, 22, 0.78);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #fafafa;
-      --text-2: #a1a1aa;
-      --text-3: #71717a;
-      --accent: #ff4d6d;
-      --accent-soft: rgba(255, 77, 109, 0.14);
-      --accent-glow: rgba(255, 77, 109, 0.34);
-      --play: #10b981;
-      --play-glow: rgba(16, 185, 129, 0.28);
-      --danger: #f43f5e;
-      --warn: #f59e0b;
+      --bg: #130b1e;
+      --bg-2: #1e1230;
+      --surface: rgba(31, 20, 48, 0.72);
+      --surface-solid: #1e1430;
+      --surface-2: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 240, 220, 0.11);
+      --border-strong: rgba(255, 240, 220, 0.22);
+      --text: #fff9f2;
+      --text-2: #d6c8df;
+      --text-3: #9a88a8;
+      --accent: #ff6b6b;
+      --accent-2: #fbbf24;
+      --accent-3: #c084fc;
+      --accent-soft: rgba(255, 107, 107, 0.16);
+      --accent-glow: rgba(255, 107, 107, 0.42);
+      --play: #2dd4a7;
+      --play-glow: rgba(45, 212, 167, 0.36);
+      --danger: #ff3b6b;
+      --gold: #fcd34d;
       --info: #38bdf8;
-      --radius: 24px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
-      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --radius: 28px;
+      --radius-md: 18px;
+      --radius-sm: 13px;
+      --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --orb-grad: linear-gradient(135deg, #ff6b6b, #fbbf24, #d946ef);
+      --cta-grad: linear-gradient(135deg, #ff6b6b 0%, #ff9e44 100%);
+      --cta-text: #220b0e;
     }
 
-    body[data-theme="gold"] {
+    body[data-theme="champagne"] {
+      --bg: #14100b;
+      --bg-2: #231a10;
+      --surface: rgba(34, 25, 15, 0.78);
+      --surface-solid: #221910;
       --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.15);
-      --accent-glow: rgba(245, 158, 11, 0.34);
+      --accent-2: #fde68a;
+      --accent-3: #fb7185;
+      --accent-soft: rgba(245, 158, 11, 0.18);
+      --accent-glow: rgba(245, 158, 11, 0.42);
+      --orb-grad: linear-gradient(135deg, #fde047, #f59e0b, #fb7185);
+      --cta-grad: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      --cta-text: #1c1103;
     }
 
-    body[data-theme="ice"] {
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.15);
-      --accent-glow: rgba(56, 189, 248, 0.34);
+    body[data-theme="confetti"] {
+      --bg: #0e1326;
+      --bg-2: #161f3d;
+      --surface: rgba(21, 29, 58, 0.75);
+      --surface-solid: #151e3b;
+      --accent: #fb7185;
+      --accent-2: #38bdf8;
+      --accent-3: #34d399;
+      --accent-soft: rgba(251, 113, 133, 0.16);
+      --accent-glow: rgba(251, 113, 133, 0.4);
+      --orb-grad: linear-gradient(135deg, #34d399, #38bdf8, #fb7185);
+      --cta-grad: linear-gradient(135deg, #fb7185 0%, #a855f7 100%);
+      --cta-text: #fff9f2;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -50,12 +78,12 @@
       min-height: 100%;
       background: var(--bg);
       color: var(--text);
-      font-family: var(--font);
+      font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    /* Ambient Spotlight Backdrop */
+    /* Warm Fairy-Light Backdrop */
     body::before {
       content: "";
       position: fixed;
@@ -63,237 +91,225 @@
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(650px circle at 32% 18%, var(--accent-soft), transparent 65%),
-        radial-gradient(500px circle at 82% 85%, rgba(255, 255, 255, 0.03), transparent 70%);
-      transition: opacity 0.4s ease, background 0.4s ease;
+        radial-gradient(620px circle at 18% 12%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 62%),
+        radial-gradient(560px circle at 84% 14%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 58%),
+        radial-gradient(680px circle at 52% 94%, color-mix(in srgb, var(--accent-3) 24%, transparent), transparent 66%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      transition: background 0.45s ease;
+    }
+
+    /* Subtle festive texture */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.032;
+      background-image: radial-gradient(rgba(255,255,255,0.9) 0.7px, transparent 0.7px);
+      background-size: 16px 16px;
     }
 
     body.state-playing::before {
       background:
-        radial-gradient(720px circle at 32% 28%, rgba(16, 185, 129, 0.2), transparent 65%),
-        radial-gradient(480px circle at 78% 82%, var(--accent-soft), transparent 70%);
+        radial-gradient(760px circle at 24% 20%, rgba(45, 212, 167, 0.28), transparent 62%),
+        radial-gradient(540px circle at 82% 20%, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 60%),
+        radial-gradient(720px circle at 50% 96%, color-mix(in srgb, var(--accent-3) 28%, transparent), transparent 68%),
+        linear-gradient(180deg, #0b1819 0%, var(--bg-2) 100%);
     }
 
     body.state-stopped::before {
       background:
-        radial-gradient(820px circle at 50% 35%, rgba(244, 63, 94, 0.36), transparent 68%);
-      animation: stopBreath 1.1s ease-in-out infinite alternate;
+        radial-gradient(880px circle at 50% 34%, rgba(255, 59, 107, 0.52), transparent 65%),
+        radial-gradient(520px circle at 20% 85%, rgba(251, 191, 36, 0.26), transparent 60%),
+        #220711;
+      animation: stopGlow 0.9s ease-in-out infinite alternate;
     }
 
     body.state-fakeout::before {
       background:
-        radial-gradient(760px circle at 50% 35%, rgba(56, 189, 248, 0.3), transparent 68%);
+        radial-gradient(800px circle at 50% 32%, rgba(56, 189, 248, 0.42), transparent 64%),
+        #0a1a2e;
     }
 
     body.state-winner::before {
       background:
-        radial-gradient(840px circle at 50% 25%, rgba(245, 158, 11, 0.32), transparent 68%);
+        radial-gradient(880px circle at 50% 24%, rgba(252, 211, 77, 0.44), transparent 65%),
+        radial-gradient(560px circle at 80% 84%, rgba(255, 107, 107, 0.3), transparent 62%),
+        #1e1307;
     }
 
-    @keyframes stopBreath {
-      from { opacity: 0.78; }
-      to { opacity: 1; }
-    }
+    @keyframes stopGlow { from { opacity: 0.85; } to { opacity: 1; } }
 
-    body.screen-shake { animation: shake 0.42s cubic-bezier(.36,.07,.19,.97); }
+    body.screen-shake { animation: shake 0.46s cubic-bezier(.36,.07,.19,.97); }
     @keyframes shake {
       0%, 100% { transform: translate3d(0,0,0); }
-      18% { transform: translate3d(-8px, 2px, 0); }
-      36% { transform: translate3d(8px, -3px, 0); }
-      54% { transform: translate3d(-5px, 1px, 0); }
-      72% { transform: translate3d(4px, -1px, 0); }
+      14% { transform: translate3d(-10px, 3px, 0) rotate(-0.5deg); }
+      30% { transform: translate3d(9px, -4px, 0) rotate(0.5deg); }
+      46% { transform: translate3d(-7px, 2px, 0); }
+      62% { transform: translate3d(6px, -2px, 0); }
+      78% { transform: translate3d(-3px, 1px, 0); }
     }
 
-    body.flash-hit::after {
-      content: "";
+    .flash-layer {
       position: fixed;
       inset: 0;
-      background: rgba(244, 63, 94, 0.38);
       pointer-events: none;
-      z-index: 999;
-      animation: flashOut 0.48s ease-out forwards;
+      z-index: 980;
+      opacity: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.65), rgba(255,59,107,0.62));
     }
-    @keyframes flashOut { from { opacity: 1; } to { opacity: 0; } }
+    .flash-layer.boom { animation: flashBoom 0.52s ease-out forwards; }
+    @keyframes flashBoom { from { opacity: 1; } to { opacity: 0; } }
 
-    #fxCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 950;
-    }
+    #bokehCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    #fxCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 950; }
 
-    /* App Shell */
+    /* Shell */
     .shell {
       position: relative;
       z-index: 1;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       min-height: 100dvh;
-      padding: 16px 20px 28px;
+      padding: 16px 20px 30px;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    /* Minimal Top Bar */
+    /* Top Bar */
     .topbar {
-      height: 52px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--accent);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--cta-grad);
       display: grid;
       place-items: center;
-      color: #fff;
-      font-weight: 900;
+      color: var(--cta-text);
       flex-shrink: 0;
-      box-shadow: 0 6px 20px var(--accent-glow);
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transform: rotate(-4deg);
     }
-
     .brand-name {
-      font-size: 1rem;
-      font-weight: 750;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 800;
       letter-spacing: -0.025em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .segmented {
       display: inline-flex;
-      background: var(--surface);
+      background: rgba(255,255,255,0.07);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 3px;
     }
-
     .seg-btn {
       border: 0;
       background: transparent;
       color: var(--text-2);
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
+      font-family: var(--font-body);
       font-size: 12.5px;
-      font-weight: 650;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.18s ease;
     }
-
     .seg-btn.active {
       background: var(--text);
-      color: var(--bg);
+      color: #1c1028;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.22);
     }
-
     .icon-circle {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-2);
+      background: rgba(255,255,255,0.07);
+      color: var(--text);
       display: grid;
       place-items: center;
       cursor: pointer;
       transition: all 0.15s ease;
       font-size: 15px;
     }
-    .icon-circle:hover { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
+    .icon-circle:hover { background: rgba(255,255,255,0.14); border-color: var(--border-strong); transform: translateY(-1px); }
 
-    /* Main Grid */
+    /* Workspace */
     .workspace {
       display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(340px, 0.82fr);
+      grid-template-columns: minmax(0, 1.18fr) minmax(350px, 0.82fr);
       gap: 18px;
       flex: 1;
       align-items: stretch;
     }
 
     .panel {
-      background: var(--surface-glass);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       overflow: hidden;
     }
 
-    /* Stage Panel */
+    /* Stage */
     .stage-panel {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 28px 28px 22px;
-      gap: 20px;
-      min-height: 540px;
+      padding: 26px 26px 22px;
+      gap: 18px;
+      min-height: 555px;
     }
 
-    .stage-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .stage-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.02em;
-      background: var(--surface-2);
+      background: rgba(255,255,255,0.08);
       color: var(--text-2);
       border: 1px solid var(--border);
     }
-
-    .status-pill .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .status-pill.playing { color: #34d399; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.1); }
-    .status-pill.playing .dot { animation: pulseDot 0.9s infinite alternate; }
-    .status-pill.stopped { color: #fb7185; border-color: rgba(244,63,94,0.38); background: rgba(244,63,94,0.14); }
-    .status-pill.fakeout { color: #7dd3fc; border-color: rgba(56,189,248,0.38); background: rgba(56,189,248,0.14); }
-    .status-pill.resume { color: #fcd34d; border-color: rgba(245,158,11,0.38); background: rgba(245,158,11,0.14); }
-
-    @keyframes pulseDot { from { opacity: 0.35; } to { opacity: 1; } }
+    .status-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .status-pill.playing { color: #5ef2c8; border-color: rgba(45,212,167,0.38); background: rgba(45,212,167,0.14); }
+    .status-pill.playing .dot { animation: pulseDot 0.7s infinite alternate; }
+    .status-pill.stopped { color: #ffb3c4; border-color: rgba(255,59,107,0.5); background: rgba(255,59,107,0.22); }
+    .status-pill.fakeout { color: #a5e8ff; border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.18); }
+    .status-pill.resume { color: #fde68a; border-color: rgba(252,211,77,0.45); background: rgba(252,211,77,0.18); }
+    @keyframes pulseDot { from { opacity: 0.35; transform: scale(0.85); } to { opacity: 1; transform: scale(1.1); } }
 
     .round-badge {
-      font-size: 12.5px;
-      font-weight: 650;
-      color: var(--text-3);
-      font-variant-numeric: tabular-nums;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-2);
+      letter-spacing: -0.01em;
     }
 
-    /* Empty Onboarding Callout */
+    /* Quick Start Banner */
     .quick-start {
       display: flex;
       align-items: center;
@@ -302,14 +318,14 @@
       flex-wrap: wrap;
       padding: 13px 16px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px dashed rgba(255, 255, 255, 0.16);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+      border: 1px dashed rgba(255, 232, 200, 0.24);
     }
     .quick-start-text { font-size: 13px; color: var(--text-2); line-height: 1.4; }
     .quick-start-text strong { color: var(--text); }
     .quick-start-btns { display: flex; gap: 8px; }
 
-    /* Center Hero Orb */
+    /* Hero Orb */
     .stage-center {
       flex: 1;
       display: flex;
@@ -320,550 +336,413 @@
       gap: 18px;
       cursor: pointer;
       user-select: none;
-      padding: 8px 0;
+      padding: 6px 0;
     }
 
     .orb-wrap {
       position: relative;
-      width: 176px;
-      height: 176px;
+      width: 192px;
+      height: 192px;
       display: grid;
       place-items: center;
     }
+    .orb-glow {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: var(--orb-grad);
+      filter: blur(28px);
+      opacity: 0.34;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .is-playing .orb-glow { opacity: 0.56; animation: glowBeat 1.2s ease-in-out infinite alternate; }
+    .is-stopped .orb-glow { background: #ff3b6b; opacity: 0.72; transform: scale(1.12); }
+    @keyframes glowBeat { from { transform: scale(0.95); } to { transform: scale(1.12); } }
 
     .orb-ring {
       position: absolute;
-      inset: 0;
+      inset: 2px;
       border-radius: 50%;
-      border: 1.5px solid var(--play);
+      border: 2px solid var(--play);
       opacity: 0;
       pointer-events: none;
     }
-
-    .is-playing .orb-ring { animation: ringExpand 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
-    .is-playing .orb-ring.r2 { animation-delay: 1.1s; }
-    @keyframes ringExpand {
-      0% { transform: scale(0.92); opacity: 0.55; }
-      100% { transform: scale(1.48); opacity: 0; }
-    }
+    .is-playing .orb-ring { animation: ringOut 2s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .is-playing .orb-ring.r2 { animation-delay: 1s; }
+    @keyframes ringOut { 0% { transform: scale(0.88); opacity: 0.65; } 100% { transform: scale(1.42); opacity: 0; } }
 
     .orb {
-      width: 148px;
-      height: 148px;
+      width: 156px;
+      height: 156px;
       border-radius: 50%;
+      padding: 5px;
+      background: var(--orb-grad);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
       position: relative;
+      z-index: 2;
+      transition: transform 0.22s cubic-bezier(.18,1.35,.4,1);
+    }
+    .stage-center:active .orb { transform: scale(0.93); }
+    .is-playing .orb { animation: spinSlow 3.4s linear infinite; }
+    .is-stopped .orb { background: linear-gradient(135deg, #ff3b6b, #ff9e44); transform: scale(0.95); }
+    .is-fakeout .orb { background: linear-gradient(135deg, #38bdf8, #a855f7); }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .orb-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,0.16), transparent 50%),
+        radial-gradient(circle at 50% 50%, #2c1d42 0%, #140c1f 80%);
       display: grid;
       place-items: center;
-      background:
-        radial-gradient(circle at 32% 28%, rgba(255,255,255,0.16), transparent 52%),
-        radial-gradient(circle at 50% 50%, #1d1d26, #0d0d12 72%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(255, 255, 255, 0.025);
-      transition: transform 0.25s cubic-bezier(.18,1.3,.4,1), box-shadow 0.35s ease, border-color 0.3s ease;
+      position: relative;
     }
+    .orb-content { display: flex; align-items: center; justify-content: center; color: #fff9f2; }
+    .is-playing .orb-content { animation: counterSpin 3.4s linear infinite; }
+    @keyframes counterSpin { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
 
-    .stage-center:active .orb { transform: scale(0.94); }
-
-    .orb-arc {
-      position: absolute;
-      inset: -3px;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, transparent 0%, var(--accent) 28%, transparent 56%, rgba(255,255,255,0.22) 80%, transparent 100%);
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-      opacity: 0.55;
-      transition: opacity 0.3s ease;
-    }
-
-    .is-playing .orb {
-      border-color: rgba(16, 185, 129, 0.4);
-      box-shadow: 0 24px 70px rgba(0,0,0,0.5), 0 0 46px var(--play-glow);
-    }
-    .is-playing .orb-arc {
-      background: conic-gradient(from 0deg, transparent 0%, var(--play) 35%, transparent 70%);
-      opacity: 1;
-      animation: spin 1.9s linear infinite;
-    }
-    .is-stopped .orb {
-      border-color: rgba(244, 63, 94, 0.72);
-      box-shadow: 0 20px 70px rgba(244, 63, 94, 0.38);
-      transform: scale(0.96);
-    }
-    .is-stopped .orb-arc {
-      background: conic-gradient(from 0deg, #f43f5e, #fb923c, #f43f5e);
-      opacity: 1;
-    }
-    .is-fakeout .orb {
-      border-color: rgba(56, 189, 248, 0.7);
-      box-shadow: 0 20px 60px rgba(56, 189, 248, 0.32);
-    }
-
-    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-    .orb-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text);
-    }
-
-    .eq {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      height: 36px;
-    }
+    .eq { display: flex; align-items: center; gap: 5px; height: 40px; }
     .eq span {
-      width: 5px;
-      height: 12px;
+      width: 6px;
       border-radius: 999px;
-      background: var(--play);
-      animation: eq 0.65s ease-in-out infinite alternate;
+      background: linear-gradient(180deg, #5ef2c8, #fde047);
+      animation: eq 0.56s ease-in-out infinite alternate;
     }
-    .eq span:nth-child(2) { animation-delay: 0.14s; height: 28px; }
-    .eq span:nth-child(3) { animation-delay: 0.28s; height: 18px; }
-    .eq span:nth-child(4) { animation-delay: 0.08s; height: 34px; }
-    .eq span:nth-child(5) { animation-delay: 0.22s; height: 20px; }
+    .eq span:nth-child(1) { height: 18px; animation-delay: 0.05s; }
+    .eq span:nth-child(2) { height: 34px; animation-delay: 0.16s; }
+    .eq span:nth-child(3) { height: 22px; animation-delay: 0.28s; }
+    .eq span:nth-child(4) { height: 38px; animation-delay: 0.1s; }
+    .eq span:nth-child(5) { height: 20px; animation-delay: 0.22s; }
     @keyframes eq { from { transform: scaleY(0.32); } to { transform: scaleY(1); } }
 
     .stage-title {
       margin: 0;
-      font-size: clamp(2.1rem, 5.2vw, 3.1rem);
-      font-weight: 850;
-      letter-spacing: -0.04em;
-      line-height: 1.04;
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 6vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      background: linear-gradient(180deg, #fffdf9 0%, color-mix(in srgb, var(--accent-2) 55%, #fff) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
+    .is-stopped .stage-title {
+      background: linear-gradient(180deg, #fff 0%, #ffc2d1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: popScale 0.34s cubic-bezier(.18,1.4,.4,1);
+    }
+    @keyframes popScale { from { transform: scale(0.75); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
 
     .stage-desc {
-      margin: 0;
+      margin: 4px auto 0;
       font-size: 14.5px;
       color: var(--text-2);
       max-width: 390px;
       line-height: 1.48;
+      font-weight: 500;
     }
 
-    .auto-progress {
-      width: 100%;
-      max-width: 280px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: 2px;
-    }
-    .auto-progress-label { font-size: 12.5px; font-weight: 650; color: #fcd34d; }
-    .auto-track { height: 5px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
-    .auto-fill { height: 100%; width: 100%; background: var(--warn); border-radius: 999px; transition: width 0.12s linear; }
+    .auto-progress { width: 100%; max-width: 280px; display: flex; flex-direction: column; gap: 7px; }
+    .auto-progress-label { font-size: 12.5px; font-weight: 700; color: var(--gold); }
+    .auto-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    .auto-fill { height: 100%; width: 100%; background: var(--cta-grad); border-radius: 999px; transition: width 0.12s linear; }
 
-    /* Now Playing & Controls */
-    .stage-bottom {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
+    /* Bottom Strip */
+    .stage-bottom { display: flex; flex-direction: column; gap: 15px; }
     .now-bar {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding: 13px 15px;
+      padding: 13px 16px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(255, 255, 255, 0.055);
       border: 1px solid var(--border);
     }
+    .now-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .now-title { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .now-time { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; flex-shrink: 0; font-weight: 600; }
+    .seek-bar { height: 5px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; cursor: pointer; }
+    .seek-fill { height: 100%; width: 0%; background: var(--cta-grad); border-radius: 999px; transition: width 0.12s linear; }
 
-    .now-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .now-title {
-      font-size: 13.5px;
-      font-weight: 650;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .now-time {
-      font-size: 12px;
-      color: var(--text-3);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-
-    .seek-bar {
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.1);
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .seek-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--text);
-      border-radius: 999px;
-      transition: width 0.12s linear;
-    }
-
-    .transport {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-    }
-
+    .transport { display: flex; align-items: center; justify-content: center; gap: 14px; }
     .t-circle {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: rgba(255,255,255,0.08);
       color: var(--text);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: all 0.14s ease;
+      transition: all 0.15s ease;
     }
-    .t-circle:hover { background: rgba(255,255,255,0.12); }
+    .t-circle:hover { background: rgba(255,255,255,0.16); transform: translateY(-1px); }
     .t-circle:active { transform: scale(0.92); }
 
     .t-primary {
-      height: 58px;
-      min-width: 176px;
-      padding: 0 30px;
+      height: 60px;
+      min-width: 188px;
+      padding: 0 32px;
       border-radius: 999px;
       border: 0;
-      background: var(--text);
-      color: var(--bg);
-      font-size: 15.5px;
-      font-weight: 780;
-      letter-spacing: -0.01em;
+      background: var(--cta-grad);
+      color: var(--cta-text);
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
-      box-shadow: 0 12px 32px rgba(255, 255, 255, 0.14);
-      transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 34px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.45);
+      transition: transform 0.14s ease, filter 0.15s ease, box-shadow 0.2s ease;
     }
-    .t-primary:hover { transform: translateY(-1px); }
-    .t-primary:active { transform: scale(0.96); }
+    .t-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .t-primary:active { transform: scale(0.95); }
     .t-primary.is-playing {
-      background: var(--accent);
+      background: linear-gradient(135deg, #ff3b6b, #ff7b54);
       color: #fff;
-      box-shadow: 0 12px 32px var(--accent-glow);
+      box-shadow: 0 12px 34px rgba(255, 59, 107, 0.48), inset 0 1px 0 rgba(255,255,255,0.3);
     }
 
-    .stage-footer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .stage-footer-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .rule-summary {
       border: 1px solid var(--border);
-      background: transparent;
+      background: rgba(255,255,255,0.05);
       color: var(--text-2);
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
+      font-family: var(--font-body);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.14s ease;
     }
-    .rule-summary:hover { background: var(--surface-2); color: var(--text); }
+    .rule-summary:hover { background: rgba(255,255,255,0.11); color: var(--text); }
 
     .mini-actions { display: flex; align-items: center; gap: 6px; }
     .pill-btn {
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: rgba(255,255,255,0.08);
       color: var(--text);
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
+      font-family: var(--font-body);
       font-size: 12.5px;
-      font-weight: 650;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       transition: all 0.14s ease;
     }
-    .pill-btn:hover { border-color: var(--border-strong); background: rgba(255,255,255,0.12); }
-    .pill-btn:active { transform: scale(0.96); }
-    .pill-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .pill-btn.danger { background: rgba(244,63,94,0.16); border-color: rgba(244,63,94,0.4); color: #fda4af; }
-    .pill-btn.white { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .pill-btn:hover { background: rgba(255,255,255,0.15); border-color: var(--border-strong); }
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn.primary { background: var(--cta-grad); border: 0; color: var(--cta-text); box-shadow: 0 6px 18px var(--accent-glow); }
+    .pill-btn.danger { background: rgba(255,59,107,0.2); border-color: rgba(255,59,107,0.48); color: #ffc2d1; }
+    .pill-btn.white { background: var(--text); border-color: var(--text); color: #1b0f26; }
 
     /* Side Panel */
-    .side-panel {
-      display: flex;
-      flex-direction: column;
-      max-height: 680px;
-    }
-
-    .side-tabs {
-      display: flex;
-      gap: 4px;
-      padding: 12px 14px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
+    .side-panel { display: flex; flex-direction: column; max-height: 690px; }
+    .side-tabs { display: flex; gap: 4px; padding: 12px 14px 0; border-bottom: 1px solid var(--border); }
     .side-tab {
       flex: 1;
       border: 0;
       background: transparent;
       color: var(--text-3);
       padding: 10px 6px 12px;
-      font-size: 13px;
-      font-weight: 680;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
-      border-bottom: 2px solid transparent;
-      transition: all 0.15s ease;
+      border-bottom: 2.5px solid transparent;
+      transition: all 0.16s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
     }
-    .side-tab.active { color: var(--text); border-bottom-color: var(--accent); }
+    .side-tab.active { color: var(--text); border-bottom-color: var(--accent-2); }
     .count-pill {
+      font-family: var(--font-body);
       font-size: 11px;
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.09);
       color: var(--text-2);
-      font-variant-numeric: tabular-nums;
+      font-weight: 700;
     }
-    .side-tab.active .count-pill { background: var(--accent-soft); color: var(--accent); }
+    .side-tab.active .count-pill { background: var(--accent-soft); color: var(--accent-2); }
 
-    .tab-pane {
-      display: none;
-      padding: 16px;
-      flex-direction: column;
-      gap: 12px;
-      overflow-y: auto;
-      flex: 1;
-    }
+    .tab-pane { display: none; padding: 16px; flex-direction: column; gap: 12px; overflow-y: auto; flex: 1; }
     .tab-pane.active { display: flex; }
 
     /* Dropzone */
     .dropzone {
-      border: 1.5px dashed var(--border-strong);
+      border: 1.5px dashed rgba(255, 232, 200, 0.25);
       border-radius: var(--radius-md);
       padding: 18px 14px;
       text-align: center;
       cursor: pointer;
-      background: rgba(255,255,255,0.02);
+      background: rgba(255,255,255,0.03);
       transition: all 0.16s ease;
     }
-    .dropzone.dragover { border-color: var(--accent); background: var(--accent-soft); }
-    .dz-title { font-size: 13.5px; font-weight: 700; margin-bottom: 3px; }
+    .dropzone.dragover { border-color: var(--accent-2); background: var(--accent-soft); }
+    .dz-title { font-family: var(--font-display); font-size: 15.5px; font-weight: 700; margin-bottom: 3px; }
     .dz-sub { font-size: 12px; color: var(--text-3); margin-bottom: 12px; }
     .dz-btns { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
-    .list-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-3);
-    }
-    .text-link {
-      border: 0;
-      background: transparent;
-      color: var(--text-2);
-      font-size: 12px;
-      font-weight: 650;
-      cursor: pointer;
-      padding: 3px 6px;
-      border-radius: 6px;
-    }
-    .text-link:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+    .list-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-3); font-weight: 600; }
+    .text-link { border: 0; background: transparent; color: var(--text-2); font-family: var(--font-body); font-size: 12px; font-weight: 700; cursor: pointer; padding: 3px 7px; border-radius: 7px; }
+    .text-link:hover { color: var(--text); background: rgba(255,255,255,0.08); }
 
-    .track-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-    .track-row {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 10px 10px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: background 0.14s ease;
-    }
-    .track-row:hover { background: rgba(255,255,255,0.045); }
+    .track-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+    .track-row { display: flex; align-items: center; gap: 11px; padding: 10px; border-radius: var(--radius-sm); cursor: pointer; transition: background 0.14s ease; }
+    .track-row:hover { background: rgba(255,255,255,0.06); }
     .track-row.active { background: var(--accent-soft); }
-    .track-idx {
-      width: 24px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-3);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-    .track-row.active .track-idx { color: var(--accent); }
+    .track-idx { width: 24px; text-align: center; font-size: 12px; font-weight: 800; color: var(--text-3); flex-shrink: 0; }
+    .track-row.active .track-idx { color: var(--accent-2); }
     .track-info { flex: 1; min-width: 0; }
-    .track-name { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-name { font-size: 13.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .track-sub { font-size: 11.5px; color: var(--text-3); margin-top: 1px; }
     .row-actions { display: flex; gap: 2px; }
-    .row-btn {
-      width: 28px;
-      height: 28px;
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text-3);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-    }
-    .row-btn:hover { background: rgba(255,255,255,0.1); color: var(--text); }
-    .row-btn.del:hover { background: rgba(244,63,94,0.2); color: #fda4af; }
+    .row-btn { width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--text-3); cursor: pointer; display: grid; place-items: center; font-size: 14px; }
+    .row-btn:hover { background: rgba(255,255,255,0.12); color: var(--text); }
+    .row-btn.del:hover { background: rgba(255,59,107,0.22); color: #ffb3c4; }
 
-    /* Challenges Pane */
+    /* Dares Pane */
     .spin-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 13px 14px;
+      padding: 14px 15px;
       border-radius: var(--radius-md);
-      background: linear-gradient(135deg, var(--accent-soft), rgba(255,255,255,0.03));
-      border: 1px solid rgba(255,255,255,0.1);
+      background: linear-gradient(135deg, var(--accent-soft), rgba(251, 191, 36, 0.1));
+      border: 1px solid rgba(255, 224, 178, 0.18);
     }
-    .spin-banner-title { font-size: 13.5px; font-weight: 750; }
+    .spin-banner-title { font-family: var(--font-display); font-size: 15.5px; font-weight: 700; }
     .spin-banner-sub { font-size: 12px; color: var(--text-2); margin-top: 2px; }
 
-    .cat-scroll {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
+    .cat-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .cat-scroll::-webkit-scrollbar { display: none; }
-
     .chip {
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: rgba(255,255,255,0.06);
       color: var(--text-2);
       padding: 6px 12px;
       border-radius: 999px;
+      font-family: var(--font-body);
       font-size: 12px;
-      font-weight: 650;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.14s ease;
     }
     .chip:hover { color: var(--text); border-color: var(--border-strong); }
-    .chip.active { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .chip.active { background: var(--text); border-color: var(--text); color: #1b0f26; }
 
     .input-row { display: flex; gap: 8px; }
     .input {
       flex: 1;
       min-width: 0;
-      padding: 10px 12px;
+      padding: 10px 13px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.06);
       color: var(--text);
+      font-family: var(--font-body);
       font-size: 13px;
       outline: none;
-      transition: border-color 0.15s ease;
     }
-    .input:focus { border-color: var(--border-strong); }
+    .input:focus { border-color: var(--accent-2); }
     .input::placeholder { color: var(--text-3); }
 
-    .dare-list { display: flex; flex-direction: column; gap: 6px; }
+    .dare-list { display: flex; flex-direction: column; gap: 7px; }
     .dare-item {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 10px 11px;
+      padding: 11px 12px;
       border-radius: var(--radius-sm);
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.05);
-      font-size: 12.8px;
-      line-height: 1.42;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.06);
+      font-size: 13px;
+      line-height: 1.44;
     }
     .dare-item.used { opacity: 0.42; }
     .dare-tag {
       font-size: 10.5px;
-      font-weight: 750;
-      padding: 2px 7px;
-      border-radius: 6px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 7px;
       white-space: nowrap;
       flex-shrink: 0;
-      margin-top: 2px;
-      background: rgba(255,255,255,0.08);
-      color: var(--text-2);
+      margin-top: 1px;
+      background: rgba(255,255,255,0.1);
+      color: var(--text);
     }
-    .dare-tag.funny { background: rgba(56,189,248,0.16); color: #7dd3fc; }
-    .dare-tag.wild { background: rgba(244,63,94,0.18); color: #fda4af; }
-    .dare-tag.music { background: rgba(168,85,247,0.2); color: #d8b4fe; }
-    .dare-tag.fast { background: rgba(16,185,129,0.16); color: #6ee7b7; }
-    .dare-tag.nye { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .dare-tag.acting { background: rgba(56,189,248,0.2); color: #9ee4ff; }
+    .dare-tag.music { background: rgba(192,132,252,0.22); color: #e9d5ff; }
+    .dare-tag.speed { background: rgba(45,212,167,0.2); color: #8af8d8; }
+    .dare-tag.silly { background: rgba(255,107,107,0.22); color: #ffc2c2; }
+    .dare-tag.nye { background: rgba(251,191,36,0.24); color: #fde68a; }
 
     /* Players Pane */
-    .player-list { display: flex; flex-direction: column; gap: 6px; }
+    .player-list { display: flex; flex-direction: column; gap: 7px; }
     .player-row {
       display: flex;
       align-items: center;
       gap: 10px;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
-      background: rgba(255,255,255,0.035);
+      background: rgba(255,255,255,0.05);
       border: 1px solid var(--border);
     }
     .player-row.out { opacity: 0.42; }
     .player-row.out .player-name { text-decoration: line-through; }
-    .player-row.winner { border-color: rgba(245,158,11,0.6); background: rgba(245,158,11,0.1); }
+    .player-row.winner { border-color: rgba(252,211,77,0.65); background: rgba(252,211,77,0.14); }
     .player-avatar {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: var(--cta-grad);
       display: grid;
       place-items: center;
-      font-size: 12px;
+      font-family: var(--font-display);
+      font-size: 13px;
       font-weight: 800;
-      color: var(--text-2);
+      color: var(--cta-text);
       flex-shrink: 0;
     }
-    .player-name { flex: 1; font-size: 13.5px; font-weight: 650; }
+    .player-name { flex: 1; font-size: 13.5px; font-weight: 700; }
     .winner-card-inline {
       padding: 12px;
       border-radius: var(--radius-sm);
-      background: rgba(245,158,11,0.14);
-      border: 1px solid rgba(245,158,11,0.45);
-      font-size: 13.5px;
-      font-weight: 750;
+      background: rgba(252,211,77,0.16);
+      border: 1px solid rgba(252,211,77,0.5);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
       text-align: center;
       color: #fde68a;
     }
     .log-list { display: flex; flex-direction: column; gap: 8px; }
-    .log-row {
-      font-size: 12px;
-      color: var(--text-2);
-      line-height: 1.4;
-      padding-left: 11px;
-      border-left: 2px solid var(--accent);
-    }
+    .log-row { font-size: 12.2px; color: var(--text-2); line-height: 1.44; padding-left: 11px; border-left: 2.5px solid var(--accent-2); }
     .log-row strong { color: var(--text); }
-
     .empty-msg { text-align: center; padding: 24px 12px; color: var(--text-3); font-size: 13px; line-height: 1.5; }
 
-    /* Mobile Bottom Tab Bar */
+    /* Mobile Bottom Nav */
     .mobile-nav {
       display: none;
       position: fixed;
@@ -871,13 +750,13 @@
       left: 12px;
       right: 12px;
       z-index: 100;
-      background: rgba(20, 20, 26, 0.92);
+      background: rgba(25, 16, 40, 0.92);
       border: 1px solid var(--border-strong);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 5px;
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 18px 44px rgba(0,0,0,0.6);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.58);
     }
     .mob-tab {
       flex: 1;
@@ -885,27 +764,27 @@
       background: transparent;
       color: var(--text-3);
       padding: 8px 4px;
-      border-radius: 14px;
+      border-radius: 16px;
+      font-family: var(--font-body);
       font-size: 11px;
-      font-weight: 680;
+      font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
       cursor: pointer;
-      transition: all 0.14s ease;
     }
-    .mob-tab.active { background: rgba(255,255,255,0.1); color: var(--text); }
+    .mob-tab.active { background: var(--accent-soft); color: var(--text); }
     .mob-tab svg { width: 19px; height: 19px; }
 
-    /* Modals / Settings Sheet */
+    /* Modals */
     .overlay {
       position: fixed;
       inset: 0;
       z-index: 900;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(9, 4, 16, 0.76);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -916,201 +795,123 @@
 
     .modal {
       width: 100%;
-      max-width: 480px;
+      max-width: 495px;
       max-height: 90dvh;
       overflow-y: auto;
-      border-radius: 28px;
-      background: #141418;
+      border-radius: 30px;
+      background: linear-gradient(165deg, color-mix(in srgb, var(--surface-solid) 96%, #fff), var(--bg));
       border: 1px solid var(--border-strong);
-      box-shadow: 0 32px 90px rgba(0,0,0,0.75);
+      box-shadow: 0 36px 96px rgba(0,0,0,0.72), 0 0 60px var(--accent-soft);
       padding: 24px 22px 22px;
       position: relative;
-      animation: popUp 0.28s cubic-bezier(.18,1.25,.4,1);
+      animation: popUp 0.3s cubic-bezier(.18,1.3,.4,1);
     }
-    @keyframes popUp {
-      from { transform: translateY(24px) scale(0.96); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
-    }
+    @keyframes popUp { from { transform: translateY(26px) scale(0.95); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
 
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
-    .modal-head h2 { margin: 0; font-size: 18px; font-weight: 780; letter-spacing: -0.02em; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .modal-head h2 { margin: 0; font-family: var(--font-display); font-size: 21px; font-weight: 800; letter-spacing: -0.025em; }
 
     .setting-block { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
     .setting-block:last-child { margin-bottom: 0; }
-    .setting-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-3);
-    }
+    .setting-title { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-3); }
     .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
     .custom-sec { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-2); margin-top: 4px; }
-    .custom-sec input {
-      width: 64px;
-      padding: 7px 8px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-weight: 700;
-      text-align: center;
-    }
+    .custom-sec input { width: 64px; padding: 7px 8px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,0.08); color: var(--text); font-weight: 700; text-align: center; }
 
-    /* iOS-style Switch */
-    .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13.5px;
-      font-weight: 550;
-      cursor: pointer;
-    }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; font-weight: 600; cursor: pointer; }
     .switch-row:last-child { border-bottom: 0; }
-    .switch {
-      position: relative;
-      width: 44px;
-      height: 26px;
-      flex-shrink: 0;
-    }
+    .switch { position: relative; width: 46px; height: 27px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      background: #2b2b34;
-      transition: background 0.2s ease;
-    }
-    .slider::before {
-      content: "";
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      left: 3px;
-      top: 3px;
-      border-radius: 50%;
-      background: #fff;
-      transition: transform 0.2s cubic-bezier(.18,1.3,.4,1);
-    }
+    .slider { position: absolute; inset: 0; border-radius: 999px; background: rgba(255,255,255,0.14); transition: background 0.2s ease; }
+    .slider::before { content: ""; position: absolute; width: 21px; height: 21px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: transform 0.22s cubic-bezier(.18,1.35,.4,1); }
     .switch input:checked + .slider { background: var(--accent); }
-    .switch input:checked + .slider::before { transform: translateX(18px); }
+    .switch input:checked + .slider::before { transform: translateX(19px); }
 
     .theme-row { display: flex; gap: 8px; }
     .theme-btn {
       flex: 1;
-      padding: 9px 10px;
-      border-radius: 12px;
+      padding: 10px 8px;
+      border-radius: 13px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: rgba(255,255,255,0.06);
       color: var(--text-2);
-      font-size: 12.5px;
-      font-weight: 680;
+      font-family: var(--font-body);
+      font-size: 12.2px;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
-    .theme-btn.active { border-color: var(--text); color: var(--text); }
-    .t-swatch { width: 10px; height: 10px; border-radius: 50%; }
+    .theme-btn.active { border-color: var(--accent-2); color: var(--text); background: rgba(255,255,255,0.12); }
+    .t-swatch { width: 11px; height: 11px; border-radius: 50%; }
 
-    /* Challenge Roulette Modal */
+    /* Dare Modal */
     .dare-modal { text-align: center; }
-    .dare-kicker {
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .dare-heading { margin: 0 0 16px; font-size: 26px; font-weight: 850; letter-spacing: -0.03em; }
+    .dare-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 6px; }
+    .dare-heading { margin: 0 0 16px; font-family: var(--font-display); font-size: clamp(24px, 6vw, 31px); font-weight: 800; letter-spacing: -0.03em; }
     .roulette-stage {
-      min-height: 146px;
-      padding: 22px 18px;
-      border-radius: 20px;
-      background: #0c0c10;
-      border: 1px solid var(--border-strong);
+      min-height: 158px;
+      padding: 24px 18px;
+      border-radius: 22px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1.5px solid var(--border-strong);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      gap: 11px;
+      transition: border-color 0.24s ease, box-shadow 0.24s ease;
     }
-    .roulette-stage.spinning { border-color: var(--info); }
+    .roulette-stage.spinning { border-color: var(--info); box-shadow: inset 0 0 36px rgba(56,189,248,0.18); }
     .roulette-stage.locked {
-      border-color: var(--warn);
-      box-shadow: 0 0 40px rgba(245, 158, 11, 0.22);
-      animation: lockPop 0.34s cubic-bezier(.18,1.35,.4,1);
+      border-color: var(--gold);
+      box-shadow: 0 0 42px rgba(252,211,77,0.28), inset 0 0 28px rgba(252,211,77,0.1);
+      animation: lockPop 0.36s cubic-bezier(.18,1.4,.4,1);
     }
-    @keyframes lockPop {
-      0% { transform: scale(0.94); }
-      55% { transform: scale(1.03); }
-      100% { transform: scale(1); }
-    }
-    .roulette-text { font-size: clamp(17px, 4vw, 20px); font-weight: 760; line-height: 1.38; color: var(--text); }
+    @keyframes lockPop { 0% { transform: scale(0.93); } 55% { transform: scale(1.04); } 100% { transform: scale(1); } }
+    .roulette-text { font-family: var(--font-display); font-size: clamp(19px, 4.4vw, 23px); font-weight: 700; line-height: 1.32; color: var(--text); }
 
-    .timer-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
-    .timer-num {
-      font-size: 18px;
-      font-weight: 850;
-      font-variant-numeric: tabular-nums;
-      color: #fcd34d;
-    }
+    .timer-bar { display: flex; align-items: center; justify-content: center; gap: 11px; margin-top: 14px; }
+    .timer-num { font-family: var(--font-display); font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--gold); }
 
     .caught-wrap { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
-    .caught-label { font-size: 12px; color: var(--text-3); margin-bottom: 10px; font-weight: 600; }
+    .caught-label { font-size: 12px; color: var(--text-2); margin-bottom: 10px; font-weight: 600; }
     .caught-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
     .caught-pill {
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: rgba(255,255,255,0.08);
       color: var(--text);
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
+      font-family: var(--font-body);
       font-size: 13px;
-      font-weight: 650;
+      font-weight: 700;
       cursor: pointer;
     }
-    .caught-pill.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .caught-pill.selected { background: var(--danger); border-color: var(--danger); color: #fff; }
 
-    .modal-footer {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
-    }
-    .modal-auto { margin-top: 12px; font-size: 12px; color: #fcd34d; font-weight: 650; }
+    .modal-footer { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .modal-auto { margin-top: 12px; font-size: 12.5px; color: var(--gold); font-weight: 700; }
 
     .winner-modal { text-align: center; }
-    .crown { font-size: 54px; margin-bottom: 6px; animation: bob 1.1s ease-in-out infinite alternate; }
-    @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+    .crown { font-size: 62px; margin-bottom: 4px; animation: bob 1s ease-in-out infinite alternate; }
+    @keyframes bob { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-7px) rotate(3deg); } }
 
     .toast {
       position: fixed;
       top: 16px;
       left: 50%;
       transform: translateX(-50%) translateY(-16px);
-      background: #202028;
+      background: var(--surface-solid);
       border: 1px solid var(--border-strong);
       color: var(--text);
-      padding: 9px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 650;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+      font-weight: 700;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.5);
       opacity: 0;
       pointer-events: none;
       transition: all 0.2s ease;
@@ -1120,7 +921,6 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Responsive Mobile Native Layout */
     @media (max-width: 920px) {
       .shell { padding: 12px 14px 96px; gap: 12px; }
       .workspace { grid-template-columns: 1fr; }
@@ -1133,20 +933,23 @@
       body:not([data-view="play"]) .side-panel { display: flex; }
       .mobile-nav { display: flex; }
       .overlay.sheet { align-items: flex-end; padding: 0; }
-      .overlay.sheet .modal { border-radius: 26px 26px 0 0; max-width: none; padding-bottom: max(22px, env(safe-area-inset-bottom)); }
-      .t-primary { min-width: 158px; height: 56px; }
+      .overlay.sheet .modal { border-radius: 28px 28px 0 0; max-width: none; padding-bottom: max(22px, env(safe-area-inset-bottom)); }
+      .t-primary { min-width: 162px; height: 58px; font-size: 16px; }
+      .orb-wrap { width: 166px; height: 166px; }
+      .orb { width: 138px; height: 138px; }
     }
   </style>
 </head>
-<body data-theme="midnight" data-view="play">
+<body data-theme="velvet" data-view="play">
+  <canvas id="bokehCanvas"></canvas>
   <canvas id="fxCanvas"></canvas>
+  <div class="flash-layer" id="flashLayer"></div>
 
   <div class="shell">
-    <!-- Minimal Header -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         </div>
         <span class="brand-name">Passing the Pillow</span>
       </div>
@@ -1166,44 +969,44 @@
     </header>
 
     <main class="workspace">
-      <!-- LEFT: CLEAN PLAY STAGE -->
+      <!-- STAGE -->
       <section class="panel stage-panel" id="stagePanel">
         <div class="stage-top-row">
           <div class="status-pill" id="statusPill">
             <span class="dot"></span>
-            <span id="statusText">Ready</span>
+            <span id="statusText">Ready to party</span>
           </div>
           <span class="round-badge" id="roundBadge">Round 1</span>
         </div>
 
-        <!-- Inline Quick Start (only shown when empty) -->
         <div class="quick-start" id="quickStart">
-          <div class="quick-start-text"><strong>Add songs first</strong> — files stay private on your device.</div>
+          <div class="quick-start-text"><strong>Add songs first</strong> — stays private on your device.</div>
           <div class="quick-start-btns">
             <button class="pill-btn primary" id="quickAddFiles" type="button">＋ Add Songs</button>
             <button class="pill-btn" id="quickAddBeats" type="button">Party Beats</button>
           </div>
         </div>
 
-        <!-- Hero Orb -->
         <div class="stage-center" id="stageCenter" role="button" tabindex="0" aria-label="Tap to start, pause, or advance">
           <div class="orb-wrap">
+            <div class="orb-glow"></div>
             <div class="orb-ring"></div>
             <div class="orb-ring r2"></div>
             <div class="orb">
-              <div class="orb-arc"></div>
-              <div class="orb-icon" id="orbIcon">
-                <svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
-              </div>
-              <div class="eq" id="eqBars" style="display:none;" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span>
+              <div class="orb-inner">
+                <div class="orb-content" id="orbIcon">
+                  <svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                </div>
+                <div class="eq" id="eqBars" style="display:none;" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
               </div>
             </div>
           </div>
 
           <div>
-            <h1 class="stage-title" id="stageTitle">Pass the Pillow</h1>
-            <p class="stage-desc" id="stageDesc">Tap Start and pass. Music stops automatically at a random moment and picks a dare.</p>
+            <h1 class="stage-title" id="stageTitle">Pass the Pillow!</h1>
+            <p class="stage-desc" id="stageDesc">Hit Start and pass the pillow around. When the music slams to a stop, whoever holds it takes a fun family dare!</p>
           </div>
 
           <div class="auto-progress" id="autoProgress" style="display:none;">
@@ -1212,7 +1015,6 @@
           </div>
         </div>
 
-        <!-- Bottom Bar -->
         <div class="stage-bottom">
           <div class="now-bar">
             <div class="now-row">
@@ -1224,33 +1026,33 @@
 
           <div class="transport">
             <button class="t-circle" id="prevBtn" type="button" aria-label="Previous song">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
             </button>
             <button class="t-primary" id="playBtn" type="button">
               <span id="playLabel">Start Round</span>
             </button>
             <button class="t-circle" id="nextBtn" type="button" aria-label="Next song">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
             </button>
           </div>
 
           <div class="stage-footer-row">
             <button class="rule-summary" id="ruleSummaryBtn" type="button">
-              <span id="ruleSummaryText">8–22s · Airhorn · Fake-out 25%</span>
-              <span style="opacity:0.6;">Edit</span>
+              <span id="ruleSummaryText">8–22s · Airhorn</span>
+              <span style="opacity:0.65;">Edit</span>
             </button>
             <div class="mini-actions">
               <button class="pill-btn danger" id="stopNowBtn" type="button" style="display:none;">Stop Now</button>
               <button class="pill-btn" id="spinDareBtn" type="button">🎲 Spin Dare</button>
-              <button class="icon-circle" id="muteBtn" type="button" style="width:34px;height:34px;" title="Mute (M)" aria-label="Mute">
-                <svg id="volIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <button class="icon-circle" id="muteBtn" type="button" style="width:36px;height:36px;" title="Mute (M)" aria-label="Mute">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- RIGHT: CLEAN SIDE PANEL -->
+      <!-- SIDE PANEL -->
       <aside class="panel side-panel">
         <div class="side-tabs">
           <button class="side-tab active" data-tab="songs" type="button">Songs <span class="count-pill" id="songCount">0</span></button>
@@ -1258,15 +1060,14 @@
           <button class="side-tab" data-tab="players" type="button">Players <span class="count-pill" id="playerCount">4</span></button>
         </div>
 
-        <!-- Songs Pane -->
         <div class="tab-pane active" id="pane-songs">
           <div class="dropzone" id="dropzone">
             <input type="file" id="fileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus" multiple hidden />
-            <div class="dz-title">Add your songs</div>
+            <div class="dz-title">Add your party songs</div>
             <div class="dz-sub">MP3, M4A, WAV, OGG · Plays locally, never uploaded</div>
             <div class="dz-btns">
               <button class="pill-btn primary" id="addFilesBtn" type="button">＋ Browse Files</button>
-              <button class="pill-btn" id="addBeatsBtn" type="button">Add Party Beats</button>
+              <button class="pill-btn" id="addBeatsBtn" type="button">Party Beats</button>
             </div>
           </div>
 
@@ -1279,42 +1080,40 @@
           </div>
 
           <ul class="track-list" id="trackList"></ul>
-          <div class="empty-msg" id="emptySongs">Your playlist is empty.<br />Add 5–10 songs or tap <strong>Add Party Beats</strong> to start right away.</div>
+          <div class="empty-msg" id="emptySongs">Your playlist is empty.<br />Add 5–10 songs or tap <strong>Party Beats</strong> to start right now!</div>
         </div>
 
-        <!-- Dares Pane -->
         <div class="tab-pane" id="pane-dares">
           <div class="spin-banner">
             <div>
-              <div class="spin-banner-title">Challenge Roulette</div>
-              <div class="spin-banner-sub" id="deckStats">45 fresh dares ready</div>
+              <div class="spin-banner-title">Family Dare Wheel</div>
+              <div class="spin-banner-sub" id="deckStats">50 zero-phone dares ready</div>
             </div>
             <button class="pill-btn primary" id="spinFromTabBtn" type="button">Spin</button>
           </div>
 
           <div class="cat-scroll" id="catChips">
-            <button class="chip active" data-cat="funny" type="button">Funny</button>
-            <button class="chip active" data-cat="wild" type="button">Wild</button>
-            <button class="chip active" data-cat="music" type="button">Musical</button>
-            <button class="chip active" data-cat="fast" type="button">Fast 15s</button>
-            <button class="chip active" data-cat="nye" type="button">NYE 2027</button>
-            <button class="chip active" data-cat="custom" type="button">Custom</button>
+            <button class="chip active" data-cat="acting" type="button">🎭 Acting</button>
+            <button class="chip active" data-cat="music" type="button">🎵 Music</button>
+            <button class="chip active" data-cat="speed" type="button">⚡ Speed</button>
+            <button class="chip active" data-cat="silly" type="button">😂 Silly</button>
+            <button class="chip active" data-cat="nye" type="button">🥂 NYE 2027</button>
+            <button class="chip active" data-cat="custom" type="button">⭐ Custom</button>
           </div>
 
           <div class="input-row">
-            <input class="input" id="newDareInput" type="text" placeholder="Write a custom challenge..." maxlength="140" />
+            <input class="input" id="newDareInput" type="text" placeholder="Add your own family dare..." maxlength="140" />
             <button class="pill-btn white" id="addDareBtn" type="button">Add</button>
           </div>
 
           <div class="list-meta">
-            <span>Enabled dares</span>
+            <span>All screen-free &amp; family-safe</span>
             <button class="text-link" id="resetDeckBtn" type="button">Reset used</button>
           </div>
 
           <div class="dare-list" id="dareList"></div>
         </div>
 
-        <!-- Players Pane -->
         <div class="tab-pane" id="pane-players">
           <div class="winner-card-inline" id="winnerInline" style="display:none;"></div>
 
@@ -1324,7 +1123,7 @@
           </div>
 
           <div class="list-meta">
-            <span>Circle</span>
+            <span>In the circle</span>
             <button class="text-link" id="newGameBtn" type="button">Reset game</button>
           </div>
 
@@ -1335,7 +1134,7 @@
             <button class="text-link" id="clearLogBtn" type="button">Clear</button>
           </div>
           <div class="log-list" id="logList">
-            <div style="font-size:12px;color:var(--text-3);">No rounds yet.</div>
+            <div style="font-size:12px;color:var(--text-3);">No rounds played yet.</div>
           </div>
         </div>
       </aside>
@@ -1353,7 +1152,7 @@
       Songs
     </button>
     <button class="mob-tab" data-mob="dares" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.4h7.6z"/></svg>
       Dares
     </button>
     <button class="mob-tab" data-mob="players" type="button">
@@ -1366,21 +1165,21 @@
   <div class="overlay sheet" id="settingsOverlay" role="dialog" aria-modal="true" aria-label="Game Settings">
     <div class="modal">
       <div class="modal-head">
-        <h2>Game Settings</h2>
+        <h2>Party Settings</h2>
         <button class="icon-circle" id="closeSettingsBtn" type="button" aria-label="Close">✕</button>
       </div>
 
       <div class="setting-block">
-        <div class="setting-title"><span>Theme</span></div>
+        <div class="setting-title"><span>Party Vibe</span></div>
         <div class="theme-row">
-          <button class="theme-btn active" data-theme="midnight" type="button"><span class="t-swatch" style="background:#ff4d6d;"></span>Midnight</button>
-          <button class="theme-btn" data-theme="gold" type="button"><span class="t-swatch" style="background:#f59e0b;"></span>Gold</button>
-          <button class="theme-btn" data-theme="ice" type="button"><span class="t-swatch" style="background:#38bdf8;"></span>Ice</button>
+          <button class="theme-btn active" data-theme="velvet" type="button"><span class="t-swatch" style="background:linear-gradient(135deg,#ff6b6b,#fbbf24);"></span>Velvet</button>
+          <button class="theme-btn" data-theme="champagne" type="button"><span class="t-swatch" style="background:linear-gradient(135deg,#fde047,#f59e0b);"></span>Gold</button>
+          <button class="theme-btn" data-theme="confetti" type="button"><span class="t-swatch" style="background:linear-gradient(135deg,#34d399,#fb7185);"></span>Confetti</button>
         </div>
       </div>
 
       <div class="setting-block">
-        <div class="setting-title"><span>Random Stop Window</span><span id="winLabel" style="color:var(--text);">8s – 22s</span></div>
+        <div class="setting-title"><span>Random Stop Window</span><span id="winLabel" style="color:var(--accent-2);">8s – 22s</span></div>
         <div class="chip-wrap" id="presetChips">
           <button class="chip" data-min="4" data-max="12" type="button">Quick 4–12s</button>
           <button class="chip active" data-min="8" data-max="22" type="button">Classic 8–22s</button>
@@ -1407,8 +1206,8 @@
 
       <div class="setting-block">
         <div class="setting-title">
-          <span>Stop Sound</span>
-          <button class="text-link" id="testSfxBtn" type="button" style="color:var(--accent);">Test sound</button>
+          <span>Stop Slam Sound</span>
+          <button class="text-link" id="testSfxBtn" type="button" style="color:var(--accent-2);">▶ Test loud</button>
         </div>
         <div class="chip-wrap" id="sfxChips">
           <button class="chip active" data-sfx="airhorn" type="button">Airhorn</button>
@@ -1419,7 +1218,7 @@
       </div>
 
       <div class="setting-block">
-        <div class="setting-title"><span>Fake-Out Stops</span></div>
+        <div class="setting-title"><span>Fake-Out Stops (Optional)</span></div>
         <div class="chip-wrap" id="fakeChips">
           <button class="chip active" data-fake="0" type="button">Off</button>
           <button class="chip" data-fake="0.25" type="button">Rare 25%</button>
@@ -1429,7 +1228,7 @@
 
       <div class="setting-block">
         <label class="switch-row">
-          <span>Auto-spin challenge on STOP</span>
+          <span>Auto-spin dare on STOP</span>
           <span class="switch"><input type="checkbox" id="optShowDare" checked /><span class="slider"></span></span>
         </label>
         <label class="switch-row">
@@ -1461,12 +1260,12 @@
     </div>
   </div>
 
-  <!-- CHALLENGE ROULETTE MODAL -->
+  <!-- DARE ROULETTE MODAL -->
   <div class="overlay" id="dareOverlay" role="dialog" aria-modal="true">
     <div class="modal dare-modal">
       <button class="icon-circle" id="closeDareBtn" type="button" style="position:absolute;top:16px;right:16px;width:34px;height:34px;" aria-label="Close">✕</button>
       <div class="dare-kicker" id="dareKicker">ROUND 1 · CAUGHT</div>
-      <h2 class="dare-heading" id="dareHeading">Picking a dare...</h2>
+      <h2 class="dare-heading" id="dareHeading">Spinning a dare...</h2>
 
       <div class="roulette-stage" id="rouletteStage">
         <span class="dare-tag nye" id="dareCatTag">SPINNING</span>
@@ -1497,10 +1296,10 @@
   <div class="overlay" id="winnerOverlay" role="dialog" aria-modal="true">
     <div class="modal winner-modal">
       <div class="crown">👑</div>
-      <div class="dare-kicker" style="color:#fcd34d;">CHAMPION</div>
+      <div class="dare-kicker" style="color:var(--gold);">PARTY CHAMPION</div>
       <h2 class="dare-heading" id="winnerName">Winner!</h2>
-      <p style="color:var(--text-2);font-size:14px;margin:0 0 22px;line-height:1.5;">
-        Last player standing. Everyone else owes them a round of applause!
+      <p style="color:var(--text-2);font-size:14.5px;margin:0 0 22px;line-height:1.5;">
+        Last player standing! Everyone give them a huge round of applause!
       </p>
       <div class="modal-footer">
         <button class="pill-btn primary" id="winnerPlayAgainBtn" type="button">Play Again</button>
@@ -1514,66 +1313,78 @@
 
   <script>
     (() => {
+      // ============================================================
+      // 50 Zero-Phone, Family-Friendly, Laugh-Out-Loud Dares!
+      // ============================================================
       const CAT_META = {
-        funny: "Funny",
-        wild: "Wild",
-        music: "Musical",
-        fast: "Fast 15s",
-        nye: "NYE 2027",
-        custom: "Custom"
+        acting: "🎭 Acting",
+        music: "🎵 Music",
+        speed: "⚡ Speed",
+        silly: "😂 Silly",
+        nye: "🥂 NYE 2027",
+        custom: "⭐ Custom"
       };
 
       const BUILTIN_CHALLENGES = [
-        // Funny
-        { id: "f1", cat: "funny", text: "Speak strictly like a dramatic movie-trailer narrator until the next STOP.", secs: 0 },
-        { id: "f2", cat: "funny", text: "Keep a straight face for 20 seconds while everyone tries to make you laugh.", secs: 20 },
-        { id: "f3", cat: "funny", text: "Walk across the room like a runway supermodel and hit 3 dramatic poses.", secs: 0 },
-        { id: "f4", cat: "funny", text: "Act out your favorite movie scene in slow motion with zero words.", secs: 15 },
-        { id: "f5", cat: "funny", text: "Describe your day using only animal sounds and hand gestures.", secs: 15 },
-        { id: "f6", cat: "funny", text: "Give the pillow a heartfelt Oscar acceptance speech.", secs: 15 },
-        { id: "f7", cat: "funny", text: "Do your best evil-villain laugh for 5 full seconds straight.", secs: 0 },
-        { id: "f8", cat: "funny", text: "Compliment the person on your left like they are a priceless museum piece.", secs: 0 },
-        { id: "f9", cat: "funny", text: "Commentate the person across from you sitting down like a frantic sports caster.", secs: 15 },
-        { id: "f10", cat: "funny", text: "You cannot say YES or NO until the next STOP. The group gets to quiz you!", secs: 0 },
-        // Wild
-        { id: "w1", cat: "wild", text: "Take a ridiculous group selfie where the person on your right directs your pose.", secs: 0 },
-        { id: "w2", cat: "wild", text: "Read your last 3 emojis out loud and turn them into a soap-opera plot.", secs: 0 },
-        { id: "w3", cat: "wild", text: "Rank everyone here by zombie-apocalypse survival and defend your #4 pick.", secs: 0 },
-        { id: "w4", cat: "wild", text: "Swap seats with anyone in the circle and copy their passing style next round.", secs: 0 },
-        { id: "w5", cat: "wild", text: "Tell the funniest mildly embarrassing story that happened to you this year.", secs: 0 },
-        { id: "w6", cat: "wild", text: "Spin around 5 times, stop, and point dramatically yelling 'Happy New Year!'", secs: 0 },
-        { id: "w7", cat: "wild", text: "Balance the pillow on your head hands-free until the next STOP.", secs: 0 },
-        { id: "w8", cat: "wild", text: "Group picks one random word — sneak it into every sentence until next STOP.", secs: 0 },
-        { id: "w9", cat: "wild", text: "Show (or act out) the funniest meme or screenshot in your gallery.", secs: 0 },
-        { id: "w10", cat: "wild", text: "Use a dramatic fake British or cartoon accent for the next 2 rounds.", secs: 0 },
-        // Musical
-        { id: "m1", cat: "music", text: "Sing the chorus of the last song you listened to with full passion.", secs: 0 },
-        { id: "m2", cat: "music", text: "Freestyle a 15-second rap about the snacks, room, and players right here.", secs: 15 },
-        { id: "m3", cat: "music", text: "Hum a famous song with your mouth closed until someone guesses it.", secs: 25 },
-        { id: "m4", cat: "music", text: "Sing 'Happy Birthday' like a dramatic opera star.", secs: 0 },
-        { id: "m5", cat: "music", text: "Perform a 15-second air-guitar or invisible-drums solo.", secs: 15 },
-        { id: "m6", cat: "music", text: "Invent a catchy 10-second jingle selling the nearest useless object.", secs: 15 },
-        { id: "m7", cat: "music", text: "Sing the next 2 lines of the current song — improvise if you don't know them!", secs: 0 },
-        { id: "m8", cat: "music", text: "Dance in extreme slow motion for 15 seconds straight.", secs: 15 },
-        { id: "m9", cat: "music", text: "Beatbox for 10 seconds while the person on your right dances.", secs: 10 },
-        // Fast 15s
-        { id: "q1", cat: "fast", text: "Name 7 yellow foods before the timer hits zero.", secs: 15 },
-        { id: "q2", cat: "fast", text: "Do 10 jumping jacks while shouting each player's name.", secs: 15 },
-        { id: "q3", cat: "fast", text: "Name 5 movies starting with the letter 'S' in 15 seconds.", secs: 15 },
-        { id: "q4", cat: "fast", text: "Hold a wall-sit or squat pose for 20 seconds without wobbling.", secs: 20 },
-        { id: "q5", cat: "fast", text: "Say the alphabet backwards from Z to M without stumbling.", secs: 15 },
-        { id: "q6", cat: "fast", text: "Balance on one leg with your eyes closed for 15 seconds.", secs: 15 },
-        { id: "q7", cat: "fast", text: "Say 'Red lorry, yellow lorry' 5 times fast without laughing.", secs: 15 },
-        { id: "q8", cat: "fast", text: "Name 6 countries in Asia before time runs out.", secs: 15 },
-        { id: "q9", cat: "fast", text: "Strike 8 totally different goofy poses — one every 2 seconds.", secs: 15 },
-        // NYE 2027
-        { id: "n1", cat: "nye", text: "Give a wildly unrealistic 2027 resolution with total deadpan seriousness.", secs: 0 },
-        { id: "n2", cat: "nye", text: "Present a 2026 'Best Plot Twist' award speech to someone in the room.", secs: 15 },
-        { id: "n3", cat: "nye", text: "Predict one funny thing that will happen to this group in 2027.", secs: 0 },
-        { id: "n4", cat: "nye", text: "Lead a dramatic fake 5-to-1 countdown — everyone cheers at 1!", secs: 10 },
-        { id: "n5", cat: "nye", text: "Give a classy 2-sentence imaginary champagne toast to tonight's crew.", secs: 0 },
-        { id: "n6", cat: "nye", text: "Name your #1 song of 2026 and dance to 10 seconds of it in your head.", secs: 10 },
-        { id: "n7", cat: "nye", text: "Confess one tiny habit you promise to laugh off and leave in 2026.", secs: 0 }
+        // 🎭 Acting & Improv (zero phone, all ages!)
+        { id: "a1", cat: "acting", text: "Act like a dramatic cricket or football commentator narrating someone drinking water!", secs: 15 },
+        { id: "a2", cat: "acting", text: "Sell the pillow like a super-excited TV infomercial host for 15 seconds!", secs: 15 },
+        { id: "a3", cat: "acting", text: "Mime making a giant pizza from scratch while everyone guesses each step!", secs: 20 },
+        { id: "a4", cat: "acting", text: "Deliver a passionate weather forecast warning about 'incoming flying pillows' in this room!", secs: 15 },
+        { id: "a5", cat: "acting", text: "Act out your favorite animal silently until the family guesses what it is!", secs: 20 },
+        { id: "a6", cat: "acting", text: "Do a slow-motion movie entrance across the room and strike your hero pose!", secs: 0 },
+        { id: "a7", cat: "acting", text: "Give the pillow a tearful Oscar acceptance speech thanking everyone on the sofa!", secs: 15 },
+        { id: "a8", cat: "acting", text: "Pretend you are a museum guide describing the person on your left as a priceless masterpiece!", secs: 0 },
+        { id: "a9", cat: "acting", text: "Act out eating the world's sourest lemon with zero sound!", secs: 0 },
+        { id: "a10", cat: "acting", text: "Be a super-polite waiter taking everyone's imaginary 5-star dinner order!", secs: 0 },
+
+        // 🎵 Music & Rhythm (living-room classics!)
+        { id: "m1", cat: "music", text: "Hum a famous song with your mouth closed until someone guesses it!", secs: 25 },
+        { id: "m2", cat: "music", text: "Sing 'Happy Birthday' like a dramatic opera superstar waving to the crowd!", secs: 0 },
+        { id: "m3", cat: "music", text: "Invent a 10-second catchy jingle for the nearest snack or cup in the room!", secs: 15 },
+        { id: "m4", cat: "music", text: "Clap a mystery beat — everyone else has to echo it back in unison!", secs: 0 },
+        { id: "m5", cat: "music", text: "Perform your best invisible drum or air-guitar rock solo for 12 seconds!", secs: 12 },
+        { id: "m6", cat: "music", text: "Sing the chorus of any childhood nursery rhyme like it's a dramatic sad movie song!", secs: 0 },
+        { id: "m7", cat: "music", text: "Do a signature 3-step dance move and teach it to the whole circle right now!", secs: 0 },
+        { id: "m8", cat: "music", text: "Freestyle a cheerful 2-line rap about how awesome tonight's crew is!", secs: 15 },
+        { id: "m9", cat: "music", text: "Dance in extreme slow motion for 15 seconds while everyone claps in slow-mo!", secs: 15 },
+        { id: "m10", cat: "music", text: "Conductor challenge: wave the pillow like a symphony maestro while everyone hums louder or softer!", secs: 15 },
+
+        // ⚡ Quick 15–20s Family Races!
+        { id: "q1", cat: "speed", text: "Name 6 round foods before the timer hits zero!", secs: 15 },
+        { id: "q2", cat: "speed", text: "Quick scavenger: point to (or touch) 3 BLUE things in this room!", secs: 12 },
+        { id: "q3", cat: "speed", text: "Name 5 movies or cartoons that start with the letter 'S'!", secs: 15 },
+        { id: "q4", cat: "speed", text: "Say 'Red lorry, yellow lorry' 5 times super fast without laughing!", secs: 15 },
+        { id: "q5", cat: "speed", text: "Balance on one leg with your arms out like an airplane for 15 seconds!", secs: 15 },
+        { id: "q6", cat: "speed", text: "Name 6 countries or cities you'd love to visit in 15 seconds!", secs: 15 },
+        { id: "q7", cat: "speed", text: "Do 8 goofy freeze-statue poses — switch pose every time everyone claps!", secs: 15 },
+        { id: "q8", cat: "speed", text: "Spell the name of the person sitting across from you — BACKWARDS!", secs: 15 },
+        { id: "q9", cat: "speed", text: "Say the months of the year backwards from December to July!", secs: 20 },
+        { id: "q10", cat: "speed", text: "Find and hold up the softest thing within 10 steps (besides the pillow)!", secs: 12 },
+
+        // 😂 Silly & Wholesome Laughs
+        { id: "s1", cat: "silly", text: "Don't Laugh Challenge: keep a total poker face for 15 seconds while everyone makes funny faces!", secs: 15 },
+        { id: "s2", cat: "silly", text: "Speak strictly like a cheerful robot until the next time the music stops!", secs: 0 },
+        { id: "s3", cat: "silly", text: "Give a hilarious dramatic evil-villain laugh for 5 straight seconds!", secs: 0 },
+        { id: "s4", cat: "silly", text: "Rapid Compliment Round: say one genuine funny compliment to every person here!", secs: 0 },
+        { id: "s5", cat: "silly", text: "Walk around the circle once like a super-confident penguin with the pillow tucked under your chin!", secs: 0 },
+        { id: "s6", cat: "silly", text: "You can't say 'YES' or 'NO' until the next STOP — everyone gets to ask you silly questions!", secs: 0 },
+        { id: "s7", cat: "silly", text: "Balance the pillow on your head hands-free until the next music STOP!", secs: 0 },
+        { id: "s8", cat: "silly", text: "Swap seats with the person across from you — in slow motion!", secs: 0 },
+        { id: "s9", cat: "silly", text: "Tell a joke — if nobody laughs, you owe the circle a giant cheesy bow!", secs: 0 },
+        { id: "s10", cat: "silly", text: "Secret Word: the group picks one silly word (like 'banana') — sneak it into your next sentence!", secs: 0 },
+
+        // 🥂 NYE 2027 Family Moments
+        { id: "n1", cat: "nye", text: "Share the funniest moment you remember from this year with this family/group!", secs: 0 },
+        { id: "n2", cat: "nye", text: "Make up a wildly silly 2027 resolution with total deadpan seriousness!", secs: 0 },
+        { id: "n3", cat: "nye", text: "Hand out an imaginary '2026 MVP Award' to someone else in the room and explain why!", secs: 0 },
+        { id: "n4", cat: "nye", text: "Lead a dramatic fake 5-to-1 New Year countdown — everyone jumps & cheers at 1!", secs: 10 },
+        { id: "n5", cat: "nye", text: "Raise an imaginary glass and give a sweet, funny 2-sentence toast to 2027!", secs: 0 },
+        { id: "n6", cat: "nye", text: "Predict one awesome surprise that will happen to this room in 2027!", secs: 0 },
+        { id: "n7", cat: "nye", text: "Name one snack or dish everyone MUST eat together in January 2027!", secs: 0 },
+        { id: "n8", cat: "nye", text: "Pick the exact passing direction (clockwise or reverse!) for the next round!", secs: 0 },
+        { id: "n9", cat: "nye", text: "Start a 5-second group high-five wave all the way around the circle!", secs: 0 },
+        { id: "n10", cat: "nye", text: "Choose one lucky word to shout together at midnight — practice it loud right now!", secs: 0 }
       ];
 
       const BUILTIN_BEATS = [
@@ -1582,12 +1393,12 @@
         { id: "beat-clap", name: "House Clap Bounce", bpm: 116, style: "clap" }
       ];
 
-      const STORAGE_KEY = "passing_pillow_v4_prefs";
+      const STORAGE_KEY = "passing_pillow_v5_prefs";
       const DB_NAME = "passing_pillow_audio_v1";
       const STORE_NAME = "tracks";
 
       const state = {
-        theme: "midnight",
+        theme: "velvet",
         mode: "pillow",
         phase: "idle",
         round: 1,
@@ -1612,7 +1423,7 @@
           { id: 3, name: "Player 3", out: false },
           { id: 4, name: "Player 4", out: false }
         ],
-        enabledCats: { funny: true, wild: true, music: true, fast: true, nye: true, custom: true },
+        enabledCats: { acting: true, music: true, speed: true, silly: true, nye: true, custom: true },
         customChallenges: [],
         usedIds: [],
         activeChallenge: null,
@@ -1621,9 +1432,8 @@
         fakeoutUsed: false,
         stopTimeoutId: null,
         fakeoutResumeId: null,
-        autoIntervalId: null,
-        countdownTimers: [],
         dareOpenTid: null,
+        autoIntervalId: null,
         rouletteId: null,
         dareTimerId: null,
         dareTimerLeft: 0,
@@ -1644,54 +1454,90 @@
 
       let toastTid = null;
       function toast(msg, ms = 2200) {
-        const el = $("toast");
-        el.textContent = msg;
-        el.classList.add("show");
-        clearTimeout(toastTid);
-        toastTid = setTimeout(() => el.classList.remove("show"), ms);
+        const el = $("toast"); el.textContent = msg; el.classList.add("show");
+        clearTimeout(toastTid); toastTid = setTimeout(() => el.classList.remove("show"), ms);
       }
 
       // ============================================================
-      // Confetti FX (clean: fires only on STOP & Winner!)
+      // Warm Fairy-Light Bokeh Canvas
       // ============================================================
-      const canvas = $("fxCanvas");
-      const ctx2d = canvas.getContext("2d");
+      const bokeh = $("bokehCanvas");
+      const bctx = bokeh.getContext("2d");
+      let BW = 0, BH = 0;
+      const lights = [];
+      const resizeBokeh = () => { BW = bokeh.width = window.innerWidth; BH = bokeh.height = window.innerHeight; };
+      window.addEventListener("resize", resizeBokeh);
+      resizeBokeh();
+      const lightColors = ["#ffd166", "#ff6b6b", "#c084fc", "#ffe5b4", "#5ef2c8"];
+      for (let i = 0; i < 20; i++) {
+        lights.push({
+          x: Math.random() * BW, y: Math.random() * BH,
+          r: 2 + Math.random() * 4.5,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -0.14 - Math.random() * 0.28,
+          c: lightColors[i % lightColors.length],
+          a: 0.14 + Math.random() * 0.24,
+          tw: Math.random() * 6.28
+        });
+      }
+      function bokehLoop() {
+        bctx.clearRect(0, 0, BW, BH);
+        const speed = state.phase === "playing" ? 2.2 : 1;
+        for (const l of lights) {
+          l.x += l.vx * speed; l.y += l.vy * speed; l.tw += 0.03;
+          if (l.y < -20) { l.y = BH + 20; l.x = Math.random() * BW; }
+          if (l.x < -20) l.x = BW + 20;
+          if (l.x > BW + 20) l.x = -20;
+          const alpha = l.a * (0.65 + 0.35 * Math.sin(l.tw));
+          bctx.beginPath();
+          bctx.arc(l.x, l.y, l.r, 0, Math.PI * 2);
+          bctx.fillStyle = l.c;
+          bctx.globalAlpha = alpha;
+          bctx.fill();
+        }
+        bctx.globalAlpha = 1;
+        requestAnimationFrame(bokehLoop);
+      }
+      requestAnimationFrame(bokehLoop);
+
+      // Confetti Burst Canvas
+      const fx = $("fxCanvas");
+      const fctx = fx.getContext("2d");
       let W = 0, H = 0;
       const pieces = [];
-      const resize = () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; };
-      window.addEventListener("resize", resize);
-      resize();
-
-      function burst(count = 75, cx = W / 2, cy = H * 0.38, colors = null) {
-        const pal = colors || ["#ff4d6d", "#f59e0b", "#10b981", "#38bdf8", "#a855f7", "#ffffff"];
+      const resizeFx = () => { W = fx.width = window.innerWidth; H = fx.height = window.innerHeight; };
+      window.addEventListener("resize", resizeFx);
+      resizeFx();
+      let fxRunning = false;
+      function burst(count = 85, cx = W / 2, cy = H * 0.36, colors = null) {
+        const pal = colors || ["#ff6b6b", "#fbbf24", "#2dd4a7", "#c084fc", "#38bdf8", "#fff9f2"];
         for (let i = 0; i < count; i++) {
-          const a = Math.random() * Math.PI * 2;
-          const sp = 4 + Math.random() * 10;
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 4 + Math.random() * 11;
           pieces.push({
-            x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4,
-            s: 5 + Math.random() * 6, c: pal[i % pal.length],
-            r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.25,
-            life: 1, d: 0.009 + Math.random() * 0.009
+            x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 4.5,
+            s: 5 + Math.random() * 7, c: pal[i % pal.length],
+            r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.26,
+            life: 1, d: 0.0085 + Math.random() * 0.0085,
+            round: i % 3 === 0
           });
         }
-        if (!animating) { animating = true; requestAnimationFrame(tickFx); }
+        if (!fxRunning) { fxRunning = true; requestAnimationFrame(fxTick); }
       }
-      let animating = false;
-      function tickFx() {
-        ctx2d.clearRect(0, 0, W, H);
+      function fxTick() {
+        fctx.clearRect(0, 0, W, H);
         for (let i = pieces.length - 1; i >= 0; i--) {
           const p = pieces[i];
           p.x += p.vx; p.y += p.vy; p.vy += 0.24; p.vx *= 0.99; p.r += p.vr; p.life -= p.d;
-          ctx2d.save();
-          ctx2d.translate(p.x, p.y); ctx2d.rotate(p.r);
-          ctx2d.globalAlpha = Math.max(0, p.life);
-          ctx2d.fillStyle = p.c;
-          ctx2d.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * 0.6);
-          ctx2d.restore();
+          fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.r);
+          fctx.globalAlpha = Math.max(0, p.life); fctx.fillStyle = p.c;
+          if (p.round) { fctx.beginPath(); fctx.arc(0, 0, p.s / 2, 0, Math.PI * 2); fctx.fill(); }
+          else fctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * 0.62);
+          fctx.restore();
           if (p.life <= 0 || p.y > H + 30) pieces.splice(i, 1);
         }
-        if (pieces.length) requestAnimationFrame(tickFx);
-        else { animating = false; ctx2d.clearRect(0, 0, W, H); }
+        if (pieces.length) requestAnimationFrame(fxTick);
+        else { fxRunning = false; fctx.clearRect(0, 0, W, H); }
       }
 
       // ============================================================
@@ -1711,28 +1557,23 @@
       }
       function load() {
         try {
-          const isV4 = !!localStorage.getItem(STORAGE_KEY);
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("passing_pillow_v3_prefs") || localStorage.getItem("passing_pillow_v2_prefs");
+          const isV5 = !!localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("passing_pillow_v4_prefs") || localStorage.getItem("passing_pillow_v3_prefs");
           if (!raw) return;
           const p = JSON.parse(raw);
-          if (["midnight", "gold", "ice"].includes(p.theme)) state.theme = p.theme;
+          if (["velvet", "champagne", "confetti"].includes(p.theme)) state.theme = p.theme;
           if (p.mode === "normal" || p.mode === "pillow") state.mode = p.mode;
           if (typeof p.minSec === "number") state.minSec = Math.max(2, Math.min(120, p.minSec));
           if (typeof p.maxSec === "number") state.maxSec = Math.max(state.minSec + 1, Math.min(180, p.maxSec));
           if (typeof p.autoResumeSec === "number") state.autoResumeSec = p.autoResumeSec;
           if (["airhorn", "buzzer", "scratch", "silent"].includes(p.sfx)) state.sfx = p.sfx;
-          if (isV4 && typeof p.fakeoutChance === "number") state.fakeoutChance = p.fakeoutChance;
-          if (typeof p.resumeContinue === "boolean") state.resumeSame = p.resumeContinue;
-          if (typeof p.countdownBeep === "boolean") state.beep = p.countdownBeep;
-          if (typeof p.loopPlaylist === "boolean") state.loop = p.loopPlaylist;
-          ["speedUp", "resumeSame", "hideTimer", "beep", "showDare", "loop"].forEach((k) => {
-            if (typeof p[k] === "boolean") state[k] = p[k];
-          });
+          if (isV5 && typeof p.fakeoutChance === "number") state.fakeoutChance = p.fakeoutChance;
+          ["speedUp", "resumeSame", "hideTimer", "beep", "showDare", "loop"].forEach((k) => { if (typeof p[k] === "boolean") state[k] = p[k]; });
           if (typeof p.volume === "number") state.volume = Math.max(0, Math.min(1, p.volume));
           if (Array.isArray(p.players) && p.players.length) state.players = p.players;
-          if (p.enabledCats) state.enabledCats = { ...state.enabledCats, ...p.enabledCats };
+          if (isV5 && p.enabledCats) state.enabledCats = { ...state.enabledCats, ...p.enabledCats };
           if (Array.isArray(p.customChallenges)) state.customChallenges = p.customChallenges;
-          if (Array.isArray(p.history)) state.history = p.history;
+          if (isV5 && Array.isArray(p.history)) state.history = p.history;
         } catch (_) {}
       }
 
@@ -1743,51 +1584,29 @@
         dbP = new Promise((res) => {
           try {
             const req = indexedDB.open(DB_NAME, 1);
-            req.onupgradeneeded = () => {
-              if (!req.result.objectStoreNames.contains(STORE_NAME)) req.result.createObjectStore(STORE_NAME, { keyPath: "id" });
-            };
-            req.onsuccess = () => res(req.result);
-            req.onerror = () => res(null);
+            req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(STORE_NAME)) req.result.createObjectStore(STORE_NAME, { keyPath: "id" }); };
+            req.onsuccess = () => res(req.result); req.onerror = () => res(null);
           } catch (_) { res(null); }
         });
         return dbP;
       }
-      async function dbPut(track, file) {
-        const db = await openDB(); if (!db) return;
-        try { db.transaction(STORE_NAME, "readwrite").objectStore(STORE_NAME).put({ id: track.id, name: track.name, order: state.tracks.indexOf(track), blob: file, size: file.size }); } catch (_) {}
-      }
-      async function dbOrder() {
-        const db = await openDB(); if (!db) return;
-        try {
-          const st = db.transaction(STORE_NAME, "readwrite").objectStore(STORE_NAME);
-          state.tracks.forEach((t, i) => {
-            if (t.type !== "file") return;
-            const r = st.get(t.id);
-            r.onsuccess = () => { if (r.result) { r.result.order = i; st.put(r.result); } };
-          });
-        } catch (_) {}
-      }
+      async function dbPut(track, file) { const db = await openDB(); if (!db) return; try { db.transaction(STORE_NAME, "readwrite").objectStore(STORE_NAME).put({ id: track.id, name: track.name, order: state.tracks.indexOf(track), blob: file, size: file.size }); } catch (_) {} }
+      async function dbOrder() { const db = await openDB(); if (!db) return; try { const st = db.transaction(STORE_NAME, "readwrite").objectStore(STORE_NAME); state.tracks.forEach((t, i) => { if (t.type !== "file") return; const r = st.get(t.id); r.onsuccess = () => { if (r.result) { r.result.order = i; st.put(r.result); } }; }); } catch (_) {} }
       async function dbDel(id) { const db = await openDB(); if (!db) return; try { db.transaction(STORE_NAME, "readwrite").objectStore(STORE_NAME).delete(id); } catch (_) {} }
       async function dbClear() { const db = await openDB(); if (!db) return; try { db.transaction(STORE_NAME, "readwrite").objectStore(STORE_NAME).clear(); } catch (_) {} }
       async function dbRestore() {
         const db = await openDB(); if (!db) return;
         try {
-          const items = await new Promise((r) => {
-            const q = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).getAll();
-            q.onsuccess = () => r(q.result || []); q.onerror = () => r([]);
-          });
+          const items = await new Promise((r) => { const q = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).getAll(); q.onsuccess = () => r(q.result || []); q.onerror = () => r([]); });
           if (!items.length) return;
           items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-          for (const it of items) {
-            const t = { id: it.id, name: it.name, type: "file", url: URL.createObjectURL(it.blob), duration: 0 };
-            state.tracks.push(t); probeDuration(t);
-          }
+          for (const it of items) { const t = { id: it.id, name: it.name, type: "file", url: URL.createObjectURL(it.blob), duration: 0 }; state.tracks.push(t); probeDuration(t); }
           renderSongs(); updateUI();
         } catch (_) {}
       }
 
       // ============================================================
-      // Web Audio SFX & Built-in Beats
+      // Loud Instant Stop Audio Engine (Compressor + 0ms Attack)
       // ============================================================
       function audioCtx() {
         try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch (_) {}
@@ -1809,68 +1628,53 @@
         if (kind === "silent" || state.muted) return;
         const c = audioCtx(); if (!c) return;
         const now = c.currentTime;
-        // Limiter/compressor so STOP sounds punch LOUD and crisp over music
         const comp = c.createDynamicsCompressor();
-        comp.threshold.setValueAtTime(-16, now);
-        comp.knee.setValueAtTime(6, now);
-        comp.ratio.setValueAtTime(10, now);
-        comp.attack.setValueAtTime(0.001, now);
-        comp.release.setValueAtTime(0.12, now);
+        comp.threshold.setValueAtTime(-16, now); comp.knee.setValueAtTime(6, now);
+        comp.ratio.setValueAtTime(10, now); comp.attack.setValueAtTime(0.001, now); comp.release.setValueAtTime(0.12, now);
         const m = c.createGain();
         m.gain.setValueAtTime(Math.max(0.75, state.volume * 1.15), now);
-        m.connect(comp);
-        comp.connect(c.destination);
+        m.connect(comp); comp.connect(c.destination);
 
         if (kind === "buzzer") {
-          // Instant loud game-show buzzer slam
           [138.59, 146.83, 277.18, 415.3].forEach((f, i) => {
             const o = c.createOscillator(), g = c.createGain();
             o.type = i % 2 === 0 ? "sawtooth" : "square";
-            o.frequency.setValueAtTime(f, now);
-            o.frequency.linearRampToValueAtTime(f * 0.92, now + 0.68);
+            o.frequency.setValueAtTime(f, now); o.frequency.linearRampToValueAtTime(f * 0.92, now + 0.68);
             g.gain.setValueAtTime(i < 2 ? 0.52 : 0.34, now);
             g.gain.setValueAtTime(i < 2 ? 0.52 : 0.34, now + 0.52);
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
             o.connect(g); g.connect(m); o.start(now); o.stop(now + 0.74);
           });
         } else if (kind === "airhorn") {
-          // Instant fat stadium triple airhorn blast (0ms attack)
           [0, 0.17, 0.34].forEach((off, idx) => {
-            const dur = idx === 2 ? 0.62 : 0.14;
-            const start = now + off;
+            const dur = idx === 2 ? 0.62 : 0.14, st = now + off;
             [392, 493.88, 587.33, 783.99].forEach((f, fi) => {
               const o = c.createOscillator(), bp = c.createBiquadFilter(), g = c.createGain();
               o.type = "sawtooth";
-              o.frequency.setValueAtTime(f * (fi % 2 ? 1.008 : 0.996), start);
-              o.frequency.linearRampToValueAtTime(f * 0.985, start + dur);
+              o.frequency.setValueAtTime(f * (fi % 2 ? 1.008 : 0.996), st);
+              o.frequency.linearRampToValueAtTime(f * 0.985, st + dur);
               bp.type = "peaking"; bp.frequency.value = 1650; bp.gain.value = 7; bp.Q.value = 0.8;
-              g.gain.setValueAtTime(0.45, start);
-              g.gain.setValueAtTime(0.45, start + dur * 0.75);
-              g.gain.exponentialRampToValueAtTime(0.001, start + dur);
-              o.connect(bp); bp.connect(g); g.connect(m); o.start(start); o.stop(start + dur + 0.02);
+              g.gain.setValueAtTime(0.45, st); g.gain.setValueAtTime(0.45, st + dur * 0.75);
+              g.gain.exponentialRampToValueAtTime(0.001, st + dur);
+              o.connect(bp); bp.connect(g); g.connect(m); o.start(st); o.stop(st + dur + 0.02);
             });
           });
         } else if (kind === "scratch") {
-          // Instant DJ record-stop rip + screech noise burst
           const o = c.createOscillator(), g = c.createGain();
-          o.type = "sawtooth";
-          o.frequency.setValueAtTime(980, now);
-          o.frequency.exponentialRampToValueAtTime(36, now + 0.48);
-          g.gain.setValueAtTime(0.68, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+          o.type = "sawtooth"; o.frequency.setValueAtTime(980, now); o.frequency.exponentialRampToValueAtTime(36, now + 0.48);
+          g.gain.setValueAtTime(0.68, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
           o.connect(g); g.connect(m); o.start(now); o.stop(now + 0.54);
           const nLen = Math.floor(c.sampleRate * 0.36);
           const buf = c.createBuffer(1, nLen, c.sampleRate), d = buf.getChannelData(0);
           for (let i = 0; i < nLen; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / nLen);
           const ns = c.createBufferSource(); ns.buffer = buf;
-          const bp = c.createBiquadFilter(); bp.type = "bandpass";
-          bp.frequency.setValueAtTime(2800, now); bp.frequency.exponentialRampToValueAtTime(320, now + 0.36);
+          const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(2800, now); bp.frequency.exponentialRampToValueAtTime(320, now + 0.36);
           const ng = c.createGain(); ng.gain.setValueAtTime(0.55, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
           ns.connect(bp); bp.connect(ng); ng.connect(m); ns.start(now);
         }
       }
       const playLock = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, 0.22, 0.16, "triangle"), i * 60));
-      const playFanfare = () => [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, [0.14,0.14,0.14,0.22,0.15,0.6][i], 0.2, "sawtooth"), [0,110,220,340,510,640][i]));
+      const playFanfare = () => [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, [0.14,0.14,0.14,0.22,0.15,0.65][i], 0.2, "sawtooth"), [0,110,220,340,510,640][i]));
       const playFake = () => { playTone(320, 0.16, 0.2, "sine", 780); setTimeout(() => playTone(780, 0.2, 0.16, "sine", 420), 140); };
 
       function stopBeat() { if (state.beatTimerId) { clearInterval(state.beatTimerId); state.beatTimerId = null; } }
@@ -1905,11 +1709,7 @@
       // ============================================================
       const cleanName = (f) => f.replace(/\.[^/.]+$/, "").replace(/_+/g, " ").replace(/\s+/g, " ").trim() || "Untitled";
       const fmtTime = (s) => (!Number.isFinite(s) || s < 0) ? "0:00" : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-      function probeDuration(t) {
-        if (t.type !== "file") return;
-        const p = new Audio(); p.preload = "metadata"; p.src = t.url;
-        p.onloadedmetadata = () => { t.duration = p.duration || 0; renderSongs(); updateNow(); };
-      }
+      function probeDuration(t) { if (t.type !== "file") return; const p = new Audio(); p.preload = "metadata"; p.src = t.url; p.onloadedmetadata = () => { t.duration = p.duration || 0; renderSongs(); updateNow(); }; }
       const allDares = () => [...BUILTIN_CHALLENGES, ...state.customChallenges];
       const poolDares = () => { const l = allDares().filter((c) => state.enabledCats[c.cat]); return l.length ? l : BUILTIN_CHALLENGES; };
       function drawDare() {
@@ -1934,7 +1734,6 @@
         if (state.dareOpenTid) { clearTimeout(state.dareOpenTid); state.dareOpenTid = null; }
         if (state.autoIntervalId) { clearInterval(state.autoIntervalId); state.autoIntervalId = null; }
         state.stopTargetMs = 0;
-        state.countdownTimers.forEach(clearTimeout); state.countdownTimers = [];
       }
       function stopDareTimers() {
         if (state.rouletteId) { clearInterval(state.rouletteId); state.rouletteId = null; }
@@ -1956,13 +1755,7 @@
       function playCurrent() {
         const t = state.tracks[state.currentIndex]; if (!t) return;
         const c = audioCtx();
-        // Prime Web Audio output immediately on user gesture so STOP horn never lags on iOS/Bluetooth
-        if (c) {
-          try {
-            const b = c.createBuffer(1, 1, c.sampleRate);
-            const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0);
-          } catch (_) {}
-        }
+        if (c) { try { const b = c.createBuffer(1, 1, c.sampleRate), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (_) {} }
         if (t.type === "beat") { audioEl.pause(); state.currentIsBeat = true; startBeat(BUILTIN_BEATS.find((b) => b.id === t.beatId) || BUILTIN_BEATS[0]); return; }
         state.currentIsBeat = false;
         if (audioEl.src !== t.url) audioEl.src = t.url;
@@ -1971,9 +1764,7 @@
       }
       function pauseCurrent() {
         stopBeat();
-        if (state.beatMasterGain && state.sfxCtx) {
-          try { state.beatMasterGain.gain.setValueAtTime(0, state.sfxCtx.currentTime); } catch (_) {}
-        }
+        if (state.beatMasterGain && state.sfxCtx) { try { state.beatMasterGain.gain.setValueAtTime(0, state.sfxCtx.currentTime); } catch (_) {} }
         try { audioEl.volume = 0; } catch (_) {}
         audioEl.pause();
         try { audioEl.volume = state.muted ? 0 : state.volume; } catch (_) {}
@@ -1994,8 +1785,7 @@
 
       function triggerFakeout() {
         if (state.phase !== "playing") return;
-        state.fakeoutUsed = true;
-        state.stopTargetMs = 0;
+        state.fakeoutUsed = true; state.stopTargetMs = 0;
         pauseCurrent(); playFake();
         state.phase = "fakeout"; updateUI();
         state.fakeoutResumeId = setTimeout(() => {
@@ -2021,22 +1811,16 @@
 
       function triggerStop() {
         if (!["playing", "resume", "fakeout"].includes(state.phase)) return;
-        clearTimers();
-        pauseCurrent();
-        playSfx(state.sfx);
-        document.body.classList.remove("flash-hit", "screen-shake");
-        void document.body.offsetWidth;
-        document.body.classList.add("flash-hit", "screen-shake");
-        burst(85, W / 2, H * 0.36);
+        clearTimers(); pauseCurrent(); playSfx(state.sfx);
+        const fl = $("flashLayer"); fl.classList.remove("boom"); void fl.offsetWidth; fl.classList.add("boom");
+        document.body.classList.remove("screen-shake"); void document.body.offsetWidth; document.body.classList.add("screen-shake");
+        burst(95, W / 2, H * 0.36);
         if (navigator.vibrate) try { navigator.vibrate([220, 70, 280]); } catch (_) {}
         state.phase = "stopped"; updateUI();
-        // Hold the dramatic STOP! impact for 850ms before sliding in the Dare Roulette
         if (state.showDare) {
           state.dareOpenTid = setTimeout(() => {
             state.dareOpenTid = null;
-            if (state.phase === "stopped" || state.phase === "resume") {
-              openDare({ standalone: false });
-            }
+            if (state.phase === "stopped" || state.phase === "resume") openDare({ standalone: false });
           }, state.sfx === "silent" ? 280 : 850);
         }
         if (state.autoResumeSec > 0 && state.mode === "pillow") startAutoCountdown(state.autoResumeSec);
@@ -2046,13 +1830,9 @@
         const total = sec * 1000;
         state.autoTargetMs = Date.now() + total;
         let lastBeepSec = 0;
-        $("autoProgress").style.display = "flex";
-        $("autoFill").style.width = "100%";
+        $("autoProgress").style.display = "flex"; $("autoFill").style.width = "100%";
         state.autoIntervalId = setInterval(() => {
-          if (state.dareTimerId || state.rouletteId) {
-            state.autoTargetMs += 120;
-            return;
-          }
+          if (state.dareTimerId || state.rouletteId) { state.autoTargetMs += 120; return; }
           const left = state.autoTargetMs - Date.now();
           if (left <= 0) {
             clearInterval(state.autoIntervalId); state.autoIntervalId = null;
@@ -2063,21 +1843,16 @@
           $("autoFill").style.width = `${Math.max(0, Math.min(100, (left / total) * 100))}%`;
           const s = Math.ceil(left / 1000);
           if (state.beep && sec >= 3 && s <= 3 && s >= 1 && s !== lastBeepSec) {
-            lastBeepSec = s;
-            state.phase = "resume"; updateUI();
-            playTone(523.25, 0.13, 0.22, "triangle");
+            lastBeepSec = s; state.phase = "resume"; updateUI(); playTone(523.25, 0.13, 0.22, "triangle");
           }
           const msg = s <= 3 ? `Get ready · ${s}...` : `Auto-resume in ${s}s`;
-          $("autoLabel").textContent = msg;
-          $("modalAuto").textContent = msg;
-          $("modalAuto").style.display = "block";
+          $("autoLabel").textContent = msg; $("modalAuto").textContent = msg; $("modalAuto").style.display = "block";
         }, 120);
       }
 
       function primaryAction() {
-        if (state.phase === "stopped" || state.phase === "resume") {
-          state.round++; startRound({ advance: !state.resumeSame, reset: !state.resumeSame });
-        } else if (state.phase === "playing" || state.phase === "fakeout") pauseAll();
+        if (state.phase === "stopped" || state.phase === "resume") { state.round++; startRound({ advance: !state.resumeSame, reset: !state.resumeSame }); }
+        else if (state.phase === "playing" || state.phase === "fakeout") pauseAll();
         else startRound();
       }
       function skip(d) {
@@ -2089,9 +1864,7 @@
 
       audioEl.addEventListener("ended", () => {
         if (state.phase !== "playing") return;
-        if (state.currentIndex + 1 >= state.tracks.length && !state.loop) {
-          clearTimers(); state.phase = "idle"; unlockWake(); updateUI(); toast("Playlist finished"); return;
-        }
+        if (state.currentIndex + 1 >= state.tracks.length && !state.loop) { clearTimers(); state.phase = "idle"; unlockWake(); updateUI(); toast("Playlist finished"); return; }
         loadTrack((state.currentIndex + 1) % state.tracks.length, true); playCurrent();
       });
       audioEl.addEventListener("error", () => {
@@ -2112,11 +1885,10 @@
       // Dare Roulette Modal
       // ============================================================
       function openDare({ standalone = false } = {}) {
-        stopDareTimers();
-        state.selectedCaughtId = null;
+        stopDareTimers(); state.selectedCaughtId = null;
         $("dareOverlay").classList.add("open");
-        $("dareKicker").textContent = standalone ? "CHALLENGE ROULETTE" : `ROUND ${state.round} · CAUGHT`;
-        $("dareHeading").textContent = "Picking a dare...";
+        $("dareKicker").textContent = standalone ? "FAMILY DARE WHEEL" : `ROUND ${state.round} · CAUGHT`;
+        $("dareHeading").textContent = "Spinning a dare...";
         $("caughtWrap").style.display = standalone ? "none" : "block";
         $("markOutBtn").style.display = "none";
         $("modalNextBtn").style.display = standalone ? "none" : "inline-flex";
@@ -2132,9 +1904,7 @@
           const fake = pool[Math.floor(Math.random() * pool.length)];
           tag.className = `dare-tag ${fake.cat}`; tag.textContent = CAT_META[fake.cat] || "Custom";
           txt.textContent = fake.text;
-          if (standalone || state.sfx === "silent" || i >= 5) {
-            playTone(380 + i * 26, 0.04, 0.07, "triangle");
-          }
+          if (standalone || state.sfx === "silent" || i >= 4) playTone(380 + i * 26, 0.04, 0.075, "triangle");
           i++;
           if (i >= steps) {
             clearInterval(state.rouletteId); state.rouletteId = null;
@@ -2142,8 +1912,8 @@
             tag.className = `dare-tag ${finalPick.cat}`; tag.textContent = CAT_META[finalPick.cat] || "Custom";
             txt.textContent = finalPick.text;
             stage.classList.remove("spinning"); stage.classList.add("locked");
-            $("dareHeading").textContent = standalone ? "Your challenge" : "Do this dare";
-            playLock(); burst(38, W / 2, H * 0.42);
+            $("dareHeading").textContent = standalone ? "Your challenge!" : "Do this dare! 🎉";
+            playLock(); burst(44, W / 2, H * 0.44);
             if (finalPick.secs > 0) {
               state.dareTimerLeft = finalPick.secs;
               $("dareTimerVal").textContent = `${finalPick.secs}s`;
@@ -2155,15 +1925,11 @@
         spin();
         state.rouletteId = setInterval(spin, 80);
       }
-      function closeDare(refresh = false) {
-        stopDareTimers(); $("dareOverlay").classList.remove("open");
-        if (refresh) updateUI();
-      }
+      function closeDare(refresh = false) { stopDareTimers(); $("dareOverlay").classList.remove("open"); if (refresh) updateUI(); }
       function renderCaught() {
         const el = $("caughtList"); el.innerHTML = "";
         state.players.filter((p) => !p.out).forEach((p) => {
-          const b = document.createElement("button");
-          b.type = "button";
+          const b = document.createElement("button"); b.type = "button";
           b.className = "caught-pill" + (state.selectedCaughtId === p.id ? " selected" : "");
           b.textContent = p.name;
           b.onclick = () => {
@@ -2193,21 +1959,19 @@
         $("winnerName").textContent = `${p.name} wins!`;
         $("winnerOverlay").classList.add("open");
         playFanfare();
-        burst(110, W * 0.25, H * 0.3, ["#f59e0b", "#fde68a", "#fff", "#ff4d6d"]);
-        burst(110, W * 0.75, H * 0.3, ["#f59e0b", "#fde68a", "#fff", "#38bdf8"]);
+        burst(120, W * 0.25, H * 0.3, ["#fbbf24", "#fde68a", "#fff", "#ff6b6b"]);
+        burst(120, W * 0.75, H * 0.3, ["#fbbf24", "#fde68a", "#fff", "#2dd4a7"]);
       }
 
       $("dareTimerBtn").onclick = () => {
         if (state.dareTimerId) { clearInterval(state.dareTimerId); state.dareTimerId = null; $("dareTimerBtn").textContent = "Resume"; return; }
         if (state.dareTimerLeft <= 0 && state.activeChallenge?.secs) state.dareTimerLeft = state.activeChallenge.secs;
-        $("dareTimerBtn").textContent = "Pause";
-        playTone(660, 0.08, 0.16, "triangle");
+        $("dareTimerBtn").textContent = "Pause"; playTone(660, 0.08, 0.16, "triangle");
         state.dareTimerId = setInterval(() => {
           state.dareTimerLeft--;
           if (state.dareTimerLeft <= 0) {
             clearInterval(state.dareTimerId); state.dareTimerId = null;
-            $("dareTimerVal").textContent = "Time's up";
-            $("dareTimerBtn").textContent = "Restart";
+            $("dareTimerVal").textContent = "Time's up!"; $("dareTimerBtn").textContent = "Restart";
             playSfx("buzzer"); return;
           }
           $("dareTimerVal").textContent = `${state.dareTimerLeft}s`;
@@ -2218,9 +1982,9 @@
       // ============================================================
       // Rendering
       // ============================================================
-      const SVG_PLAY = `<svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>`;
-      const SVG_STOP = `<svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>`;
-      const SVG_PAUSE = `<svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>`;
+      const SVG_PLAY = `<svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>`;
+      const SVG_STOP = `<svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="3.5"/></svg>`;
+      const SVG_PAUSE = `<svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>`;
       const SVG_VOL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
       const SVG_MUTE = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
 
@@ -2229,7 +1993,7 @@
         if (!t) { $("nowTitle").textContent = "No songs added"; $("nowTime").textContent = "0:00"; $("seekFill").style.width = "0%"; return; }
         $("nowTitle").textContent = `${state.currentIndex + 1} · ${t.name}`;
         if (state.mode === "pillow" && state.hideTimer && ["playing", "resume", "fakeout"].includes(state.phase)) {
-          $("nowTime").textContent = "Hidden"; $("seekFill").style.width = "100%"; $("seekFill").style.opacity = "0.18"; return;
+          $("nowTime").textContent = "Hidden"; $("seekFill").style.width = "100%"; $("seekFill").style.opacity = "0.2"; return;
         }
         $("seekFill").style.opacity = "1";
         if (t.type === "beat") { $("nowTime").textContent = "Loop"; $("seekFill").style.width = state.phase === "playing" ? "100%" : "0%"; }
@@ -2244,8 +2008,7 @@
         document.body.dataset.theme = state.theme;
         document.body.classList.remove("state-playing", "state-stopped", "state-fakeout", "state-winner");
         const sc = $("stageCenter"), pill = $("statusPill"), pb = $("playBtn");
-        sc.classList.remove("is-playing", "is-stopped", "is-fakeout");
-        pill.className = "status-pill";
+        sc.classList.remove("is-playing", "is-stopped", "is-fakeout"); pill.className = "status-pill";
 
         const isGame = state.mode === "pillow";
         $("modePillowBtn").classList.toggle("active", isGame);
@@ -2263,61 +2026,49 @@
         $("ruleSummaryText").textContent = parts.join(" · ");
 
         if (state.phase === "playing") {
-          document.body.classList.add("state-playing");
-          sc.classList.add("is-playing"); pill.classList.add("playing");
-          $("statusText").textContent = isGame ? "Passing" : "Playing";
-          $("stageTitle").textContent = isGame ? "Pass It" : (state.tracks[state.currentIndex]?.name || "Playing");
-          $("stageDesc").textContent = isGame ? "Music cuts out at a random moment." : "Playing your songs in order.";
-          $("orbIcon").style.display = "none"; $("eqBars").style.display = "flex";
-          $("autoProgress").style.display = "none";
+          document.body.classList.add("state-playing"); sc.classList.add("is-playing"); pill.classList.add("playing");
+          $("statusText").textContent = isGame ? "Passing!" : "Playing";
+          $("stageTitle").textContent = isGame ? "Pass It!" : (state.tracks[state.currentIndex]?.name || "Playing");
+          $("stageDesc").textContent = isGame ? "Keep it moving — music stops loud at a secret moment." : "Playing your songs in order.";
+          $("orbIcon").style.display = "none"; $("eqBars").style.display = "flex"; $("autoProgress").style.display = "none";
           pb.classList.add("is-playing"); $("playLabel").textContent = "Pause";
         } else if (state.phase === "fakeout") {
-          document.body.classList.add("state-fakeout");
-          sc.classList.add("is-fakeout"); pill.classList.add("fakeout");
-          $("statusText").textContent = "Fake-out";
+          document.body.classList.add("state-fakeout"); sc.classList.add("is-fakeout"); pill.classList.add("fakeout");
+          $("statusText").textContent = "Fake-out!";
           $("stageTitle").textContent = "Keep Passing!";
-          $("stageDesc").textContent = "Just kidding — the real stop is right behind it.";
+          $("stageDesc").textContent = "Haha got you — the real stop is coming right up!";
           $("orbIcon").style.display = "flex"; $("orbIcon").innerHTML = SVG_PLAY;
           $("eqBars").style.display = "none"; $("autoProgress").style.display = "none";
         } else if (state.phase === "stopped" || state.phase === "resume") {
           const res = state.phase === "resume";
-          document.body.classList.add("state-stopped");
-          sc.classList.add("is-stopped"); pill.classList.add(res ? "resume" : "stopped");
-          $("statusText").textContent = res ? "Get ready" : "Stopped";
-          $("stageTitle").textContent = res ? "Get Ready" : "STOP!";
-          $("stageDesc").textContent = res ? "Music resumes in a second." : "Whoever holds the pillow takes the dare.";
+          document.body.classList.add("state-stopped"); sc.classList.add("is-stopped"); pill.classList.add(res ? "resume" : "stopped");
+          $("statusText").textContent = res ? "Get ready" : "Stopped!";
+          $("stageTitle").textContent = res ? "Get Ready!" : "STOP! ✋";
+          $("stageDesc").textContent = res ? "Hands ready — music starts right now!" : "Caught! Whoever holds the pillow takes the dare.";
           $("orbIcon").style.display = "flex"; $("orbIcon").innerHTML = SVG_STOP;
-          $("eqBars").style.display = "none";
-          $("autoProgress").style.display = state.autoResumeSec > 0 ? "flex" : "none";
+          $("eqBars").style.display = "none"; $("autoProgress").style.display = state.autoResumeSec > 0 ? "flex" : "none";
           pb.classList.remove("is-playing"); $("playLabel").textContent = "Next Round";
         } else if (state.phase === "paused") {
           $("statusText").textContent = "Paused";
           $("stageTitle").textContent = "Paused";
-          $("stageDesc").textContent = "Tap Resume whenever you're ready.";
+          $("stageDesc").textContent = "Tap Resume whenever everyone's ready.";
           $("orbIcon").style.display = "flex"; $("orbIcon").innerHTML = SVG_PAUSE;
           $("eqBars").style.display = "none"; $("autoProgress").style.display = "none";
           pb.classList.remove("is-playing"); $("playLabel").textContent = "Resume";
         } else {
-          $("statusText").textContent = "Ready";
-          $("stageTitle").textContent = isGame ? "Pass the Pillow" : "Party Playlist";
-          $("stageDesc").textContent = isGame
-            ? "Tap Start and pass. Music stops randomly and picks a dare."
-            : "Play your songs cleanly in order.";
+          $("statusText").textContent = "Ready to party";
+          $("stageTitle").textContent = isGame ? "Pass the Pillow!" : "Party Playlist";
+          $("stageDesc").textContent = isGame ? "Hit Start and pass around the circle. Loud instant stop + a fun family dare!" : "Play your songs cleanly in order.";
           $("orbIcon").style.display = "flex"; $("orbIcon").innerHTML = SVG_PLAY;
           $("eqBars").style.display = "none"; $("autoProgress").style.display = "none";
           pb.classList.remove("is-playing"); $("playLabel").textContent = isGame ? "Start Round" : "Play";
         }
 
-        // Sync settings controls
         document.querySelectorAll(".theme-btn").forEach((b) => b.classList.toggle("active", b.dataset.theme === state.theme));
         $("winLabel").textContent = `${state.minSec}s – ${state.maxSec}s`;
         $("minSecInput").value = state.minSec; $("maxSecInput").value = state.maxSec;
         let matched = false;
-        document.querySelectorAll("#presetChips .chip").forEach((b) => {
-          if (b.dataset.custom) return;
-          const hit = Number(b.dataset.min) === state.minSec && Number(b.dataset.max) === state.maxSec;
-          b.classList.toggle("active", hit); if (hit) matched = true;
-        });
+        document.querySelectorAll("#presetChips .chip").forEach((b) => { if (b.dataset.custom) return; const hit = Number(b.dataset.min) === state.minSec && Number(b.dataset.max) === state.maxSec; b.classList.toggle("active", hit); if (hit) matched = true; });
         const cb = document.querySelector("#presetChips .chip[data-custom='1']");
         if (cb) cb.classList.toggle("active", !matched || $("customSecRow").style.display === "flex");
         document.querySelectorAll("#autoChips .chip").forEach((b) => b.classList.toggle("active", Number(b.dataset.auto) === state.autoResumeSec));
@@ -2325,14 +2076,10 @@
         document.querySelectorAll("#fakeChips .chip").forEach((b) => b.classList.toggle("active", Number(b.dataset.fake) === state.fakeoutChance));
         document.querySelectorAll("#catChips .chip").forEach((b) => b.classList.toggle("active", !!state.enabledCats[b.dataset.cat]));
 
-        $("optShowDare").checked = state.showDare;
-        $("optSpeedUp").checked = state.speedUp;
-        $("optHideTimer").checked = state.hideTimer;
-        $("optResumeSame").checked = state.resumeSame;
-        $("optBeep").checked = state.beep;
-        $("optLoop").checked = state.loop;
-        $("volSlider").value = state.volume;
-        $("volLabel").textContent = `${Math.round(state.volume * 100)}%`;
+        $("optShowDare").checked = state.showDare; $("optSpeedUp").checked = state.speedUp;
+        $("optHideTimer").checked = state.hideTimer; $("optResumeSame").checked = state.resumeSame;
+        $("optBeep").checked = state.beep; $("optLoop").checked = state.loop;
+        $("volSlider").value = state.volume; $("volLabel").textContent = `${Math.round(state.volume * 100)}%`;
         $("muteBtn").innerHTML = (state.muted || state.volume === 0) ? SVG_MUTE : SVG_VOL;
         updateNow();
       }
@@ -2344,24 +2091,18 @@
         $("emptySongs").style.display = state.tracks.length ? "none" : "block";
         const ul = $("trackList"); ul.innerHTML = "";
         state.tracks.forEach((t, i) => {
-          const li = document.createElement("li");
-          li.className = "track-row" + (i === state.currentIndex ? " active" : "");
-          const idx = document.createElement("div"); idx.className = "track-idx";
-          idx.textContent = i === state.currentIndex && state.phase === "playing" ? "●" : String(i + 1);
+          const li = document.createElement("li"); li.className = "track-row" + (i === state.currentIndex ? " active" : "");
+          const idx = document.createElement("div"); idx.className = "track-idx"; idx.textContent = i === state.currentIndex && state.phase === "playing" ? "●" : String(i + 1);
           const info = document.createElement("div"); info.className = "track-info";
           const nm = document.createElement("div"); nm.className = "track-name"; nm.textContent = t.name;
           const sb = document.createElement("div"); sb.className = "track-sub";
           sb.textContent = t.error ? "Unsupported format" : t.type === "beat" ? "Built-in groove" : t.duration ? fmtTime(t.duration) : "Local file";
           info.append(nm, sb);
           const act = document.createElement("div"); act.className = "row-actions";
-          const up = document.createElement("button"); up.className = "row-btn"; up.type = "button"; up.textContent = "↑"; up.disabled = i === 0; up.style.opacity = i === 0 ? "0.2" : "1";
-          up.onclick = (e) => { e.stopPropagation(); moveSong(i, -1); };
-          const dn = document.createElement("button"); dn.className = "row-btn"; dn.type = "button"; dn.textContent = "↓"; dn.disabled = i === state.tracks.length - 1; dn.style.opacity = i === state.tracks.length - 1 ? "0.2" : "1";
-          dn.onclick = (e) => { e.stopPropagation(); moveSong(i, 1); };
-          const del = document.createElement("button"); del.className = "row-btn del"; del.type = "button"; del.textContent = "×";
-          del.onclick = (e) => { e.stopPropagation(); delSong(i); };
-          act.append(up, dn, del);
-          li.append(idx, info, act);
+          const up = document.createElement("button"); up.className = "row-btn"; up.type = "button"; up.textContent = "↑"; up.disabled = i === 0; up.style.opacity = i === 0 ? "0.2" : "1"; up.onclick = (e) => { e.stopPropagation(); moveSong(i, -1); };
+          const dn = document.createElement("button"); dn.className = "row-btn"; dn.type = "button"; dn.textContent = "↓"; dn.disabled = i === state.tracks.length - 1; dn.style.opacity = i === state.tracks.length - 1 ? "0.2" : "1"; dn.onclick = (e) => { e.stopPropagation(); moveSong(i, 1); };
+          const del = document.createElement("button"); del.className = "row-btn del"; del.type = "button"; del.textContent = "×"; del.onclick = (e) => { e.stopPropagation(); delSong(i); };
+          act.append(up, dn, del); li.append(idx, info, act);
           li.onclick = () => { const was = state.phase === "playing"; loadTrack(i, true); if (was) { playCurrent(); updateUI(); } };
           ul.appendChild(li);
         });
@@ -2374,12 +2115,9 @@
         $("deckStats").textContent = `${left} of ${list.length} fresh dares ready`;
         const el = $("dareList"); el.innerHTML = "";
         list.forEach((c) => {
-          const row = document.createElement("div");
-          row.className = "dare-item" + (state.usedIds.includes(c.id) ? " used" : "");
-          const tag = document.createElement("span");
-          tag.className = `dare-tag ${c.cat}`; tag.textContent = CAT_META[c.cat] || "Custom";
-          const body = document.createElement("div"); body.style.flex = "1";
-          body.textContent = c.text + (c.secs > 0 ? ` (${c.secs}s)` : "");
+          const row = document.createElement("div"); row.className = "dare-item" + (state.usedIds.includes(c.id) ? " used" : "");
+          const tag = document.createElement("span"); tag.className = `dare-tag ${c.cat}`; tag.textContent = CAT_META[c.cat] || "Custom";
+          const body = document.createElement("div"); body.style.flex = "1"; body.textContent = c.text + (c.secs > 0 ? ` (${c.secs}s)` : "");
           row.append(tag, body);
           if (c.cat === "custom") {
             const del = document.createElement("button"); del.className = "row-btn del"; del.type = "button"; del.textContent = "×";
@@ -2394,29 +2132,23 @@
         $("playerCount").textContent = state.players.length;
         const alive = state.players.filter((p) => !p.out);
         const wb = $("winnerInline");
-        if (state.players.length >= 2 && alive.length === 1) { wb.style.display = "block"; wb.textContent = `Winner: ${alive[0].name}`; }
+        if (state.players.length >= 2 && alive.length === 1) { wb.style.display = "block"; wb.textContent = `🏆 Winner: ${alive[0].name}`; }
         else wb.style.display = "none";
 
         const el = $("playerList"); el.innerHTML = "";
         state.players.forEach((p) => {
-          const row = document.createElement("div");
-          row.className = "player-row" + (p.out ? " out" : "") + (alive.length === 1 && !p.out ? " winner" : "");
+          const row = document.createElement("div"); row.className = "player-row" + (p.out ? " out" : "") + (alive.length === 1 && !p.out ? " winner" : "");
           const av = document.createElement("div"); av.className = "player-avatar"; av.textContent = (p.name[0] || "P").toUpperCase();
           const nm = document.createElement("div"); nm.className = "player-name"; nm.textContent = p.name;
           const tb = document.createElement("button"); tb.className = "pill-btn"; tb.type = "button"; tb.style.padding = "5px 11px"; tb.textContent = p.out ? "Back In" : "Out";
-          tb.onclick = () => {
-            p.out = !p.out; save(); renderPlayers();
-            const left = state.players.filter((x) => !x.out);
-            if (state.players.length >= 2 && left.length === 1 && p.out) celebrate(left[0]);
-          };
+          tb.onclick = () => { p.out = !p.out; save(); renderPlayers(); const left = state.players.filter((x) => !x.out); if (state.players.length >= 2 && left.length === 1 && p.out) celebrate(left[0]); };
           const db = document.createElement("button"); db.className = "row-btn del"; db.type = "button"; db.textContent = "×";
           db.onclick = () => { state.players = state.players.filter((x) => x.id !== p.id); save(); renderPlayers(); };
-          row.append(av, nm, tb, db);
-          el.appendChild(row);
+          row.append(av, nm, tb, db); el.appendChild(row);
         });
 
         const log = $("logList"); log.innerHTML = "";
-        if (!state.history.length) log.innerHTML = `<div style="font-size:12px;color:var(--text-3);">No rounds yet.</div>`;
+        if (!state.history.length) log.innerHTML = `<div style="font-size:12px;color:var(--text-3);">No rounds played yet.</div>`;
         else state.history.forEach((h) => {
           const r = document.createElement("div"); r.className = "log-row";
           r.innerHTML = `<strong>R${h.round} · ${h.player.replace(/</g,"&lt;")}${h.out ? " (Out)" : ""}</strong> — ${h.dare.replace(/</g,"&lt;")}`;
@@ -2424,15 +2156,9 @@
         });
       }
 
-      function moveSong(i, d) {
-        const j = i + d; if (j < 0 || j >= state.tracks.length) return;
-        const [x] = state.tracks.splice(i, 1); state.tracks.splice(j, 0, x);
-        if (state.currentIndex === i) state.currentIndex = j; else if (state.currentIndex === j) state.currentIndex = i;
-        renderSongs(); dbOrder();
-      }
+      function moveSong(i, d) { const j = i + d; if (j < 0 || j >= state.tracks.length) return; const [x] = state.tracks.splice(i, 1); state.tracks.splice(j, 0, x); if (state.currentIndex === i) state.currentIndex = j; else if (state.currentIndex === j) state.currentIndex = i; renderSongs(); dbOrder(); }
       function delSong(i) {
-        const r = state.tracks[i]; if (!r) return;
-        if (r.url) try { URL.revokeObjectURL(r.url); } catch (_) {}
+        const r = state.tracks[i]; if (!r) return; if (r.url) try { URL.revokeObjectURL(r.url); } catch (_) {}
         dbDel(r.id); state.tracks.splice(i, 1);
         if (!state.tracks.length) { clearTimers(); pauseCurrent(); audioEl.removeAttribute("src"); audioEl.load(); state.phase = "idle"; state.currentIndex = 0; }
         else if (i === state.currentIndex) { state.currentIndex = Math.min(i, state.tracks.length - 1); const was = state.phase === "playing"; loadTrack(state.currentIndex, true); if (was) playCurrent(); }
@@ -2442,24 +2168,17 @@
       function addFiles(list) {
         const files = Array.from(list || []).filter((f) => f.type.startsWith("audio/") || /\.(mp3|m4a|wav|ogg|flac|aac|webm|opus)$/i.test(f.name));
         if (!files.length) { toast("Pick MP3, M4A, WAV, or OGG files."); return; }
-        files.forEach((f) => {
-          const t = { id: `${Date.now()}-${Math.random().toString(36).slice(2,7)}`, name: cleanName(f.name), type: "file", url: URL.createObjectURL(f), duration: 0 };
-          state.tracks.push(t); probeDuration(t); dbPut(t, f);
-        });
+        files.forEach((f) => { const t = { id: `${Date.now()}-${Math.random().toString(36).slice(2,7)}`, name: cleanName(f.name), type: "file", url: URL.createObjectURL(f), duration: 0 }; state.tracks.push(t); probeDuration(t); dbPut(t, f); });
         if (state.tracks.length === files.length) loadTrack(0, true);
         renderSongs(); updateUI(); toast(`Added ${files.length} song${files.length > 1 ? "s" : ""}`);
       }
       function addBeats() {
         let n = 0;
-        BUILTIN_BEATS.forEach((b) => {
-          if (state.tracks.some((t) => t.beatId === b.id)) return;
-          state.tracks.push({ id: b.id, name: b.name, type: "beat", beatId: b.id, duration: 0 }); n++;
-        });
+        BUILTIN_BEATS.forEach((b) => { if (state.tracks.some((t) => t.beatId === b.id)) return; state.tracks.push({ id: b.id, name: b.name, type: "beat", beatId: b.id, duration: 0 }); n++; });
         if (!n) { toast("Party Beats already added"); return; }
         if (state.tracks.length === n) loadTrack(0, true);
         renderSongs(); updateUI(); toast(`Added ${n} Party Beats`);
       }
-
       function switchView(view) {
         document.body.dataset.view = view;
         document.querySelectorAll(".mob-tab").forEach((m) => m.classList.toggle("active", m.dataset.mob === view));
@@ -2472,13 +2191,8 @@
       // ============================================================
       // Events
       // ============================================================
-      document.querySelectorAll(".side-tab").forEach((b) => {
-        b.onclick = () => switchView(b.dataset.tab);
-      });
-      document.querySelectorAll(".mob-tab").forEach((b) => {
-        b.onclick = () => switchView(b.dataset.mob);
-      });
-
+      document.querySelectorAll(".side-tab").forEach((b) => b.onclick = () => switchView(b.dataset.tab));
+      document.querySelectorAll(".mob-tab").forEach((b) => b.onclick = () => switchView(b.dataset.mob));
       $("modePillowBtn").onclick = () => { state.mode = "pillow"; save(); if (state.phase === "playing") scheduleStop(); updateUI(); };
       $("modeNormalBtn").onclick = () => { state.mode = "normal"; clearTimers(); save(); if (["stopped","resume","fakeout"].includes(state.phase)) state.phase = "paused"; updateUI(); };
       $("openSettingsBtn").onclick = () => $("settingsOverlay").classList.add("open");
@@ -2514,47 +2228,33 @@
         renderSongs(); dbOrder(); toast("Shuffled");
       };
       $("clearSongsBtn").onclick = () => {
-        if (!state.tracks.length) return;
-        clearTimers(); pauseCurrent(); state.tracks.forEach((t) => { if (t.url) try { URL.revokeObjectURL(t.url); } catch (_) {} });
+        if (!state.tracks.length) return; clearTimers(); pauseCurrent();
+        state.tracks.forEach((t) => { if (t.url) try { URL.revokeObjectURL(t.url); } catch (_) {} });
         state.tracks = []; state.currentIndex = 0; state.phase = "idle"; state.round = 1;
         audioEl.removeAttribute("src"); audioEl.load(); dbClear(); renderSongs(); updateUI(); toast("Cleared");
       };
 
-      // Settings controls
-      document.querySelectorAll(".theme-btn").forEach((b) => { b.onclick = () => { state.theme = b.dataset.theme; save(); updateUI(); }; });
+      document.querySelectorAll(".theme-btn").forEach((b) => b.onclick = () => { state.theme = b.dataset.theme; save(); updateUI(); });
       document.querySelectorAll("#presetChips .chip").forEach((b) => {
         b.onclick = () => {
           if (b.dataset.custom) { const r = $("customSecRow"); r.style.display = r.style.display === "none" ? "flex" : "none"; document.querySelectorAll("#presetChips .chip").forEach((c) => c.classList.remove("active")); b.classList.add("active"); return; }
-          $("customSecRow").style.display = "none";
-          state.minSec = Number(b.dataset.min); state.maxSec = Number(b.dataset.max);
+          $("customSecRow").style.display = "none"; state.minSec = Number(b.dataset.min); state.maxSec = Number(b.dataset.max);
           save(); if (state.phase === "playing") scheduleStop(); updateUI();
         };
       });
-      const applyCustom = () => {
-        const mn = Math.max(2, Math.min(120, Number($("minSecInput").value) || 8));
-        const mx = Math.max(mn + 1, Math.min(180, Number($("maxSecInput").value) || mn + 5));
-        state.minSec = mn; state.maxSec = mx; save(); if (state.phase === "playing") scheduleStop(); updateUI();
-      };
+      const applyCustom = () => { const mn = Math.max(2, Math.min(120, Number($("minSecInput").value) || 8)); const mx = Math.max(mn + 1, Math.min(180, Number($("maxSecInput").value) || mn + 5)); state.minSec = mn; state.maxSec = mx; save(); if (state.phase === "playing") scheduleStop(); updateUI(); };
       $("minSecInput").onchange = applyCustom; $("maxSecInput").onchange = applyCustom;
-      document.querySelectorAll("#autoChips .chip").forEach((b) => { b.onclick = () => { state.autoResumeSec = Number(b.dataset.auto); save(); updateUI(); }; });
-      document.querySelectorAll("#sfxChips .chip").forEach((b) => { b.onclick = () => { state.sfx = b.dataset.sfx; save(); updateUI(); }; });
-      document.querySelectorAll("#fakeChips .chip").forEach((b) => { b.onclick = () => { state.fakeoutChance = Number(b.dataset.fake); save(); updateUI(); }; });
+      document.querySelectorAll("#autoChips .chip").forEach((b) => b.onclick = () => { state.autoResumeSec = Number(b.dataset.auto); save(); updateUI(); });
+      document.querySelectorAll("#sfxChips .chip").forEach((b) => b.onclick = () => { state.sfx = b.dataset.sfx; save(); updateUI(); });
+      document.querySelectorAll("#fakeChips .chip").forEach((b) => b.onclick = () => { state.fakeoutChance = Number(b.dataset.fake); save(); updateUI(); });
       $("testSfxBtn").onclick = () => playSfx(state.sfx);
 
       [["optShowDare","showDare"],["optSpeedUp","speedUp"],["optHideTimer","hideTimer"],["optResumeSame","resumeSame"],["optBeep","beep"],["optLoop","loop"]].forEach(([id, k]) => {
         $(id).onchange = (e) => { state[k] = e.target.checked; save(); updateUI(); };
       });
-      $("volSlider").oninput = (e) => {
-        state.volume = Number(e.target.value); state.muted = state.volume === 0;
-        audioEl.volume = state.volume; if (state.beatMasterGain) state.beatMasterGain.gain.value = state.muted ? 0 : state.volume * 0.7;
-        save(); updateUI();
-      };
-      $("muteBtn").onclick = () => {
-        state.muted = !state.muted; audioEl.volume = state.muted ? 0 : state.volume;
-        if (state.beatMasterGain) state.beatMasterGain.gain.value = state.muted ? 0 : state.volume * 0.7; updateUI();
-      };
+      $("volSlider").oninput = (e) => { state.volume = Number(e.target.value); state.muted = state.volume === 0; audioEl.volume = state.volume; if (state.beatMasterGain) state.beatMasterGain.gain.value = state.muted ? 0 : state.volume * 0.7; save(); updateUI(); };
+      $("muteBtn").onclick = () => { state.muted = !state.muted; audioEl.volume = state.muted ? 0 : state.volume; if (state.beatMasterGain) state.beatMasterGain.gain.value = state.muted ? 0 : state.volume * 0.7; updateUI(); };
 
-      // Dares events
       document.querySelectorAll("#catChips .chip").forEach((b) => {
         b.onclick = () => {
           state.enabledCats[b.dataset.cat] = !state.enabledCats[b.dataset.cat];
@@ -2571,46 +2271,27 @@
       $("addDareBtn").onclick = addDare; $("newDareInput").onkeydown = (e) => { if (e.key === "Enter") addDare(); };
       $("resetDeckBtn").onclick = () => { state.usedIds = []; renderDares(); toast("Dares reset"); };
 
-      // Dare Modal
       const finishStoppedRound = () => {
         closeDare(false);
         if (state.autoResumeSec === 0 && ["stopped", "resume"].includes(state.phase)) {
-          state.round++;
-          state.phase = "idle";
+          state.round++; state.phase = "idle";
           if (!state.resumeSame && state.tracks.length) loadTrack((state.currentIndex + 1) % state.tracks.length, true);
         }
         updateUI();
       };
       $("closeDareBtn").onclick = () => closeDare(true);
       $("rerollBtn").onclick = () => openDare({ standalone: $("modalNextBtn").style.display === "none" });
-      $("doneDareBtn").onclick = () => {
-        const inGame = $("modalNextBtn").style.display !== "none";
-        if (inGame && logRound(false)) return;
-        if (inGame) finishStoppedRound(); else closeDare(true);
-        toast("Dare done!");
-      };
-      $("markOutBtn").onclick = () => {
-        if (!logRound(true)) finishStoppedRound();
-      };
+      $("doneDareBtn").onclick = () => { const inGame = $("modalNextBtn").style.display !== "none"; if (inGame && logRound(false)) return; if (inGame) finishStoppedRound(); else closeDare(true); toast("Dare done! 🎉"); };
+      $("markOutBtn").onclick = () => { if (!logRound(true)) finishStoppedRound(); };
       $("modalNextBtn").onclick = () => { if (state.selectedCaughtId && logRound(false)) return; state.round++; startRound({ advance: !state.resumeSame, reset: !state.resumeSame }); };
 
-      // Players
-      const addPlayer = () => {
-        const v = $("playerInput").value.trim(); if (!v) return;
-        state.players.push({ id: Date.now(), name: v, out: false });
-        $("playerInput").value = ""; save(); renderPlayers();
-      };
+      const addPlayer = () => { const v = $("playerInput").value.trim(); if (!v) return; state.players.push({ id: Date.now(), name: v, out: false }); $("playerInput").value = ""; save(); renderPlayers(); };
       $("addPlayerBtn").onclick = addPlayer; $("playerInput").onkeydown = (e) => { if (e.key === "Enter") addPlayer(); };
-      const resetGame = () => {
-        state.players.forEach((p) => p.out = false); state.round = 1; state.history = [];
-        $("winnerOverlay").classList.remove("open"); save(); renderPlayers(); updateUI(); toast("New game started");
-      };
-      $("newGameBtn").onclick = resetGame;
-      $("winnerPlayAgainBtn").onclick = resetGame;
+      const resetGame = () => { state.players.forEach((p) => p.out = false); state.round = 1; state.history = []; $("winnerOverlay").classList.remove("open"); save(); renderPlayers(); updateUI(); toast("New game started!"); };
+      $("newGameBtn").onclick = resetGame; $("winnerPlayAgainBtn").onclick = resetGame;
       $("winnerCloseBtn").onclick = () => { $("winnerOverlay").classList.remove("open"); updateUI(); };
       $("clearLogBtn").onclick = () => { state.history = []; save(); renderPlayers(); };
 
-      // Keyboard
       window.addEventListener("keydown", (e) => {
         if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
         if (e.code === "Space") { e.preventDefault(); primaryAction(); }
@@ -2624,12 +2305,10 @@
 
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden && state.phase === "playing" && state.mode === "pillow" && state.stopTargetMs && Date.now() >= state.stopTargetMs) {
-          state.stopTargetMs = 0;
-          triggerStop();
+          state.stopTargetMs = 0; triggerStop();
         }
       });
 
-      // Boot
       load();
       audioEl.volume = state.volume;
       renderSongs(); renderDares(); renderPlayers(); updateUI();
