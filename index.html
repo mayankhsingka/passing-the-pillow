@@ -1632,6 +1632,7 @@
         sfxCtx: null,
         wakeLock: null,
         autoTargetMs: 0,
+        stopTargetMs: 0,
         currentIsBeat: false
       };
 
@@ -1897,6 +1898,7 @@
         if (state.stopTimeoutId) { clearTimeout(state.stopTimeoutId); state.stopTimeoutId = null; }
         if (state.fakeoutResumeId) { clearTimeout(state.fakeoutResumeId); state.fakeoutResumeId = null; }
         if (state.autoIntervalId) { clearInterval(state.autoIntervalId); state.autoIntervalId = null; }
+        state.stopTargetMs = 0;
         state.countdownTimers.forEach(clearTimeout); state.countdownTimers = [];
       }
       function stopDareTimers() {
@@ -1932,7 +1934,9 @@
         if (state.stopTimeoutId) clearTimeout(state.stopTimeoutId);
         const { min, max } = winRange();
         const ms = Math.floor((min + Math.random() * (max - min)) * 1000);
+        state.stopTargetMs = Date.now() + ms;
         state.stopTimeoutId = setTimeout(() => {
+          state.stopTargetMs = 0;
           if (state.fakeoutChance > 0 && !state.fakeoutUsed && Math.random() < state.fakeoutChance) triggerFakeout();
           else triggerStop();
         }, ms);
@@ -1941,12 +1945,15 @@
       function triggerFakeout() {
         if (state.phase !== "playing") return;
         state.fakeoutUsed = true;
+        state.stopTargetMs = 0;
         pauseCurrent(); playFake();
         state.phase = "fakeout"; updateUI();
         state.fakeoutResumeId = setTimeout(() => {
           if (state.phase !== "fakeout") return;
           state.phase = "playing"; playCurrent();
-          state.stopTimeoutId = setTimeout(() => triggerStop(), Math.floor((3 + Math.random() * 5.5) * 1000));
+          const ms = Math.floor((3 + Math.random() * 5.5) * 1000);
+          state.stopTargetMs = Date.now() + ms;
+          state.stopTimeoutId = setTimeout(() => { state.stopTargetMs = 0; triggerStop(); }, ms);
           updateUI();
         }, 1200);
       }
@@ -1978,18 +1985,14 @@
       function startAutoCountdown(sec) {
         const total = sec * 1000;
         state.autoTargetMs = Date.now() + total;
+        let lastBeepSec = 0;
         $("autoProgress").style.display = "flex";
         $("autoFill").style.width = "100%";
-        if (state.beep && sec >= 3) {
-          [3, 2, 1].forEach((n) => {
-            state.countdownTimers.push(setTimeout(() => {
-              if (state.phase === "stopped" || state.phase === "resume") {
-                state.phase = "resume"; updateUI(); playTone(523.25, 0.13, 0.22, "triangle");
-              }
-            }, total - n * 1000));
-          });
-        }
         state.autoIntervalId = setInterval(() => {
+          if (state.dareTimerId || state.rouletteId) {
+            state.autoTargetMs += 120;
+            return;
+          }
           const left = state.autoTargetMs - Date.now();
           if (left <= 0) {
             clearInterval(state.autoIntervalId); state.autoIntervalId = null;
@@ -1999,6 +2002,11 @@
           }
           $("autoFill").style.width = `${Math.max(0, Math.min(100, (left / total) * 100))}%`;
           const s = Math.ceil(left / 1000);
+          if (state.beep && sec >= 3 && s <= 3 && s >= 1 && s !== lastBeepSec) {
+            lastBeepSec = s;
+            state.phase = "resume"; updateUI();
+            playTone(523.25, 0.13, 0.22, "triangle");
+          }
           const msg = s <= 3 ? `Get ready · ${s}...` : `Auto-resume in ${s}s`;
           $("autoLabel").textContent = msg;
           $("modalAuto").textContent = msg;
@@ -2064,7 +2072,9 @@
           const fake = pool[Math.floor(Math.random() * pool.length)];
           tag.className = `dare-tag ${fake.cat}`; tag.textContent = CAT_META[fake.cat] || "Custom";
           txt.textContent = fake.text;
-          playTone(380 + i * 26, 0.04, 0.07, "triangle");
+          if (standalone || state.sfx === "silent" || i >= 5) {
+            playTone(380 + i * 26, 0.04, 0.07, "triangle");
+          }
           i++;
           if (i >= steps) {
             clearInterval(state.rouletteId); state.rouletteId = null;
@@ -2410,7 +2420,7 @@
       });
 
       $("modePillowBtn").onclick = () => { state.mode = "pillow"; save(); if (state.phase === "playing") scheduleStop(); updateUI(); };
-      $("modeNormalBtn").onclick = () => { state.mode = "normal"; clearTimers(); save(); if (["stopped","resume"].includes(state.phase)) state.phase = "paused"; updateUI(); };
+      $("modeNormalBtn").onclick = () => { state.mode = "normal"; clearTimers(); save(); if (["stopped","resume","fakeout"].includes(state.phase)) state.phase = "paused"; updateUI(); };
       $("openSettingsBtn").onclick = () => $("settingsOverlay").classList.add("open");
       $("ruleSummaryBtn").onclick = () => $("settingsOverlay").classList.add("open");
       $("closeSettingsBtn").onclick = () => $("settingsOverlay").classList.remove("open");
@@ -2534,6 +2544,13 @@
         else if (e.key === "m" || e.key === "M") $("muteBtn").click();
         else if (e.key === "f" || e.key === "F") $("fullscreenBtn").click();
         else if (e.key === "Escape") { $("settingsOverlay").classList.remove("open"); closeDare(true); $("winnerOverlay").classList.remove("open"); }
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && state.phase === "playing" && state.mode === "pillow" && state.stopTargetMs && Date.now() >= state.stopTargetMs) {
+          state.stopTargetMs = 0;
+          triggerStop();
+        }
       });
 
       // Boot
