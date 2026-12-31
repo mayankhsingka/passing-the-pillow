@@ -1421,8 +1421,8 @@
       <div class="setting-block">
         <div class="setting-title"><span>Fake-Out Stops</span></div>
         <div class="chip-wrap" id="fakeChips">
-          <button class="chip" data-fake="0" type="button">Off</button>
-          <button class="chip active" data-fake="0.25" type="button">Rare 25%</button>
+          <button class="chip active" data-fake="0" type="button">Off</button>
+          <button class="chip" data-fake="0.25" type="button">Rare 25%</button>
           <button class="chip" data-fake="0.5" type="button">Chaos 50%</button>
         </div>
       </div>
@@ -1582,7 +1582,7 @@
         { id: "beat-clap", name: "House Clap Bounce", bpm: 116, style: "clap" }
       ];
 
-      const STORAGE_KEY = "passing_pillow_v3_prefs";
+      const STORAGE_KEY = "passing_pillow_v4_prefs";
       const DB_NAME = "passing_pillow_audio_v1";
       const STORE_NAME = "tracks";
 
@@ -1597,7 +1597,7 @@
         maxSec: 22,
         autoResumeSec: 0,
         sfx: "airhorn",
-        fakeoutChance: 0.25,
+        fakeoutChance: 0,
         speedUp: false,
         resumeSame: true,
         hideTimer: true,
@@ -1623,6 +1623,7 @@
         fakeoutResumeId: null,
         autoIntervalId: null,
         countdownTimers: [],
+        dareOpenTid: null,
         rouletteId: null,
         dareTimerId: null,
         dareTimerLeft: 0,
@@ -1710,7 +1711,8 @@
       }
       function load() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("passing_pillow_v2_prefs");
+          const isV4 = !!localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("passing_pillow_v3_prefs") || localStorage.getItem("passing_pillow_v2_prefs");
           if (!raw) return;
           const p = JSON.parse(raw);
           if (["midnight", "gold", "ice"].includes(p.theme)) state.theme = p.theme;
@@ -1719,7 +1721,7 @@
           if (typeof p.maxSec === "number") state.maxSec = Math.max(state.minSec + 1, Math.min(180, p.maxSec));
           if (typeof p.autoResumeSec === "number") state.autoResumeSec = p.autoResumeSec;
           if (["airhorn", "buzzer", "scratch", "silent"].includes(p.sfx)) state.sfx = p.sfx;
-          if (typeof p.fakeoutChance === "number") state.fakeoutChance = p.fakeoutChance;
+          if (isV4 && typeof p.fakeoutChance === "number") state.fakeoutChance = p.fakeoutChance;
           if (typeof p.resumeContinue === "boolean") state.resumeSame = p.resumeContinue;
           if (typeof p.countdownBeep === "boolean") state.beep = p.countdownBeep;
           if (typeof p.loopPlaylist === "boolean") state.loop = p.loopPlaylist;
@@ -1806,33 +1808,65 @@
       function playSfx(kind) {
         if (kind === "silent" || state.muted) return;
         const c = audioCtx(); if (!c) return;
-        const now = c.currentTime, m = c.createGain();
-        m.gain.value = Math.max(0.22, state.volume * 0.65); m.connect(c.destination);
+        const now = c.currentTime;
+        // Limiter/compressor so STOP sounds punch LOUD and crisp over music
+        const comp = c.createDynamicsCompressor();
+        comp.threshold.setValueAtTime(-16, now);
+        comp.knee.setValueAtTime(6, now);
+        comp.ratio.setValueAtTime(10, now);
+        comp.attack.setValueAtTime(0.001, now);
+        comp.release.setValueAtTime(0.12, now);
+        const m = c.createGain();
+        m.gain.setValueAtTime(Math.max(0.75, state.volume * 1.15), now);
+        m.connect(comp);
+        comp.connect(c.destination);
+
         if (kind === "buzzer") {
-          [148, 155, 222].forEach((f, i) => {
+          // Instant loud game-show buzzer slam
+          [138.59, 146.83, 277.18, 415.3].forEach((f, i) => {
             const o = c.createOscillator(), g = c.createGain();
-            o.type = i === 2 ? "square" : "sawtooth";
-            o.frequency.setValueAtTime(f, now); o.frequency.linearRampToValueAtTime(f * 0.88, now + 0.52);
-            g.gain.setValueAtTime(i === 2 ? 0.13 : 0.24, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-            o.connect(g); g.connect(m); o.start(now); o.stop(now + 0.58);
+            o.type = i % 2 === 0 ? "sawtooth" : "square";
+            o.frequency.setValueAtTime(f, now);
+            o.frequency.linearRampToValueAtTime(f * 0.92, now + 0.68);
+            g.gain.setValueAtTime(i < 2 ? 0.52 : 0.34, now);
+            g.gain.setValueAtTime(i < 2 ? 0.52 : 0.34, now + 0.52);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+            o.connect(g); g.connect(m); o.start(now); o.stop(now + 0.74);
           });
         } else if (kind === "airhorn") {
-          [0, 0.2, 0.4].forEach((off, idx) => {
-            const dur = idx === 2 ? 0.52 : 0.16;
-            [392, 493.88, 587.33].forEach((f) => {
+          // Instant fat stadium triple airhorn blast (0ms attack)
+          [0, 0.17, 0.34].forEach((off, idx) => {
+            const dur = idx === 2 ? 0.62 : 0.14;
+            const start = now + off;
+            [392, 493.88, 587.33, 783.99].forEach((f, fi) => {
               const o = c.createOscillator(), bp = c.createBiquadFilter(), g = c.createGain();
-              o.type = "sawtooth"; o.frequency.setValueAtTime(f * 1.02, now + off); o.frequency.linearRampToValueAtTime(f * 0.985, now + off + dur);
-              bp.type = "bandpass"; bp.frequency.value = 1450; bp.Q.value = 1.2;
-              g.gain.setValueAtTime(0.001, now + off); g.gain.linearRampToValueAtTime(0.24, now + off + 0.015);
-              g.gain.exponentialRampToValueAtTime(0.001, now + off + dur);
-              o.connect(bp); bp.connect(g); g.connect(m); o.start(now + off); o.stop(now + off + dur + 0.02);
+              o.type = "sawtooth";
+              o.frequency.setValueAtTime(f * (fi % 2 ? 1.008 : 0.996), start);
+              o.frequency.linearRampToValueAtTime(f * 0.985, start + dur);
+              bp.type = "peaking"; bp.frequency.value = 1650; bp.gain.value = 7; bp.Q.value = 0.8;
+              g.gain.setValueAtTime(0.45, start);
+              g.gain.setValueAtTime(0.45, start + dur * 0.75);
+              g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+              o.connect(bp); bp.connect(g); g.connect(m); o.start(start); o.stop(start + dur + 0.02);
             });
           });
         } else if (kind === "scratch") {
+          // Instant DJ record-stop rip + screech noise burst
           const o = c.createOscillator(), g = c.createGain();
-          o.type = "sawtooth"; o.frequency.setValueAtTime(720, now); o.frequency.exponentialRampToValueAtTime(42, now + 0.45);
-          g.gain.setValueAtTime(0.28, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
-          o.connect(g); g.connect(m); o.start(now); o.stop(now + 0.5);
+          o.type = "sawtooth";
+          o.frequency.setValueAtTime(980, now);
+          o.frequency.exponentialRampToValueAtTime(36, now + 0.48);
+          g.gain.setValueAtTime(0.68, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+          o.connect(g); g.connect(m); o.start(now); o.stop(now + 0.54);
+          const nLen = Math.floor(c.sampleRate * 0.36);
+          const buf = c.createBuffer(1, nLen, c.sampleRate), d = buf.getChannelData(0);
+          for (let i = 0; i < nLen; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / nLen);
+          const ns = c.createBufferSource(); ns.buffer = buf;
+          const bp = c.createBiquadFilter(); bp.type = "bandpass";
+          bp.frequency.setValueAtTime(2800, now); bp.frequency.exponentialRampToValueAtTime(320, now + 0.36);
+          const ng = c.createGain(); ng.gain.setValueAtTime(0.55, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          ns.connect(bp); bp.connect(ng); ng.connect(m); ns.start(now);
         }
       }
       const playLock = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, 0.22, 0.16, "triangle"), i * 60));
@@ -1897,6 +1931,7 @@
       function clearTimers() {
         if (state.stopTimeoutId) { clearTimeout(state.stopTimeoutId); state.stopTimeoutId = null; }
         if (state.fakeoutResumeId) { clearTimeout(state.fakeoutResumeId); state.fakeoutResumeId = null; }
+        if (state.dareOpenTid) { clearTimeout(state.dareOpenTid); state.dareOpenTid = null; }
         if (state.autoIntervalId) { clearInterval(state.autoIntervalId); state.autoIntervalId = null; }
         state.stopTargetMs = 0;
         state.countdownTimers.forEach(clearTimeout); state.countdownTimers = [];
@@ -1920,14 +1955,29 @@
       }
       function playCurrent() {
         const t = state.tracks[state.currentIndex]; if (!t) return;
-        audioCtx();
+        const c = audioCtx();
+        // Prime Web Audio output immediately on user gesture so STOP horn never lags on iOS/Bluetooth
+        if (c) {
+          try {
+            const b = c.createBuffer(1, 1, c.sampleRate);
+            const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0);
+          } catch (_) {}
+        }
         if (t.type === "beat") { audioEl.pause(); state.currentIsBeat = true; startBeat(BUILTIN_BEATS.find((b) => b.id === t.beatId) || BUILTIN_BEATS[0]); return; }
         state.currentIsBeat = false;
         if (audioEl.src !== t.url) audioEl.src = t.url;
         audioEl.volume = state.muted ? 0 : state.volume;
         audioEl.play().catch(() => toast("Tap Start once to allow audio"));
       }
-      function pauseCurrent() { stopBeat(); audioEl.pause(); }
+      function pauseCurrent() {
+        stopBeat();
+        if (state.beatMasterGain && state.sfxCtx) {
+          try { state.beatMasterGain.gain.setValueAtTime(0, state.sfxCtx.currentTime); } catch (_) {}
+        }
+        try { audioEl.volume = 0; } catch (_) {}
+        audioEl.pause();
+        try { audioEl.volume = state.muted ? 0 : state.volume; } catch (_) {}
+      }
 
       function scheduleStop() {
         if (state.mode !== "pillow") return;
@@ -1971,14 +2021,24 @@
 
       function triggerStop() {
         if (!["playing", "resume", "fakeout"].includes(state.phase)) return;
-        clearTimers(); pauseCurrent(); playSfx(state.sfx);
+        clearTimers();
+        pauseCurrent();
+        playSfx(state.sfx);
         document.body.classList.remove("flash-hit", "screen-shake");
         void document.body.offsetWidth;
         document.body.classList.add("flash-hit", "screen-shake");
         burst(85, W / 2, H * 0.36);
-        if (navigator.vibrate) try { navigator.vibrate([160, 70, 240]); } catch (_) {}
+        if (navigator.vibrate) try { navigator.vibrate([220, 70, 280]); } catch (_) {}
         state.phase = "stopped"; updateUI();
-        if (state.showDare) openDare({ standalone: false });
+        // Hold the dramatic STOP! impact for 850ms before sliding in the Dare Roulette
+        if (state.showDare) {
+          state.dareOpenTid = setTimeout(() => {
+            state.dareOpenTid = null;
+            if (state.phase === "stopped" || state.phase === "resume") {
+              openDare({ standalone: false });
+            }
+          }, state.sfx === "silent" ? 280 : 850);
+        }
         if (state.autoResumeSec > 0 && state.mode === "pillow") startAutoCountdown(state.autoResumeSec);
       }
 
@@ -2512,10 +2572,26 @@
       $("resetDeckBtn").onclick = () => { state.usedIds = []; renderDares(); toast("Dares reset"); };
 
       // Dare Modal
+      const finishStoppedRound = () => {
+        closeDare(false);
+        if (state.autoResumeSec === 0 && ["stopped", "resume"].includes(state.phase)) {
+          state.round++;
+          state.phase = "idle";
+          if (!state.resumeSame && state.tracks.length) loadTrack((state.currentIndex + 1) % state.tracks.length, true);
+        }
+        updateUI();
+      };
       $("closeDareBtn").onclick = () => closeDare(true);
       $("rerollBtn").onclick = () => openDare({ standalone: $("modalNextBtn").style.display === "none" });
-      $("doneDareBtn").onclick = () => { if ($("modalNextBtn").style.display !== "none") logRound(false); closeDare(true); toast("Dare done!"); };
-      $("markOutBtn").onclick = () => { if (!logRound(true)) closeDare(true); };
+      $("doneDareBtn").onclick = () => {
+        const inGame = $("modalNextBtn").style.display !== "none";
+        if (inGame && logRound(false)) return;
+        if (inGame) finishStoppedRound(); else closeDare(true);
+        toast("Dare done!");
+      };
+      $("markOutBtn").onclick = () => {
+        if (!logRound(true)) finishStoppedRound();
+      };
       $("modalNextBtn").onclick = () => { if (state.selectedCaughtId && logRound(false)) return; state.round++; startRound({ advance: !state.resumeSame, reset: !state.resumeSame }); };
 
       // Players
